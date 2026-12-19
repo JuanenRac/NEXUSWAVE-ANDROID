@@ -1,0 +1,13 @@
+{
+  "inputs": [
+    "Operator"
+  ],
+  "repository": "NEXUSWAVE-ANDROID",
+  "modules": [
+    "Server address policy",
+    "Status screen"
+  ],
+  "outputs": [
+    "NEXUSWAVE-SERVER"
+  ]
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">NEXUSWAVE</string>
+    <string name="not_configured">Server not configured yet.</string>
+    <string name="no_data">No node data yet.</string>
+</resources>

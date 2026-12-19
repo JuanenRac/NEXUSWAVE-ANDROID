@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="not_configured">Servidor ainda não configurado.</string>
+    <string name="no_data">Ainda sem dados dos nós.</string>
+</resources>
