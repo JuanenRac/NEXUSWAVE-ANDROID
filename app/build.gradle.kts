@@ -3,7 +3,9 @@ plugins { id("com.android.application"); id("org.jetbrains.kotlin.plugin.compose
 
 android {
     namespace = "es.electrohobby3d.nexuswave"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
     defaultConfig {
         applicationId = "es.electrohobby3d.nexuswave"
         minSdk = 26
