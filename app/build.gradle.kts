@@ -1,4 +1,4 @@
-// NEXUSWAVE-ANDROID - the app. Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// NEXUSWAVE-ANDROID - the app. Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 plugins { id("com.android.application"); id("org.jetbrains.kotlin.plugin.compose") }
 
 android {
