@@ -2,4 +2,16 @@
 <resources>
     <string name="not_configured">Servidor ainda não configurado.</string>
     <string name="no_data">Ainda sem dados dos nós.</string>
+    <string name="theme">Tema</string>
+    <string name="theme_system">Seguir o sistema</string>
+    <string name="theme_dark">Escuro</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_contrast">Alto contraste</string>
+    <string name="theme_silver">Prata</string>
+    <string name="theme_ocean">Oceano</string>
+    <string name="theme_forest">Floresta</string>
+    <string name="theme_amber">Âmbar</string>
+    <string name="theme_violet">Violeta</string>
+    <string name="theme_ruby">Rubi</string>
+    <string name="theme_graphite">Grafite</string>
 </resources>

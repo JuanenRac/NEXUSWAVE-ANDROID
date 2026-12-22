@@ -3,4 +3,16 @@
     <string name="app_name" translatable="false">NEXUSWAVE</string>
     <string name="not_configured">Server not configured yet.</string>
     <string name="no_data">No node data yet.</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">Follow the system</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_contrast">High contrast</string>
+    <string name="theme_silver">Silver</string>
+    <string name="theme_ocean">Ocean</string>
+    <string name="theme_forest">Forest</string>
+    <string name="theme_amber">Amber</string>
+    <string name="theme_violet">Violet</string>
+    <string name="theme_ruby">Ruby</string>
+    <string name="theme_graphite">Graphite</string>
 </resources>

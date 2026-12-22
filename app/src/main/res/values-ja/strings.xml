@@ -2,4 +2,16 @@
 <resources>
     <string name="not_configured">サーバーが未設定です。</string>
     <string name="no_data">ノードのデータはまだありません。</string>
+    <string name="theme">テーマ</string>
+    <string name="theme_system">システムに合わせる</string>
+    <string name="theme_dark">ダーク</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_contrast">ハイコントラスト</string>
+    <string name="theme_silver">シルバー</string>
+    <string name="theme_ocean">オーシャン</string>
+    <string name="theme_forest">フォレスト</string>
+    <string name="theme_amber">アンバー</string>
+    <string name="theme_violet">バイオレット</string>
+    <string name="theme_ruby">ルビー</string>
+    <string name="theme_graphite">グラファイト</string>
 </resources>
