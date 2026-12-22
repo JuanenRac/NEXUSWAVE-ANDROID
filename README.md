@@ -39,6 +39,14 @@ NEXUSWAVE is a modular platform of nodes, subsystems and tools to generate, proc
 
 The phone and tablet app to watch and operate the system through the server, with no real-time critical functions. Today it is a first screen and the rule for server addresses.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/android-app.png" alt="The app running on an emulator, not on a real device. It is a first screen with no data." width="35%">
+</p>
+
+<p align="center"><em>The app running on an emulator, not on a real device. It is a first screen with no data.</em></p>
+
 ## Project status
 
 🟢 Done and verified · 🟡 Works, with known limits · 🟠 Partly done or not verified yet · 🔴 Not done

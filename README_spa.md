@@ -39,6 +39,14 @@ NEXUSWAVE es una plataforma modular de nodos, subsistemas y herramientas para ge
 
 La app de móvil y tableta para supervisar y operar el sistema a través del servidor, sin funciones críticas de tiempo real. Hoy es una primera pantalla y la regla de direcciones del servidor.
 
+## Capturas de pantalla
+
+<p align="center">
+  <img src="docs/screenshots/android-app.png" alt="La aplicación en un emulador, no en un aparato real. Es una primera pantalla sin datos." width="35%">
+</p>
+
+<p align="center"><em>La aplicación en un emulador, no en un aparato real. Es una primera pantalla sin datos.</em></p>
+
 ## Estado del proyecto
 
 🟢 Hecho y verificado · 🟡 Funciona, con límites conocidos · 🟠 Hecho en parte o sin verificar · 🔴 Sin hacer
