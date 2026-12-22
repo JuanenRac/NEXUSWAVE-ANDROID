@@ -113,4 +113,5 @@
     <string name="token_hint">Nur zum Lesen ohne Konto. Bleibt bis zum Beenden der App im Speicher</string>
     <string name="token_wrong">Ein Token enthält keine Leerzeichen</string>
     <string name="save">Speichern</string>
+    <string name="help_roles">Rollen: alle vier lesen. Ein Techniker sieht und sucht auch Aktualisierungen; nur ein Administrator installiert und sichert.</string>
 </resources>

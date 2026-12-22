@@ -113,4 +113,5 @@
     <string name="token_hint">アカウントなしの読み取り専用。アプリ終了までメモリに保持します</string>
     <string name="token_wrong">トークンに空白は含まれません</string>
     <string name="save">保存</string>
+    <string name="help_roles">役割：4つすべてが参照できます。技術者は更新の確認もでき、インストールとバックアップは管理者のみです。</string>
 </resources>

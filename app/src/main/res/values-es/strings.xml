@@ -113,4 +113,5 @@
     <string name="token_hint">Solo para leer sin cuenta. Se guarda en memoria hasta cerrar la aplicación</string>
     <string name="token_wrong">Un token no lleva espacios</string>
     <string name="save">Guardar</string>
+    <string name="help_roles">Roles: los cuatro leen. Un técnico además ve las actualizaciones y las busca; solo un administrador instala y hace copias.</string>
 </resources>

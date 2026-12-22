@@ -114,4 +114,5 @@
     <string name="token_hint">Only to read without an account. Kept in memory until the application closes</string>
     <string name="token_wrong">A token has no spaces</string>
     <string name="save">Save</string>
+    <string name="help_roles">Roles: all four read. A technician also sees updates and checks for them; only an administrator installs and makes backups.</string>
 </resources>
