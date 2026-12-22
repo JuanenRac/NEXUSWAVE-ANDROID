@@ -39,6 +39,14 @@ NEXUSWAVE è una piattaforma modulare di nodi, sottosistemi e strumenti per gene
 
 L'app per telefono e tablet per sorvegliare e usare il sistema tramite il server, senza funzioni critiche in tempo reale. Oggi è una prima schermata e la regola per gli indirizzi del server.
 
+## Schermate
+
+<p align="center">
+  <img src="docs/screenshots/android-app.png" alt="L'app su un emulatore, non su un dispositivo reale. È una prima schermata senza dati." width="35%">
+</p>
+
+<p align="center"><em>L'app su un emulatore, non su un dispositivo reale. È una prima schermata senza dati.</em></p>
+
 ## Stato del progetto
 
 🟢 Fatto e verificato · 🟡 Funziona con limiti noti · 🟠 Parziale o non verificato · 🔴 Non fatto

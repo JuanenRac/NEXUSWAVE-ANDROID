@@ -39,6 +39,14 @@ NEXUSWAVE ist eine modulare Plattform aus Knoten, Teilsystemen und Werkzeugen, u
 
 Die App für Telefon und Tablet zum Überwachen und Bedienen über den Server, ohne zeitkritische Funktionen. Heute: ein erster Bildschirm und die Regel für Serveradressen.
 
+## Bildschirmfotos
+
+<p align="center">
+  <img src="docs/screenshots/android-app.png" alt="Die App in einem Emulator, nicht auf einem echten Gerät. Ein erster Bildschirm ohne Daten." width="35%">
+</p>
+
+<p align="center"><em>Die App in einem Emulator, nicht auf einem echten Gerät. Ein erster Bildschirm ohne Daten.</em></p>
+
 ## Projektstatus
 
 🟢 Fertig und geprüft · 🟡 Funktioniert mit bekannten Grenzen · 🟠 Teilweise oder ungeprüft · 🔴 Nicht vorhanden
