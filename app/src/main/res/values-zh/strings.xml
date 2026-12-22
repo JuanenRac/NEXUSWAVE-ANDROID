@@ -30,7 +30,7 @@
     <string name="account">账户</string>
     <string name="user_name">用户名</string>
     <string name="password">密码</string>
-    <string name="one_time_code">一次性验证码（账户要求时）</string>
+    <string name="one_time_code">一次性验证码或恢复码（账户要求时）</string>
     <string name="remember_me">记住我</string>
     <string name="remember_note">用户名和密码加密保存在本机，仅用于此服务器。取消勾选即刻删除。</string>
     <string name="sign_in_needs_server">请先保存服务器地址。</string>
@@ -114,4 +114,5 @@
     <string name="token_wrong">令牌不含空格</string>
     <string name="save">保存</string>
     <string name="help_roles">角色：四种角色均可读取。技术员还可查看并检查更新；只有管理员能安装和备份。</string>
+    <string name="recovery_codes_left">已使用一个恢复码。剩余：%1$d</string>
 </resources>

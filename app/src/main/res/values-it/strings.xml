@@ -30,7 +30,7 @@
     <string name="account">Account</string>
     <string name="user_name">Nome utente</string>
     <string name="password">Password</string>
-    <string name="one_time_code">Codice monouso, se l\'account lo richiede</string>
+    <string name="one_time_code">Codice monouso o di recupero, se l\'account lo richiede</string>
     <string name="remember_me">Ricordami</string>
     <string name="remember_note">Utente e password sono conservati cifrati su questo telefono, solo per questo server. Togli la spunta per dimenticarli subito.</string>
     <string name="sign_in_needs_server">Salva prima l\'indirizzo del server.</string>
@@ -114,4 +114,5 @@
     <string name="token_wrong">Un token non ha spazi</string>
     <string name="save">Salva</string>
     <string name="help_roles">Ruoli: tutti e quattro leggono. Un tecnico vede e cerca anche gli aggiornamenti; solo un amministratore installa e fa backup.</string>
+    <string name="recovery_codes_left">È stato usato un codice di recupero. Rimasti: %1$d</string>
 </resources>

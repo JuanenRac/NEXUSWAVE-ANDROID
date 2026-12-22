@@ -30,7 +30,7 @@
     <string name="account">Conta</string>
     <string name="user_name">Nome de utilizador</string>
     <string name="password">Palavra-passe</string>
-    <string name="one_time_code">Código de utilização única, se a conta o pedir</string>
+    <string name="one_time_code">Código de utilização única ou de recuperação, se a conta o pedir</string>
     <string name="remember_me">Lembrar-me</string>
     <string name="remember_note">O utilizador e a palavra-passe ficam cifrados neste telemóvel, só para este servidor. Desmarque para os esquecer de imediato.</string>
     <string name="sign_in_needs_server">Guarde primeiro o endereço do servidor.</string>
@@ -114,4 +114,5 @@
     <string name="token_wrong">Um token não tem espaços</string>
     <string name="save">Guardar</string>
     <string name="help_roles">Funções: as quatro leem. Um técnico também vê e procura atualizações; só um administrador instala e faz cópias.</string>
+    <string name="recovery_codes_left">Foi usado um código de recuperação. Restam: %1$d</string>
 </resources>

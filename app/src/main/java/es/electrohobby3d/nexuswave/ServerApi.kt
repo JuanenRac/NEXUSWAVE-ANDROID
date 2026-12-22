@@ -80,7 +80,8 @@ class NexuswaveApi(private val http: Http) : ServerApi {
         val data = json(got.body)
         if (got.status != 200 || data == null) return Login.Unexpected
         val token = data.text("token") ?: return Login.Unexpected
-        return Login.Ok(Session(target, token, data.optString("name"), data.optString("role"), data.optBoolean("totp")))
+        val left = if (data.has("recovery_codes_left")) data.optInt("recovery_codes_left") else null
+        return Login.Ok(Session(target, token, data.optString("name"), data.optString("role"), data.optBoolean("totp"), left))
     }
 
     override fun logout(session: Session) {

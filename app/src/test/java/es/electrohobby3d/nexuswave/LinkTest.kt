@@ -165,6 +165,10 @@ class LinkTest {
         assertEquals(Session(target(), "t", "maria", "technician", true), session)
         assertEquals(setOf(Right.SEE_UPDATES, Right.CHECK_UPDATES), api.rights(session.role))
         assertTrue(api.rights("observer").isEmpty())
+        serve { 200 to """{"token":"t","name":"maria","role":"admin","totp":true,"recovery_codes_left":9}""" }
+        val recovered = (api.login(target(), "maria", "a long password", "AAAA-BBBB-CCCC-DDDD") as Login.Ok).session
+        assertEquals(9, recovered.recoveryLeft)
+        synchronized(seen) { assertEquals("AAAA-BBBB-CCCC-DDDD", JSONObject(seen.single().body).getString("code")) }
     }
 
     @Test

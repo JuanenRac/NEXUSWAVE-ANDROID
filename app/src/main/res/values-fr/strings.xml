@@ -30,7 +30,7 @@
     <string name="account">Compte</string>
     <string name="user_name">Nom d\'utilisateur</string>
     <string name="password">Mot de passe</string>
-    <string name="one_time_code">Code à usage unique, si le compte le demande</string>
+    <string name="one_time_code">Code à usage unique ou de récupération, si le compte le demande</string>
     <string name="remember_me">Se souvenir de moi</string>
     <string name="remember_note">L\'utilisateur et le mot de passe sont gardés chiffrés sur ce téléphone, pour ce serveur seulement. Décochez pour les oublier aussitôt.</string>
     <string name="sign_in_needs_server">Enregistrez d\'abord l\'adresse du serveur.</string>
@@ -114,4 +114,5 @@
     <string name="token_wrong">Un jeton ne contient pas d\'espaces</string>
     <string name="save">Enregistrer</string>
     <string name="help_roles">Rôles : les quatre lisent. Un technicien voit et cherche aussi les mises à jour ; seul un administrateur installe et sauvegarde.</string>
+    <string name="recovery_codes_left">Un code de récupération a été utilisé. Restants : %1$d</string>
 </resources>
