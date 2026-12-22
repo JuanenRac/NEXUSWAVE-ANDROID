@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Documentation
+
+- The screenshots of the README files are taken again on the emulator, with the colour themes.
+
+
 - The application now connects to NEXUSWAVE-SERVER over HTTPS only (port 18543 when none is written), with the certificate fixed by its SHA-256 fingerprint when it is the equipment's own, and shows the state of the link and the nodes. No order is sent. Old data is never shown as the state of now.
 - Sign-in with user name and password, with the one-time code (or a recovery code, showing how many are left) when the account asks for it, as an installed server requires to read; an optional read token can be used instead, kept in memory only. The session is kept in memory only and goes only to the address and certificate it came from.
 - "Remember me", off by default: the user and the password are sealed with a key of the Android Keystore, for one server each; the one-time code is never kept.
