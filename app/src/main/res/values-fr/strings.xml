@@ -2,4 +2,16 @@
 <resources>
     <string name="not_configured">Serveur pas encore configuré.</string>
     <string name="no_data">Pas encore de données des nœuds.</string>
+    <string name="theme">Thème</string>
+    <string name="theme_system">Suivre le système</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_contrast">Contraste élevé</string>
+    <string name="theme_silver">Argent</string>
+    <string name="theme_ocean">Océan</string>
+    <string name="theme_forest">Forêt</string>
+    <string name="theme_amber">Ambre</string>
+    <string name="theme_violet">Violet</string>
+    <string name="theme_ruby">Rubis</string>
+    <string name="theme_graphite">Graphite</string>
 </resources>

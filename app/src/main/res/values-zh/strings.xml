@@ -2,4 +2,16 @@
 <resources>
     <string name="not_configured">尚未配置服务器。</string>
     <string name="no_data">暂无节点数据。</string>
+    <string name="theme">主题</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_dark">深色</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_contrast">高对比度</string>
+    <string name="theme_silver">银色</string>
+    <string name="theme_ocean">海洋</string>
+    <string name="theme_forest">森林</string>
+    <string name="theme_amber">琥珀</string>
+    <string name="theme_violet">紫罗兰</string>
+    <string name="theme_ruby">红宝石</string>
+    <string name="theme_graphite">石墨</string>
 </resources>
