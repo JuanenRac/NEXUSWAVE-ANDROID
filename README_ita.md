@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 
 NEXUSWAVE è una piattaforma modulare di nodi, sottosistemi e strumenti per generare, elaborare, distribuire, sorvegliare e controllare la radiodiffusione FM analogica. Lavora con MPX in banda base; non genera né amplifica RF.
 
-L'app per telefono e tablet per sorvegliare e usare il sistema tramite il server, senza funzioni critiche in tempo reale. Oggi è una prima schermata e la regola per gli indirizzi del server.
+L'app per telefono e tablet per sorvegliare e usare il sistema tramite il server, senza funzioni critiche in tempo reale. Oggi è una prima schermata e la regola per gli indirizzi del server. La prima schermata ha anche un selettore di temi colore, lo stesso catalogo di NEXUSWAVE-STUDIO, con il tema del marchio per primo; la scelta viene ricordata sul telefono. Non è stato visto su un dispositivo.
 
 ## Schermate
 

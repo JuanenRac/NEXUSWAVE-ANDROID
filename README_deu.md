@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 
 NEXUSWAVE ist eine modulare Plattform aus Knoten, Teilsystemen und Werkzeugen, um analogen UKW-Rundfunk zu erzeugen, zu verarbeiten, zu verteilen, zu überwachen und zu steuern. Sie arbeitet mit MPX im Basisband; sie erzeugt und verstärkt kein HF-Signal.
 
-Die App für Telefon und Tablet zum Überwachen und Bedienen über den Server, ohne zeitkritische Funktionen. Heute: ein erster Bildschirm und die Regel für Serveradressen.
+Die App für Telefon und Tablet zum Überwachen und Bedienen über den Server, ohne zeitkritische Funktionen. Heute: ein erster Bildschirm und die Regel für Serveradressen. Der erste Bildschirm hat außerdem eine Auswahl von Farbthemen, denselben Katalog wie NEXUSWAVE-STUDIO, mit dem Markenthema zuerst; die Wahl bleibt auf dem Telefon gespeichert. Auf einem Gerät wurde es nicht gesehen.
 
 ## Bildschirmfotos
 
