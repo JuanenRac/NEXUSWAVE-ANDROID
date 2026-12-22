@@ -6,6 +6,12 @@
 
 - The screenshots of the README files are taken again on the emulator, with the colour themes.
 
+
+- The application now connects to NEXUSWAVE-SERVER over HTTPS only (port 18543 when none is written), with the certificate fixed by its SHA-256 fingerprint when it is the equipment's own, and shows the state of the link and the nodes. No order is sent. Old data is never shown as the state of now.
+- Sign-in with user name and password, with the one-time code (or a recovery code, showing how many are left) when the account asks for it, as an installed server requires to read; an optional read token can be used instead, kept in memory only. The session is kept in memory only and goes only to the address and certificate it came from.
+- "Remember me", off by default: the user and the password are sealed with a key of the Android Keystore, for one server each; the one-time code is never kept.
+- Updates for administrators and technicians as their role allows: state, checking GitHub, sending a signed package, and installing or going back only after a confirmation and only when the server has each switched on. An administrator can save an encrypted backup to a file.
+- Several saved servers, an eye to show what is typed in the secret fields, help and about pages, and permission to reach the local network. Eight languages and tests. Not tried against a real installation or on a device.
 - README (eight languages): describe the colour theme selector, not seen on a device.
 - The default port of NEXUSWAVE-SERVER is now 18190 (it was 18090, which another program of the same machine uses); the defaults and examples here follow.
 - Colour themes with a selector on the first screen, the same catalogue as NEXUSWAVE-STUDIO: the brand theme (white, silver and blue) plus silver, ocean, forest, amber, violet, ruby and graphite, each dark and light, and two high contrast ones. "Follow the system" is the default and the choice is remembered on the phone. A test checks the contrast of every theme (WCAG AA; the high contrast ones AAA). Texts in the eight languages. It has not been seen on a device.
