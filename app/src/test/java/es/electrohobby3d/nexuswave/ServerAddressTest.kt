@@ -10,7 +10,7 @@ import org.junit.Test
 class ServerAddressTest {
     @Test
     fun accepted() {
-        listOf("https://radio.example", "http://192.168.1.10:18090", "http://10.0.0.2", "http://localhost").forEach {
+        listOf("https://radio.example", "http://192.168.1.10:18190", "http://10.0.0.2", "http://localhost").forEach {
             assertTrue(it, ServerAddress.isAccepted(it))
         }
     }
@@ -43,7 +43,7 @@ class ServerAddressTest {
     fun surroundingSpacesAndSchemeCaseAreTolerated() {
         assertTrue(ServerAddress.isAccepted("  https://radio.example  "))
         assertTrue(ServerAddress.isAccepted("HTTPS://radio.example"))
-        assertTrue(ServerAddress.isAccepted("\thttp://192.168.0.5:18090\n"))
+        assertTrue(ServerAddress.isAccepted("\thttp://192.168.0.5:18190\n"))
     }
 
     @Test
