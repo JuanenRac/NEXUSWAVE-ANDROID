@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- README (eight languages): describe the colour theme selector, not seen on a device.
 - Colour themes with a selector on the first screen, the same catalogue as NEXUSWAVE-STUDIO: the brand theme (white, silver and blue) plus silver, ocean, forest, amber, violet, ruby and graphite, each dark and light, and two high contrast ones. "Follow the system" is the default and the choice is remembered on the phone. A test checks the contrast of every theme (WCAG AA; the high contrast ones AAA). Texts in the eight languages. It has not been seen on a device.
 - Screenshots in the eight READMEs, taken from the running software (`docs/screenshots/`); the captions say where the data comes from. The `Screenshots` workflow of NEXUSWAVE-DOCS takes them again.
 
