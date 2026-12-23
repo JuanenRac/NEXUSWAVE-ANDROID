@@ -3,7 +3,15 @@
 package es.electrohobby3d.nexuswave
 
 /** What an account may be offered. The server decides again on every request. */
-enum class Right { SEE_UPDATES, CHECK_UPDATES, INSTALL_UPDATES, BACKUP }
+enum class Right {
+    SEE_UPDATES, CHECK_UPDATES, INSTALL_UPDATES, BACKUP,
+
+    /** Acknowledge an alarm. */
+    ACKNOWLEDGE,
+
+    /** Give orders to nodes and chains. */
+    ORDER,
+}
 
 /** A signed in account. [recoveryLeft] is set when it signed in with a recovery code. Kept in memory only and tied to the server it was given by. */
 data class Session(val target: Target, val token: String, val name: String, val role: String, val twoFactor: Boolean, val recoveryLeft: Int? = null)
@@ -90,4 +98,12 @@ interface ServerApi {
 
     /** The encrypted file, as text. */
     fun backup(session: Session, passphrase: String): Answered<String>
+
+    fun acknowledge(session: Session, alarm: Alarm): Answered<Unit>
+
+    fun orderChain(session: Session, chain: String, order: ChainOrder): Answered<Unit>
+
+    fun order(session: Session, node: String, kind: OrderKind): Answered<Unit>
+
+    fun orders(session: Session): Answered<List<Sent>>
 }

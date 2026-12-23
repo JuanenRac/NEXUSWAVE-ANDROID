@@ -136,11 +136,62 @@ class LinkTest {
                 else -> 200 to """{"nodes":[{"node_id":"rds-1","online":true,"last_message":"status"}]}"""
             }
         }
-        assertEquals(Attempt.Ok(Answer("0.0.2", listOf(Node("rds-1", true, "status")), false)), probe(http, target(), "a-token"))
+        // A server that does not have the newer routes: they are left unknown, not invented.
+        val answer = (probe(http, target(), "a-token") as Attempt.Ok).answer
+        assertEquals(listOf(Node("rds-1", true, "status")), answer.nodes)
+        assertEquals("0.0.2", answer.version)
         synchronized(seen) {
             assertNull(seen.first().header("Authorization"))
             assertEquals("Bearer a-token", seen.last().header("Authorization"))
         }
+    }
+
+    @Test
+    fun theStateOfAlarmsAudioAndChainsIsRead() {
+        serve {
+            val route = it.line.split(" ")[1]
+            200 to when (route) {
+                "/healthz" -> """{"status":"ok"}"""
+                "/api/v1/info" -> """{"name":"nexuswave-server","version":"0.0.2"}"""
+                "/api/v1/nodes" -> """{"nodes":[]}"""
+                "/api/v1/alarms" -> """{"active":[{"node_id":"tx-1","code":"level_silence","severity":"critical","acknowledged":false}],"history":[]}"""
+                "/api/v1/chain" -> """{"simulated":true,"nodes":[]}"""
+                "/api/v1/redundancy" -> """{"simulated":true,"chains":[{"chain_id":"program-sim","active":"backup","mode":"automatic","locks":[],"legs":[]}]}"""
+                "/api/v1/redundancy/program-sim/events" -> """{"events":[{"sequence":1,"kind":"switch","reason":"link","leg":"backup"}]}"""
+                else -> "{}"
+            }
+        }
+        val answer = (probe(http, target(), "a-token") as Attempt.Ok).answer
+        assertEquals("level_silence", answer.alarms?.active?.single()?.code)
+        assertEquals(true, answer.audio?.simulated)
+        assertEquals(Leg.BACKUP, answer.redundancy?.chains?.single()?.active)
+        assertEquals("switch", answer.redundancy?.chains?.single()?.events?.single()?.kind)
+    }
+
+    @Test
+    fun ordersCarryTheConfirmationOnlyWhenTheySwitchRfOn() {
+        val session = Session(target(), "t", "maria", "operator", false)
+        serve { 202 to "{}" }
+        api.order(session, "tx-1", OrderKind.STOP)
+        api.order(session, "tx-1", OrderKind.START)
+        api.orderChain(session, "program", ChainOrder.Select(Leg.BACKUP))
+        api.orderChain(session, "program", ChainOrder.Release)
+        api.acknowledge(session, Alarm("tx-1", "level_silence", Severity.CRITICAL, "", false, ""))
+        synchronized(seen) {
+            assertEquals(
+                listOf(
+                    "/api/v1/nodes/tx-1/commands", "/api/v1/nodes/tx-1/commands", "/api/v1/redundancy/program/override",
+                    "/api/v1/redundancy/program/release", "/api/v1/alarms/acknowledge",
+                ),
+                seen.map { it.line.split(" ")[1] },
+            )
+            assertFalse(JSONObject(seen[0].body).has("confirm"))
+            assertTrue(JSONObject(seen[1].body).getBoolean("confirm"))
+            assertEquals("backup", JSONObject(seen[2].body).getString("leg"))
+            assertTrue(seen.all { it.header("Authorization") == "Bearer t" })
+        }
+        serve { 503 to """{"error":"no_broker"}""" }
+        assertEquals(Answered.Refused("no_broker"), api.order(session, "tx-1", OrderKind.IDENTIFY))
     }
 
     @Test
@@ -163,7 +214,8 @@ class LinkTest {
         serve { 200 to """{"token":"t","name":"maria","role":"technician","totp":true}""" }
         val session = (api.login(target(), "maria", "a long password", "123456") as Login.Ok).session
         assertEquals(Session(target(), "t", "maria", "technician", true), session)
-        assertEquals(setOf(Right.SEE_UPDATES, Right.CHECK_UPDATES), api.rights(session.role))
+        assertEquals(setOf(Right.SEE_UPDATES, Right.CHECK_UPDATES, Right.ACKNOWLEDGE, Right.ORDER), api.rights(session.role))
+        assertEquals(setOf(Right.ACKNOWLEDGE, Right.ORDER), api.rights("operator"))
         assertTrue(api.rights("observer").isEmpty())
         serve { 200 to """{"token":"t","name":"maria","role":"admin","totp":true,"recovery_codes_left":9}""" }
         val recovered = (api.login(target(), "maria", "a long password", "AAAA-BBBB-CCCC-DDDD") as Login.Ok).session
