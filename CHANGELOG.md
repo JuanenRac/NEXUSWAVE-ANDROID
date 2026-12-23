@@ -11,6 +11,7 @@
 - Main and backup chains (`/api/v1/redundancy`): selected path, mode, locks, health and latest events; operators and above can select a path, return to automatic and unlock, each after a confirmation. These orders never switch RF on.
 - Orders to nodes (identify, restart, start and stop a transmitter) for operators and above, each after a confirmation. Starting a transmitter switches RF on: it is offered only after ticking a box that is off on every visit, and has its own warning.
 - Old or missing data is never shown as current and nothing is offered about it. Tests of the parsers, the requests and the eight languages. Tried only against test doubles: not against an installed server or on a device.
+- Manual workflow `APK build (manual)` (`.github/workflows/apk-build.yml`): builds the release APK unsigned, twice, with `SHA256SUMS`, a build manifest and a build provenance attestation. No signing key is in the workflow; the APK is signed on the maintainer's machine. It creates no release.
 - Send the signed in session to the watch (NEXUSWAVE-WATCH-ANDROID) through the Data Layer of Wear OS, after a confirmation: address, certificate fingerprint and session token, never the password. Signing out erases it on the watch. Both packages must be signed with the same key. Eight languages and tests. Not tried on real devices.
 
 ### Documentation
