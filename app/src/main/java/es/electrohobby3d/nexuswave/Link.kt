@@ -1,4 +1,4 @@
-// NEXUSWAVE-ANDROID - the link with the server and what it reads. No order is sent.
+// NEXUSWAVE-ANDROID - the link with the server and what it reads. Orders are sent only by ServerApi.kt, after a confirmation.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
 package es.electrohobby3d.nexuswave
@@ -53,7 +53,15 @@ enum class Connection { NOT_CONFIGURED, CONNECTING, CONNECTED, STALE, NOT_CONNEC
 enum class Failure { UNREACHABLE, CERTIFICATE, NOT_NEXUSWAVE }
 
 /** [nodes] is null when the server did not let them be read: [locked] then says it asks for a sign-in. */
-data class Answer(val version: String?, val nodes: List<Node>?, val locked: Boolean)
+data class Answer(
+    val version: String?,
+    val nodes: List<Node>?,
+    val locked: Boolean,
+    /** Null when the server did not answer them, as one older than these routes does. */
+    val alarms: Alarms? = null,
+    val audio: AudioChain? = null,
+    val redundancy: Redundancy? = null,
+)
 
 sealed interface Attempt {
     data class Ok(val answer: Answer) : Attempt
@@ -75,7 +83,21 @@ fun nodesOf(body: String): List<Node>? {
 
 private fun failureOf(reason: Lost) = if (reason == Lost.CERTIFICATE) Failure.CERTIFICATE else Failure.UNREACHABLE
 
-/** The health route gets no secret; the other two get the session or the read token, when there is one. */
+private const val ALARMS_LIMIT = 524_288
+private const val CHAINS_WITH_EVENTS = 4
+
+private fun get(http: Http, target: Target, route: String, secret: String?, limit: Int = 65_536): String? =
+    (http.send(target, "GET", route, secret, limit = limit, readMs = 4_000) as? Reply.Got)?.takeIf { it.status == 200 }?.body
+
+private fun redundancyWithEvents(http: Http, target: Target, secret: String?): Redundancy? {
+    val state = get(http, target, "/api/v1/redundancy", secret)?.let(::redundancyOf) ?: return null
+    return state.copy(chains = state.chains.mapIndexed { index, chain ->
+        if (index >= CHAINS_WITH_EVENTS) return@mapIndexed chain
+        chain.copy(events = get(http, target, "/api/v1/redundancy/${chain.id}/events", secret, 262_144)?.let { eventsOf(it) }.orEmpty())
+    })
+}
+
+/** The health route gets no secret; the others get the session or the read token, when there is one. */
 fun probe(http: Http, target: Target, bearer: String?): Attempt {
     val health = http.send(target, "GET", "/healthz", limit = 4_096, readMs = 4_000)
     if (health is Reply.None) return Attempt.Failed(failureOf(health.reason))
@@ -88,8 +110,12 @@ fun probe(http: Http, target: Target, bearer: String?): Attempt {
     if (said.status == 401 || said.status == 429) return Attempt.Ok(Answer(null, null, true))
     val name = json(said.body)
     if (said.status != 200 || name?.optString("name")?.contains("nexuswave", ignoreCase = true) != true) return Attempt.Failed(Failure.NOT_NEXUSWAVE)
-    val nodes = (http.send(target, "GET", "/api/v1/nodes", secret, readMs = 4_000) as? Reply.Got)?.takeIf { it.status == 200 }?.let { nodesOf(it.body) }
-    return Attempt.Ok(Answer(name.optString("version").take(32), nodes, false))
+    val nodes = get(http, target, "/api/v1/nodes", secret)?.let(::nodesOf)
+    // Without the nodes there is no permission to read; the other routes are not tried.
+    if (nodes == null) return Attempt.Ok(Answer(name.optString("version").take(32), null, false))
+    val alarms = get(http, target, "/api/v1/alarms", secret, ALARMS_LIMIT)?.let(::alarmsOf)
+    val audio = get(http, target, "/api/v1/chain", secret)?.let(::audioOf)
+    return Attempt.Ok(Answer(name.optString("version").take(32), nodes, false, alarms, audio, redundancyWithEvents(http, target, secret)))
 }
 
 /** An answer older than this is no longer the current state. */
