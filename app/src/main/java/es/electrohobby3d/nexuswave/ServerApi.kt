@@ -1,4 +1,4 @@
-// NEXUSWAVE-ANDROID - the accounts, updates and backup of NEXUSWAVE-SERVER. Nothing here touches the radio.
+// NEXUSWAVE-ANDROID - the requests of a signed in account to NEXUSWAVE-SERVER. Only an order to start a transmitter switches RF on.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
 package es.electrohobby3d.nexuswave
@@ -64,7 +64,8 @@ internal fun statusOf(data: JSONObject): UpdateStatus {
 class NexuswaveApi(private val http: Http) : ServerApi {
     override fun rights(role: String): Set<Right> = when (role) {
         "admin" -> Right.entries.toSet()
-        "technician" -> setOf(Right.SEE_UPDATES, Right.CHECK_UPDATES)
+        "technician" -> setOf(Right.SEE_UPDATES, Right.CHECK_UPDATES, Right.ACKNOWLEDGE, Right.ORDER)
+        "operator" -> setOf(Right.ACKNOWLEDGE, Right.ORDER)
         else -> emptySet()
     }
 
@@ -108,6 +109,28 @@ class NexuswaveApi(private val http: Http) : ServerApi {
 
     override fun backup(session: Session, passphrase: String): Answered<String> =
         call(session, "POST", "/api/v1/backup", Payload.json(JSONObject().put("passphrase", passphrase).toString()), limit = BACKUP_MAX_BYTES) { it.toString() }
+
+    override fun acknowledge(session: Session, alarm: Alarm): Answered<Unit> =
+        call(session, "POST", "/api/v1/alarms/acknowledge", Payload.json(JSONObject().put("node_id", alarm.node).put("code", alarm.code).toString())) {}
+
+    // The identifiers come from the answers of the server and have been checked to be plain path segments.
+    override fun orderChain(session: Session, chain: String, order: ChainOrder): Answered<Unit> {
+        val (action, body) = when (order) {
+            is ChainOrder.Select -> "override" to JSONObject().put("leg", order.leg.wire)
+            ChainOrder.Release -> "release" to JSONObject()
+            ChainOrder.Unlock -> "unlock" to JSONObject()
+        }
+        return call(session, "POST", "/api/v1/redundancy/$chain/$action", Payload.json(body.toString())) {}
+    }
+
+    override fun order(session: Session, node: String, kind: OrderKind): Answered<Unit> {
+        val body = JSONObject().put("name", kind.wire)
+        if (kind.startsRf) body.put("confirm", true)
+        return call(session, "POST", "/api/v1/nodes/$node/commands", Payload.json(body.toString())) {}
+    }
+
+    override fun orders(session: Session): Answered<List<Sent>> =
+        call(session, "GET", "/api/v1/commands", limit = 262_144) { commandsOf(it.toString()).orEmpty() }
 
     private fun <T> call(
         session: Session,

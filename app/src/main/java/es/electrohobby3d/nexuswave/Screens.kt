@@ -1,4 +1,4 @@
-// NEXUSWAVE-ANDROID - account, updates, backup, help and about.
+// NEXUSWAVE-ANDROID - the menu and the pages of the account, updates, backup, help and about.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 package es.electrohobby3d.nexuswave
 
@@ -49,7 +49,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 
-enum class Page { MAIN, ACCOUNT, UPDATES, BACKUP, HELP, ABOUT }
+enum class Page { MAIN, ALARMS, AUDIO, REDUNDANCY, ORDERS, ACCOUNT, UPDATES, BACKUP, HELP, ABOUT }
 
 private fun noticeText(notice: Notice): Int = when (notice) {
     Notice.CODE_REQUIRED -> R.string.notice_code_required
@@ -67,6 +67,8 @@ private fun noticeText(notice: Notice): Int = when (notice) {
     Notice.UP_TO_DATE -> R.string.notice_up_to_date
     Notice.PLAN_READY -> R.string.notice_plan_ready
     Notice.STARTED -> R.string.notice_started
+    Notice.DONE -> R.string.notice_done
+    Notice.ORDER_SENT -> R.string.notice_order_sent
 }
 
 /** A field that hides what is typed, with an eye to show it and hide it again. */
@@ -107,7 +109,7 @@ private fun PlainField(value: String, onChange: (String) -> Unit, label: String)
 }
 
 @Composable
-private fun Confirm(text: String, onYes: () -> Unit, onNo: () -> Unit) {
+fun Confirm(text: String, onYes: () -> Unit, onNo: () -> Unit) {
     AlertDialog(
         onDismissRequest = onNo,
         text = { Text(text) },
@@ -158,6 +160,10 @@ fun Menu(account: AccountController, onOpen: (Page) -> Unit) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         val session = account.session
         if (session != null) Text(stringResource(R.string.signed_in_as, session.name, stringResource(roleText(session.role))))
+        OutlinedButton(onClick = { onOpen(Page.ALARMS) }) { Text(stringResource(R.string.alarms)) }
+        OutlinedButton(onClick = { onOpen(Page.AUDIO) }) { Text(stringResource(R.string.audio_rds)) }
+        OutlinedButton(onClick = { onOpen(Page.REDUNDANCY) }) { Text(stringResource(R.string.redundancy)) }
+        if (Right.ORDER in rights) OutlinedButton(onClick = { onOpen(Page.ORDERS) }) { Text(stringResource(R.string.orders)) }
         OutlinedButton(onClick = { onOpen(Page.ACCOUNT) }) { Text(stringResource(if (session == null) R.string.sign_in else R.string.account)) }
         if (Right.SEE_UPDATES in rights) OutlinedButton(onClick = { onOpen(Page.UPDATES) }) { Text(stringResource(R.string.updates)) }
         if (Right.BACKUP in rights) OutlinedButton(onClick = { onOpen(Page.BACKUP) }) { Text(stringResource(R.string.backup)) }
@@ -170,7 +176,7 @@ fun Menu(account: AccountController, onOpen: (Page) -> Unit) {
 
 /** Every page but the first one. */
 @Composable
-fun SubPage(page: Page, account: AccountController, targets: List<Target>, onBack: () -> Unit) {
+fun SubPage(page: Page, view: LinkView, account: AccountController, targets: List<Target>, onBack: () -> Unit) {
     val back = {
         account.clearNotice()
         onBack()
@@ -183,6 +189,10 @@ fun SubPage(page: Page, account: AccountController, targets: List<Target>, onBac
     ) {
         TextButton(onClick = back) { Text(stringResource(R.string.back)) }
         val title = when (page) {
+            Page.ALARMS -> R.string.alarms
+            Page.AUDIO -> R.string.audio_rds
+            Page.REDUNDANCY -> R.string.redundancy
+            Page.ORDERS -> R.string.orders
             Page.ACCOUNT -> R.string.account
             Page.UPDATES -> R.string.updates
             Page.BACKUP -> R.string.backup
@@ -193,6 +203,10 @@ fun SubPage(page: Page, account: AccountController, targets: List<Target>, onBac
         account.notice?.let { Text(stringResource(noticeText(it), account.detail)) }
         if (account.busy) Text(stringResource(R.string.working))
         when (page) {
+            Page.ALARMS -> AlarmsPage(view, account)
+            Page.AUDIO -> AudioPage(view)
+            Page.REDUNDANCY -> RedundancyPage(view, account)
+            Page.ORDERS -> OrdersPage(view, account)
             Page.ACCOUNT -> AccountPage(account, targets)
             Page.UPDATES -> UpdatesPage(account)
             Page.BACKUP -> BackupPage(account)

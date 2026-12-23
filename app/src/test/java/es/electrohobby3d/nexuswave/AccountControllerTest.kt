@@ -57,6 +57,19 @@ private class Fake(var role: String) : ServerApi {
     }
     override fun upload(session: Session, upload: Upload) = answer
     override fun backup(session: Session, passphrase: String): Answered<String> = Answered.Ok("{}")
+    override fun acknowledge(session: Session, alarm: Alarm): Answered<Unit> {
+        asked.add("acknowledge ${alarm.node} ${alarm.code}")
+        return answer
+    }
+    override fun orderChain(session: Session, chain: String, order: ChainOrder): Answered<Unit> {
+        asked.add("chain $chain $order")
+        return answer
+    }
+    override fun order(session: Session, node: String, kind: OrderKind): Answered<Unit> {
+        asked.add("order $node ${kind.wire}")
+        return answer
+    }
+    override fun orders(session: Session): Answered<List<Sent>> = Answered.Ok(listOf(Sent("tx-1", "identify", "sent", "")))
 }
 
 class AccountControllerTest {
@@ -101,6 +114,37 @@ class AccountControllerTest {
         account.makeBackup("a long passphrase")
         assertEquals(listOf("login "), api.asked)
         assertNull(account.backup)
+    }
+
+    @Test
+    fun startingATransmissionNeedsTheSwitchOfTheScreen() {
+        val api = Fake("boss")
+        val account = controller(api)
+        account.signIn(TARGET, "maria", "a long password", "", false)
+        account.order("tx-1", OrderKind.START, false)
+        assertEquals(listOf("login "), api.asked)
+        account.order("tx-1", OrderKind.STOP, false)
+        assertEquals("order tx-1 transmitter.stop", api.asked.last())
+        assertEquals(Notice.ORDER_SENT, account.notice)
+        assertEquals(1, account.orders?.size)
+        account.order("tx-1", OrderKind.START, true)
+        assertEquals("order tx-1 transmitter.start", api.asked.last())
+        account.signOut()
+        assertNull(account.orders)
+    }
+
+    @Test
+    fun withoutARightNothingIsOrderedOrAcknowledged() {
+        val api = Fake("reader")
+        val account = controller(api)
+        val alarm = Alarm("tx-1", "level_silence", Severity.CRITICAL, "", false, "")
+        account.acknowledge(alarm)
+        account.signIn(TARGET, "pedro", "a long password", "", false)
+        account.acknowledge(alarm)
+        account.orderChain("program", ChainOrder.Unlock)
+        account.order("tx-1", OrderKind.IDENTIFY, true)
+        account.refreshOrders()
+        assertEquals(listOf("login "), api.asked)
     }
 
     @Test

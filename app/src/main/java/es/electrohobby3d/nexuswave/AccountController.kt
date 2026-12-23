@@ -10,7 +10,7 @@ import java.util.concurrent.Executor
 /** What the last action ended in. [detail] is the short reason the server gave, when it gave one. */
 enum class Notice {
     CODE_REQUIRED, WRONG_LOGIN, TOO_MANY, NO_ACCOUNTS, UNEXPECTED, EXPIRED, FORBIDDEN, REFUSED, UNREACHABLE, CERTIFICATE, NO_NETWORK, TOO_LARGE,
-    UP_TO_DATE, PLAN_READY, STARTED,
+    UP_TO_DATE, PLAN_READY, STARTED, DONE, ORDER_SENT,
 }
 
 /**
@@ -30,6 +30,10 @@ class AccountController(private val api: ServerApi, private val vault: Credentia
     var detail by mutableStateOf("")
         private set
     var updates by mutableStateOf<UpdateStatus?>(null)
+        private set
+
+    /** The latest orders, as the server lists them. */
+    var orders by mutableStateOf<List<Sent>?>(null)
         private set
 
     /** A backup received and not yet saved to a file. */
@@ -97,6 +101,7 @@ class AccountController(private val api: ServerApi, private val vault: Credentia
         if (session != null) watch?.ended()
         session = null
         updates = null
+        orders = null
         backup = null
         busy = false
         clearNotice()
@@ -159,6 +164,31 @@ class AccountController(private val api: ServerApi, private val vault: Credentia
 
     fun backupSaved() {
         backup = null
+    }
+
+    /** Called only from the confirmation of the screen; the server decides again. */
+    fun acknowledge(alarm: Alarm) {
+        if (Right.ACKNOWLEDGE !in rights) return
+        asked({ api.acknowledge(it, alarm) }) { notice = Notice.DONE }
+    }
+
+    fun orderChain(chain: String, order: ChainOrder) {
+        if (Right.ORDER !in rights) return
+        asked({ api.orderChain(it, chain, order) }) { notice = Notice.DONE }
+    }
+
+    /** [allowStart] is the switch of the orders screen: without it an order that switches RF on is never sent. */
+    fun order(node: String, kind: OrderKind, allowStart: Boolean) {
+        if (Right.ORDER !in rights || (kind.startsRf && !allowStart)) return
+        asked({ api.order(it, node, kind) }) { refreshOrders(Notice.ORDER_SENT) }
+    }
+
+    fun refreshOrders(after: Notice? = null) {
+        if (Right.ORDER !in rights) return
+        asked({ api.orders(it) }) {
+            orders = it
+            notice = after
+        }
     }
 
     private fun noticeOf(reason: Lost): Notice = when (reason) {

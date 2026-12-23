@@ -85,6 +85,10 @@ fun ServerScreen(
                 Text(stringResource(if (it.online) R.string.node_online else R.string.node_offline, it.id, it.lastMessage))
             }
         }
+        val pending = answer?.alarms?.active?.count { !it.acknowledged } ?: 0
+        if (view.connection == Connection.CONNECTED && pending > 0) {
+            Text(stringResource(R.string.alarms_pending, pending), color = MaterialTheme.colorScheme.error)
+        }
         Menu(account, onOpen)
 
         Field(address, { address = it }, R.string.server_address, if (addressWrong) R.string.address_wrong else null)

@@ -142,7 +142,7 @@ class MainActivity : ComponentActivity() {
                             onOpen = { page = it },
                         )
                     } else {
-                        SubPage(page, account, listOfNotNull(target)) { page = Page.MAIN }
+                        SubPage(page, tracker.view(target != null, now), account, listOfNotNull(target)) { page = Page.MAIN }
                     }
                 }
             }
