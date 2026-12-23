@@ -13,7 +13,7 @@
 - Updates for administrators and technicians as their role allows: state, checking GitHub, sending a signed package, and installing or going back only after a confirmation and only when the server has each switched on. An administrator can save an encrypted backup to a file.
 - Several saved servers, an eye to show what is typed in the secret fields, help and about pages, and permission to reach the local network. Eight languages and tests. Not tried against a real installation or on a device.
 - README (eight languages): describe the colour theme selector, not seen on a device.
-- The default port of NEXUSWAVE-SERVER is now 18190 (it was 18090, which another program of the same machine uses); the defaults and examples here follow.
+- The default port of NEXUSWAVE-SERVER is now 18190 (it was 18090, which another program of the same machine uses); the defaults and examples here follow. That is the plain HTTP port on the server machine itself; from a phone the application uses the HTTPS port of the installation, 18543.
 - Colour themes with a selector on the first screen, the same catalogue as NEXUSWAVE-STUDIO: the brand theme (white, silver and blue) plus silver, ocean, forest, amber, violet, ruby and graphite, each dark and light, and two high contrast ones. "Follow the system" is the default and the choice is remembered on the phone. A test checks the contrast of every theme (WCAG AA; the high contrast ones AAA). Texts in the eight languages. It has not been seen on a device.
 - Screenshots in the eight READMEs, taken from the running software (`docs/screenshots/`); the captions say where the data comes from. The `Screenshots` workflow of NEXUSWAVE-DOCS takes them again.
 
