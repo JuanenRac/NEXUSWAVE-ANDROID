@@ -31,13 +31,13 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Où en est le projet :** la version 0.0.1 est une ébauche. Il existe une structure minimale avec ses tests ; les fonctions décrites ci-dessous sont prévues. Rien n'a été essayé sur du matériel réel.
+**Où en est le projet :** version 0.0.1. Au-delà de l'ébauche, il y a de premières pièces qui fonctionnent, essayées seulement avec des tests automatiques sur PC ; les autres fonctions décrites ci-dessous sont prévues. Rien n'a été essayé sur du matériel réel.
 
 ## Vue d'ensemble
 
 NEXUSWAVE est une plateforme modulaire de nœuds, de sous-systèmes et d'outils pour générer, traiter, distribuer, surveiller et contrôler la radiodiffusion FM analogique. Elle travaille en MPX bande de base ; elle ne génère ni n'amplifie de RF.
 
-L'application pour téléphone et tablette pour superviser et exploiter le système par le serveur, sans fonctions critiques en temps réel. Aujourd'hui : un premier écran et la règle des adresses du serveur. Le premier écran a aussi un sélecteur de thèmes de couleur, le même catalogue que NEXUSWAVE-STUDIO, avec le thème de la marque en premier ; le choix est mémorisé sur le téléphone. Il n'a pas été vu sur un appareil.
+L'application pour téléphone et tablette pour superviser et exploiter le système par le serveur, sans fonctions critiques en temps réel. Aujourd'hui, elle se connecte à NEXUSWAVE-SERVER uniquement en HTTPS, avec le certificat propre du serveur fixé par son empreinte, et montre l'état de la liaison et des nœuds ; les données anciennes ne sont jamais présentées comme l'état actuel. Elle offre la connexion avec rôles et second facteur facultatif (ou un jeton de lecture facultatif), plusieurs serveurs enregistrés, les mises à jour et la sauvegarde chiffrée selon le rôle, des pages d'aide et à propos, et peut transmettre la session à l'application de la montre après confirmation. Elle n'envoie aucun ordre aux nœuds et n'affiche pas encore les alarmes. Elle n'a pas été essayée contre une installation réelle. Le premier écran a aussi un sélecteur de thèmes de couleur, le même catalogue que NEXUSWAVE-STUDIO, avec le thème de la marque en premier ; le choix est mémorisé sur le téléphone. Il n'a pas été vu sur un appareil.
 
 ## Captures d'écran
 
@@ -53,8 +53,8 @@ L'application pour téléphone et tablette pour superviser et exploiter le syst�
 
 | Domaine | État | Signification |
 |---|---|---|
-| Logiciel | 🟠 | Ébauche minimale ; les fonctions prévues ne sont pas écrites. |
-| Tests | 🟠 | Les tests ne couvrent que l'ébauche. |
+| Logiciel | 🟠 | Écrit en partie : les premières pièces existent ; les autres fonctions prévues ne sont pas écrites. |
+| Tests | 🟠 | Tests automatiques sur PC avec des données inventées ; aucun matériel réel. |
 | Matériel | 🔴 | Rien n'a tourné sur du matériel réel. |
 | Documentation | 🟠 | Huit README et premières notes ; elle grandira avec le code. |
 

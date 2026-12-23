@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- README in eight languages brought up to date with what is on `main`, generated from NEXUSWAVE-DOCS. The picture is taken again on the emulator and the notes of the manifest say what the application does now.
+
 ### Added
 
 - Send the signed in session to the watch (NEXUSWAVE-WATCH-ANDROID) through the Data Layer of Wear OS, after a confirmation: address, certificate fingerprint and session token, never the password. Signing out erases it on the watch. Both packages must be signed with the same key. Eight languages and tests. Not tried on real devices.

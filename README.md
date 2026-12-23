@@ -31,13 +31,13 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Where it stands:** version 0.0.1 is a skeleton. What exists is a minimal structure with its tests; the features described below are planned. Nothing has been tried on real hardware.
+**Where it stands:** version 0.0.1. Beyond the skeleton there are first working pieces, tried only with automated tests on a PC; the rest of the features below are planned. Nothing has been tried on real hardware.
 
 ## Overview
 
 NEXUSWAVE is a modular platform of nodes, subsystems and tools to generate, process, distribute, monitor and control analog FM broadcast. It works with MPX baseband; it does not generate or amplify RF.
 
-The phone and tablet app to watch and operate the system through the server, with no real-time critical functions. Today it is a first screen and the rule for server addresses. The first screen also has a selector of colour themes, the same catalogue as NEXUSWAVE-STUDIO, with the brand theme first; the choice is remembered on the phone. It has not been seen on a device.
+The phone and tablet app to watch and operate the system through the server, with no real-time critical functions. Today it connects to NEXUSWAVE-SERVER over HTTPS only, with the server's own certificate fixed by its fingerprint, and shows the state of the link and of the nodes; old data is never shown as the state of now. It has sign-in with roles and an optional second factor (or an optional read token), several saved servers, updates and an encrypted backup as the role allows, help and about pages, and it can hand the session over to the watch app after a confirmation. It sends no order to the nodes and does not show alarms yet. It has not been tried against a real installation. The first screen also has a selector of colour themes, the same catalogue as NEXUSWAVE-STUDIO, with the brand theme first; the choice is remembered on the phone. It has not been seen on a device.
 
 ## Screenshots
 
@@ -53,8 +53,8 @@ The phone and tablet app to watch and operate the system through the server, wit
 
 | Area | State | What it means here |
 |---|---|---|
-| Software | 🟠 | A minimal skeleton; the planned features are not written. |
-| Tests | 🟠 | Tests cover only the skeleton. |
+| Software | 🟠 | Partly written: the first pieces exist; the rest of the planned features are not written. |
+| Tests | 🟠 | Automated tests on a PC with made-up data; no real equipment. |
 | Hardware | 🔴 | Nothing has run on real hardware. |
 | Documentation | 🟠 | Eight READMEs and first notes; it will grow with the code. |
 

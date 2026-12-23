@@ -31,13 +31,13 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Stand:** Version 0.0.1 ist ein Grundgerüst. Vorhanden ist eine minimale Struktur mit ihren Tests; die unten beschriebenen Funktionen sind geplant. Nichts wurde auf echter Hardware erprobt.
+**Stand:** Version 0.0.1. Über das Grundgerüst hinaus gibt es erste funktionierende Teile, nur mit automatischen Tests am PC erprobt; die übrigen unten beschriebenen Funktionen sind geplant. Nichts wurde auf echter Hardware erprobt.
 
 ## Überblick
 
 NEXUSWAVE ist eine modulare Plattform aus Knoten, Teilsystemen und Werkzeugen, um analogen UKW-Rundfunk zu erzeugen, zu verarbeiten, zu verteilen, zu überwachen und zu steuern. Sie arbeitet mit MPX im Basisband; sie erzeugt und verstärkt kein HF-Signal.
 
-Die App für Telefon und Tablet zum Überwachen und Bedienen über den Server, ohne zeitkritische Funktionen. Heute: ein erster Bildschirm und die Regel für Serveradressen. Der erste Bildschirm hat außerdem eine Auswahl von Farbthemen, denselben Katalog wie NEXUSWAVE-STUDIO, mit dem Markenthema zuerst; die Wahl bleibt auf dem Telefon gespeichert. Auf einem Gerät wurde es nicht gesehen.
+Die App für Telefon und Tablet zum Überwachen und Bedienen über den Server, ohne zeitkritische Funktionen. Heute verbindet sie sich nur über HTTPS mit NEXUSWAVE-SERVER, wobei das eigene Zertifikat des Servers über seinen Fingerabdruck festgelegt ist, und zeigt den Zustand der Verbindung und der Knoten; alte Daten werden nie als aktueller Stand angezeigt. Sie bietet Anmeldung mit Rollen und optionalem zweitem Faktor (oder ein optionales Lese-Token), mehrere gespeicherte Server, Aktualisierungen und verschlüsselte Sicherung je nach Rolle, Hilfe- und Info-Seiten und kann die Sitzung nach einer Bestätigung an die Uhr-App übergeben. Sie sendet keine Befehle an die Knoten und zeigt noch keine Alarme. Gegen eine echte Installation wurde sie nicht erprobt. Der erste Bildschirm hat außerdem eine Auswahl von Farbthemen, denselben Katalog wie NEXUSWAVE-STUDIO, mit dem Markenthema zuerst; die Wahl bleibt auf dem Telefon gespeichert. Auf einem Gerät wurde es nicht gesehen.
 
 ## Bildschirmfotos
 
@@ -53,8 +53,8 @@ Die App für Telefon und Tablet zum Überwachen und Bedienen über den Server, o
 
 | Bereich | Stand | Bedeutung |
 |---|---|---|
-| Software | 🟠 | Minimales Grundgerüst; die geplanten Funktionen fehlen. |
-| Tests | 🟠 | Die Tests decken nur das Grundgerüst ab. |
+| Software | 🟠 | Teilweise geschrieben: die ersten Teile sind da; die übrigen geplanten Funktionen fehlen. |
+| Tests | 🟠 | Automatische Tests am PC mit erfundenen Daten; keine echten Geräte. |
 | Hardware | 🔴 | Nichts lief auf echter Hardware. |
 | Dokumentation | 🟠 | Acht README und erste Notizen; wächst mit dem Code. |
 
