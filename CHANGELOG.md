@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- An operator is no longer offered to restart a node; administrators and technicians are, as the server now requires. Identify and the orders of the transmitter stay for the three roles. Eight languages and a test.
+
 ## [0.0.1] - Sign-in, alarms, chains and orders on the phone
 
 - README in eight languages brought up to date with what is on `main`, generated from NEXUSWAVE-DOCS. The picture is taken again on the emulator and the notes of the manifest say what the application does now.

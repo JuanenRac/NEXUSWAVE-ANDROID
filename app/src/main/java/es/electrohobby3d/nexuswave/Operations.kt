@@ -134,6 +134,9 @@ enum class OrderKind(val wire: String, val startsRf: Boolean = false) {
     STOP("transmitter.stop"),
 }
 
+/** The orders the account of [role] is offered: the server refuses [OrderKind.RESTART] to an operator. */
+fun ordersFor(role: String): List<OrderKind> = OrderKind.entries.filter { it != OrderKind.RESTART || role != "operator" }
+
 /** An order about the chains: it changes which leg is selected and nothing else. */
 sealed interface ChainOrder {
     data class Select(val leg: Leg) : ChainOrder

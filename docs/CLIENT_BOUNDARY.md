@@ -9,7 +9,7 @@ HTTPS only, port 18543 unless another is written. A certificate made by the inst
 ## Alarms, audio, chains and orders
 
 - Alarms, the audio chain and the main and backup chains are read with the rest of the state, every few seconds while the application is on screen. A server without one of these routes is said not to give that data.
-- Operators, technicians and administrators acknowledge alarms, order the chains (select, release, unlock) and order nodes; observers and a read token only read. The server decides again.
+- Operators, technicians and administrators acknowledge alarms, order the chains (select, release, unlock) and order nodes; observers and a read token only read. Restarting a node is offered to technicians and administrators only, not to operators. The server decides again.
 - Every order asks for confirmation and none is kept to be sent later. Chain orders only choose the selected path. `transmitter.start` is the one order that switches RF on: a box that is off on every visit has to be ticked first, and only that order carries `confirm`.
 
 ## Accounts, updates and backup

@@ -201,7 +201,7 @@ fun OrdersPage(view: LinkView, account: AccountController) {
         nodes.forEach { node ->
             Block {
                 Text(stringResource(if (node.online) R.string.node_online else R.string.node_offline, node.id, node.lastMessage))
-                OrderKind.entries.filter { !it.startsRf || allowStart }.chunked(2).forEach { pair ->
+                ordersFor(account.session?.role.orEmpty()).filter { !it.startsRf || allowStart }.chunked(2).forEach { pair ->
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         pair.forEach { kind ->
                             OutlinedButton(enabled = !account.busy, onClick = { asking = node.id to kind }) { Text(stringResource(orderText(kind))) }

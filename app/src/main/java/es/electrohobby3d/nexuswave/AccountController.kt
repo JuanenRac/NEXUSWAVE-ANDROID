@@ -180,6 +180,7 @@ class AccountController(private val api: ServerApi, private val vault: Credentia
     /** [allowStart] is the switch of the orders screen: without it an order that switches RF on is never sent. */
     fun order(node: String, kind: OrderKind, allowStart: Boolean) {
         if (Right.ORDER !in rights || (kind.startsRf && !allowStart)) return
+        if (kind !in ordersFor(session?.role.orEmpty())) return
         asked({ api.order(it, node, kind) }) { refreshOrders(Notice.ORDER_SENT) }
     }
 
