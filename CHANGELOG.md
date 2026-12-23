@@ -2,7 +2,11 @@
 
 ## [Unreleased]
 
+## [0.0.1] - Sign-in, alarms, chains and orders on the phone
+
 - README in eight languages brought up to date with what is on `main`, generated from NEXUSWAVE-DOCS. The picture is taken again on the emulator and the notes of the manifest say what the application does now.
+- Repository skeleton: manifest, documentation in eight languages, shared checks and CI.
+- Remote operation and monitoring from phone or tablet: first minimal structure with its tests.
 
 ### Added
 
@@ -39,7 +43,6 @@
 - The shared validator requires `evidence` and `hardware_bound` in the project manifest.
 - The workflows use the newer pinned versions of the actions they call.
 
-## [0.0.1]
+### Fixed
 
-- Repository skeleton: manifest, documentation in eight languages, shared checks and CI.
-- Remote operation and monitoring from phone or tablet: first minimal structure with its tests.
+- The release build no longer fails its lint check (`InvalidFragmentVersionForActivityResult`): the application requires `androidx.fragment` 1.8.9.
