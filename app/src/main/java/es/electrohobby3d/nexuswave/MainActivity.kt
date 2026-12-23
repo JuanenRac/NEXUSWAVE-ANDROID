@@ -74,7 +74,10 @@ private fun accountOf(context: Context): AccountController = sharedAccount ?: Ac
     NexuswaveApi(http),
     CredentialVault(PreferencesStore(context.applicationContext.getSharedPreferences("sign_in", Context.MODE_PRIVATE)), KeystoreBox("nexuswave-sign-in")),
     Executors.newSingleThreadExecutor(),
-).also { sharedAccount = it }
+).also {
+    it.watch = HandoffController(WearGateway(context.applicationContext), Executors.newSingleThreadExecutor(), System::currentTimeMillis)
+    sharedAccount = it
+}
 
 private fun targetOf(profile: Profile): Target? = targetOf(profile.values["address"].orEmpty(), profile.values["fingerprint"].orEmpty())
 
