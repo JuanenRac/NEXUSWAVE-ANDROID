@@ -18,5 +18,5 @@
   "parent": null,
   "native_version": "0.0.1",
   "build": "gradlew :app:testDebugUnitTest :app:assembleDebug",
-  "notes": "Repository skeleton. Nothing has been tried on real hardware."
+  "notes": "Connects to the server over HTTPS with a fixed certificate. Not tried against a real installation or on a device; nothing has been tried on real hardware."
 }

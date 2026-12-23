@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- README in eight languages brought up to date with what is on `main`, generated from NEXUSWAVE-DOCS. The picture is taken again on the emulator and the notes of the manifest say what the application does now.
+
 ### Added
 
 - Alarms of the server, with their title and action in the eight languages (the catalogue of NEXUSWAVE-CORE), acknowledging for operators, technicians and administrators after a confirmation, and a count of the pending ones on the first screen.

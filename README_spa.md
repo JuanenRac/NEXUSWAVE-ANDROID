@@ -31,13 +31,13 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Dónde está:** la versión 0.0.1 es un esqueleto. Lo que existe es una estructura mínima con sus pruebas; las funciones descritas abajo están previstas. Nada se ha probado en hardware real.
+**Dónde está:** versión 0.0.1. Además del esqueleto hay unas primeras piezas que funcionan, probadas solo con pruebas automáticas en un PC; el resto de las funciones de abajo están previstas. Nada se ha probado en hardware real.
 
 ## Resumen
 
 NEXUSWAVE es una plataforma modular de nodos, subsistemas y herramientas para generar, procesar, distribuir, supervisar y controlar radiodifusión FM analógica. Trabaja con MPX en banda base; no genera ni amplifica RF.
 
-La app de móvil y tableta para supervisar y operar el sistema a través del servidor, sin funciones críticas de tiempo real. Hoy es una primera pantalla y la regla de direcciones del servidor. La primera pantalla tiene además un selector de temas de color, el mismo catálogo que NEXUSWAVE-STUDIO, con el tema de la marca primero; la elección se recuerda en el móvil. No se ha visto en un dispositivo.
+La app de móvil y tableta para supervisar y operar el sistema a través del servidor, sin funciones críticas de tiempo real. Hoy se conecta a NEXUSWAVE-SERVER solo por HTTPS, con el certificado propio del servidor fijado por su huella, y muestra el estado del enlace y de los nodos; los datos antiguos nunca se muestran como el estado actual. Tiene inicio de sesión con roles y segundo factor opcional (o un token de lectura opcional), varios servidores guardados, actualizaciones y copia cifrada según el rol, páginas de ayuda y acerca de, y puede pasar la sesión a la app del reloj tras una confirmación. Muestra las alarmas, el audio y el RDS de cada nodo y las cadenas principal y de reserva; los roles autorizados reconocen alarmas, eligen un camino y envían órdenes a los nodos, cada una tras una confirmación. Arrancar un transmisor enciende la RF y exige marcar además una casilla. Probada solo contra dobles de prueba, no contra un servidor instalado ni en un aparato. La primera pantalla tiene además un selector de temas de color, el mismo catálogo que NEXUSWAVE-STUDIO, con el tema de la marca primero; la elección se recuerda en el móvil. No se ha visto en un dispositivo.
 
 ## Capturas de pantalla
 
@@ -53,8 +53,8 @@ La app de móvil y tableta para supervisar y operar el sistema a través del ser
 
 | Área | Estado | Qué significa aquí |
 |---|---|---|
-| Software | 🟠 | Esqueleto mínimo; las funciones previstas no están escritas. |
-| Pruebas | 🟠 | Las pruebas cubren solo el esqueleto. |
+| Software | 🟠 | Escrito en parte: existen las primeras piezas; el resto de las funciones previstas no está escrito. |
+| Pruebas | 🟠 | Pruebas automáticas en un PC con datos inventados; sin equipos reales. |
 | Hardware | 🔴 | Nada ha funcionado en hardware real. |
 | Documentación | 🟠 | Ocho README y primeras notas; crecerá con el código. |
 
