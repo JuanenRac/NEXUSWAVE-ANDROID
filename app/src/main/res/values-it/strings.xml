@@ -113,7 +113,7 @@
     <string name="token_hint">Solo per leggere senza account. Resta in memoria fino alla chiusura dell\'app</string>
     <string name="token_wrong">Un token non ha spazi</string>
     <string name="save">Salva</string>
-    <string name="help_roles">Ruoli: tutti e quattro leggono. Operatori e tecnici riconoscono anche gli allarmi e danno comandi; i tecnici vedono gli aggiornamenti; solo un amministratore installa e salva copie.</string>
+    <string name="help_roles">Ruoli: tutti e quattro leggono. Operatori e tecnici riconoscono anche gli allarmi e danno comandi; i tecnici vedono gli aggiornamenti; solo un amministratore installa e salva copie. Gli operatori non possono riavviare un nodo.</string>
     <string name="recovery_codes_left">È stato usato un codice di recupero. Rimasti: %1$d</string>
     <string name="watch_send">Invia questa sessione all\'orologio</string>
     <string name="watch_looking">Ricerca dell\'orologio…</string>

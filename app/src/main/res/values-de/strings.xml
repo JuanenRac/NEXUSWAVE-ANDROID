@@ -113,7 +113,7 @@
     <string name="token_hint">Nur zum Lesen ohne Konto. Bleibt bis zum Beenden der App im Speicher</string>
     <string name="token_wrong">Ein Token enthält keine Leerzeichen</string>
     <string name="save">Speichern</string>
-    <string name="help_roles">Rollen: alle vier lesen. Bediener und Techniker bestätigen außerdem Alarme und geben Befehle; Techniker sehen Aktualisierungen; nur ein Administrator installiert und sichert.</string>
+    <string name="help_roles">Rollen: alle vier lesen. Bediener und Techniker bestätigen außerdem Alarme und geben Befehle; Techniker sehen Aktualisierungen; nur ein Administrator installiert und sichert. Bediener können keinen Knoten neu starten.</string>
     <string name="recovery_codes_left">Ein Wiederherstellungscode wurde verwendet. Übrig: %1$d</string>
     <string name="watch_send">Diese Sitzung an die Uhr senden</string>
     <string name="watch_looking">Uhr wird gesucht…</string>

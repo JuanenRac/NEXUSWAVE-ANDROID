@@ -34,7 +34,7 @@ private class Fake(var role: String) : ServerApi {
     var answer: Answered<Unit> = Answered.Ok(Unit)
     val asked = mutableListOf<String>()
 
-    override fun rights(role: String) = if (role == "boss") Right.entries.toSet() else emptySet()
+    override fun rights(role: String) = if (role == "boss" || role == "operator") Right.entries.toSet() else emptySet()
     override fun login(target: Target, user: String, password: String, code: String): Login {
         asked.add("login $code")
         return login ?: Login.Ok(Session(target, "token", user, role, false))
@@ -131,6 +131,19 @@ class AccountControllerTest {
         assertEquals("order tx-1 transmitter.start", api.asked.last())
         account.signOut()
         assertNull(account.orders)
+    }
+
+    @Test
+    fun anOperatorNeverAsksToRestartANode() {
+        val api = Fake("operator")
+        val account = controller(api)
+        account.signIn(TARGET, "luis", "a long password", "", false)
+        account.order("tx-1", OrderKind.RESTART, true)
+        account.order("tx-1", OrderKind.IDENTIFY, false)
+        assertEquals(listOf("login ", "order tx-1 identify"), api.asked)
+        assertEquals(OrderKind.entries - OrderKind.RESTART, ordersFor("operator"))
+        assertEquals(OrderKind.entries, ordersFor("technician"))
+        assertEquals(OrderKind.entries, ordersFor("admin"))
     }
 
     @Test

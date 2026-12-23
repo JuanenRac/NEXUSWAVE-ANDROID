@@ -113,7 +113,7 @@
     <string name="token_hint">アカウントなしの読み取り専用。アプリ終了までメモリに保持します</string>
     <string name="token_wrong">トークンに空白は含まれません</string>
     <string name="save">保存</string>
-    <string name="help_roles">役割: 4 つすべてが閲覧できます。オペレーターと技術者はアラームの確認と指令もでき、技術者は更新を閲覧できます。インストールとバックアップは管理者のみです。</string>
+    <string name="help_roles">役割: 4 つすべてが閲覧できます。オペレーターと技術者はアラームの確認と指令もでき、技術者は更新を閲覧できます。インストールとバックアップは管理者のみです。オペレーターはノードを再起動できません。</string>
     <string name="recovery_codes_left">リカバリーコードを使用しました。残り：%1$d</string>
     <string name="watch_send">このセッションを時計に送る</string>
     <string name="watch_looking">時計を探しています…</string>

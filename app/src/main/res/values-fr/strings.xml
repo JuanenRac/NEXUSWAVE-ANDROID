@@ -113,7 +113,7 @@
     <string name="token_hint">Seulement pour lire sans compte. Gardé en mémoire jusqu\'à la fermeture de l\'application</string>
     <string name="token_wrong">Un jeton ne contient pas d\'espaces</string>
     <string name="save">Enregistrer</string>
-    <string name="help_roles">Rôles : les quatre lisent. Opérateurs et techniciens acquittent aussi les alarmes et donnent des ordres ; les techniciens voient les mises à jour ; seul un administrateur installe et sauvegarde.</string>
+    <string name="help_roles">Rôles : les quatre lisent. Opérateurs et techniciens acquittent aussi les alarmes et donnent des ordres ; les techniciens voient les mises à jour ; seul un administrateur installe et sauvegarde. Un opérateur ne peut pas redémarrer un nœud.</string>
     <string name="recovery_codes_left">Un code de récupération a été utilisé. Restants : %1$d</string>
     <string name="watch_send">Envoyer cette session à la montre</string>
     <string name="watch_looking">Recherche de la montre…</string>

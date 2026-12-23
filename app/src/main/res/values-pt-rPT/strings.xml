@@ -113,7 +113,7 @@
     <string name="token_hint">Só para ler sem conta. Fica em memória até fechar a aplicação</string>
     <string name="token_wrong">Um token não tem espaços</string>
     <string name="save">Guardar</string>
-    <string name="help_roles">Funções: as quatro leem. Operadores e técnicos também reconhecem alarmes e dão ordens; os técnicos veem as atualizações; só um administrador instala e faz cópias.</string>
+    <string name="help_roles">Funções: as quatro leem. Operadores e técnicos também reconhecem alarmes e dão ordens; os técnicos veem as atualizações; só um administrador instala e faz cópias. Os operadores não podem reiniciar um nó.</string>
     <string name="recovery_codes_left">Foi usado um código de recuperação. Restam: %1$d</string>
     <string name="watch_send">Enviar esta sessão para o relógio</string>
     <string name="watch_looking">A procurar o relógio…</string>

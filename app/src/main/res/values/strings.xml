@@ -114,7 +114,7 @@
     <string name="token_hint">Only to read without an account. Kept in memory until the application closes</string>
     <string name="token_wrong">A token has no spaces</string>
     <string name="save">Save</string>
-    <string name="help_roles">Roles: all four read. Operators and technicians also acknowledge alarms and give orders; technicians see updates; only an administrator installs and makes backups.</string>
+    <string name="help_roles">Roles: all four read. Operators and technicians also acknowledge alarms and give orders; technicians see updates; only an administrator installs and makes backups. Operators cannot restart a node.</string>
     <string name="recovery_codes_left">A recovery code was used. Left: %1$d</string>
     <string name="watch_send">Send this session to the watch</string>
     <string name="watch_looking">Looking for the watch…</string>
