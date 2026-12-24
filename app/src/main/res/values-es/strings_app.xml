@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of the lock of the phone and of the monitoring pages. -->
+<resources>
+    <string name="page_app">Seguridad y apartados</string>
+    <string name="lock_card_title">Bloqueo con el teléfono</string>
+    <string name="lock_has_biometric">Este teléfono tiene huella o rostro, y su PIN como alternativa.</string>
+    <string name="lock_has_pin">Este teléfono solo tiene PIN, patrón o contraseña: se pedirá eso.</string>
+    <string name="lock_has_none">Este teléfono no tiene bloqueo de pantalla, así que no se puede pedir nada. Pon un PIN, patrón o contraseña en los ajustes del teléfono.</string>
+    <string name="lock_open">Pedirlo para abrir la aplicación</string>
+    <string name="lock_open_help">Desactivado de fábrica. Siempre puedes entrar con la contraseña.</string>
+    <string name="lock_sensitive">Pedirlo antes de las órdenes que cambian algo</string>
+    <string name="lock_sensitive_help">Desactivado de fábrica. Parar una emisión nunca se retrasa.</string>
+    <string name="lock_grace">Cuánto vale una comprobación</string>
+    <string name="lock_grace_always">Siempre</string>
+    <string name="lock_grace_30s">30 s</string>
+    <string name="lock_grace_2m">2 min</string>
+    <string name="lock_grace_5m">5 min</string>
+    <string name="lock_prompt_title">Confirma que eres tú</string>
+    <string name="lock_prompt_open">Abrir la aplicación</string>
+    <string name="lock_prompt_change">Cambiar el bloqueo de la aplicación</string>
+    <string name="lock_prompt_order">Enviar esta orden</string>
+    <string name="lock_screen_title">La aplicación está bloqueada</string>
+    <string name="lock_screen_text">Confirma que eres tú con el bloqueo del teléfono.</string>
+    <string name="lock_unlock">Desbloquear</string>
+    <string name="lock_password_instead">No puedo: entrar con la contraseña</string>
+    <string name="lock_password_note">Esto olvida las sesiones guardadas y los accesos recordados en este teléfono. En el servidor no se toca nada.</string>
+    <string name="lock_failed">No se ha podido comprobar. Inténtalo de nuevo.</string>
+    <string name="sections_title">Apartados que se muestran</string>
+    <string name="sections_note">Apagar uno solo lo oculta en este teléfono.</string>
+    <string name="feature_meters">Vúmetros de nivel</string>
+    <string name="feature_history">Histórico de lecturas</string>
+    <string name="feature_emission">Registro de emisión</string>
+    <string name="page_history">Histórico</string>
+    <string name="page_emission">Registro de emisión</string>
+    <string name="period_hour">1 h</string>
+    <string name="period_6h">6 h</string>
+    <string name="period_day">24 h</string>
+    <string name="history_choose">Nodo</string>
+    <string name="history_none">No hay nada guardado en este periodo.</string>
+    <string name="history_kept">El servidor guarda %1$d h.</string>
+    <string name="history_range">Mínimo %1$s, máximo %2$s</string>
+    <string name="emission_none">No hay nada en el registro.</string>
+    <string name="emission_unavailable">El servidor no lleva registro de emisión.</string>
+    <string name="emission_now">en curso</string>
+    <string name="emission_interrupted">interrumpido</string>
+    <string name="meter_title">Entrada de audio, dBFS</string>
+    <string name="meter_left">Izquierdo</string>
+    <string name="meter_right">Derecho</string>
+    <string name="meter_silence">Silencio</string>
+    <string name="meter_clip">Saturación</string>
+    <string name="meter_stale">Las lecturas han dejado de llegar.</string>
+    <string name="meter_deviation">Desviación de pico</string>
+    <string name="meter_pilot">Piloto</string>
+</resources>

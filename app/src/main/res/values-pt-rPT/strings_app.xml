@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of the lock of the phone and of the monitoring pages. -->
+<resources>
+    <string name="page_app">Segurança e secções</string>
+    <string name="lock_card_title">Bloqueio com o telemóvel</string>
+    <string name="lock_has_biometric">Este telemóvel tem impressão digital ou rosto, com o PIN como alternativa.</string>
+    <string name="lock_has_pin">Este telemóvel só tem PIN, padrão ou palavra-passe: é isso que será pedido.</string>
+    <string name="lock_has_none">Este telemóvel não tem bloqueio de ecrã, por isso nada pode ser pedido. Defina um PIN, padrão ou palavra-passe nas definições do telemóvel.</string>
+    <string name="lock_open">Pedir para abrir a aplicação</string>
+    <string name="lock_open_help">Desligado de fábrica. Pode sempre entrar com a palavra-passe.</string>
+    <string name="lock_sensitive">Pedir antes das ordens que alteram algo</string>
+    <string name="lock_sensitive_help">Desligado de fábrica. Parar uma emissão nunca é atrasado.</string>
+    <string name="lock_grace">Quanto tempo vale uma verificação</string>
+    <string name="lock_grace_always">Sempre</string>
+    <string name="lock_grace_30s">30 s</string>
+    <string name="lock_grace_2m">2 min</string>
+    <string name="lock_grace_5m">5 min</string>
+    <string name="lock_prompt_title">Confirme que é você</string>
+    <string name="lock_prompt_open">Abrir a aplicação</string>
+    <string name="lock_prompt_change">Alterar o bloqueio da aplicação</string>
+    <string name="lock_prompt_order">Enviar esta ordem</string>
+    <string name="lock_screen_title">A aplicação está bloqueada</string>
+    <string name="lock_screen_text">Confirme que é você com o bloqueio do telemóvel.</string>
+    <string name="lock_unlock">Desbloquear</string>
+    <string name="lock_password_instead">Não consigo: entrar com a palavra-passe</string>
+    <string name="lock_password_note">Isto esquece as sessões guardadas e os acessos memorizados neste telemóvel. Nada é alterado no servidor.</string>
+    <string name="lock_failed">Não foi possível verificar. Tente novamente.</string>
+    <string name="sections_title">Secções mostradas</string>
+    <string name="sections_note">Desligar apenas a oculta neste telemóvel.</string>
+    <string name="feature_meters">Medidores de nível (VU)</string>
+    <string name="feature_history">Histórico de leituras</string>
+    <string name="feature_emission">Registo de emissão</string>
+    <string name="page_history">Histórico</string>
+    <string name="page_emission">Registo de emissão</string>
+    <string name="period_hour">1 h</string>
+    <string name="period_6h">6 h</string>
+    <string name="period_day">24 h</string>
+    <string name="history_choose">Nó</string>
+    <string name="history_none">Não há nada guardado neste período.</string>
+    <string name="history_kept">O servidor guarda %1$d h.</string>
+    <string name="history_range">Mínimo %1$s, máximo %2$s</string>
+    <string name="emission_none">O registo está vazio.</string>
+    <string name="emission_unavailable">O servidor não mantém registo de emissão.</string>
+    <string name="emission_now">a decorrer</string>
+    <string name="emission_interrupted">interrompido</string>
+    <string name="meter_title">Entrada de áudio, dBFS</string>
+    <string name="meter_left">Esquerdo</string>
+    <string name="meter_right">Direito</string>
+    <string name="meter_silence">Silêncio</string>
+    <string name="meter_clip">Saturação</string>
+    <string name="meter_stale">As leituras deixaram de chegar.</string>
+    <string name="meter_deviation">Desvio de pico</string>
+    <string name="meter_pilot">Piloto</string>
+</resources>

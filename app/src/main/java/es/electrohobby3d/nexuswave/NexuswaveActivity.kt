@@ -33,6 +33,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -75,6 +77,14 @@ private val http = Http { _, url -> url.openConnection() }
 
 /** One for the whole run, so turning the phone does not sign out. */
 private var sharedAccount: AccountController? = null
+private var sharedRecords: RecordsController? = null
+
+/** The lock of the phone: the rules of the run, the screen over everything and the phone's question of this activity. */
+private var sharedPolicy: LockPolicy? = null
+private var currentPhone: PhoneLock? = null
+private var appLocked by mutableStateOf(false)
+
+private fun recordsOf(): RecordsController = sharedRecords ?: RecordsController(http, Executors.newSingleThreadExecutor()).also { sharedRecords = it }
 
 /** The splash is shown once for each start of the application. */
 private var splashShown = false
@@ -103,6 +113,8 @@ class NexuswaveActivity : ComponentActivity() {
     private var localNetworkDenied by mutableStateOf(false)
     private var worker: ScheduledExecutorService? = null
     private lateinit var account: AccountController
+    private lateinit var gate: LockGate
+    private lateinit var features: AppFeatures
     private val permission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         localNetworkDenied = !granted
     }
@@ -113,6 +125,16 @@ class NexuswaveActivity : ComponentActivity() {
         val servers = getSharedPreferences("server", Context.MODE_PRIVATE)
         book = servers.getString("book", null)?.let(ProfileBook::decode) ?: ProfileBook()
         account = accountOf(this)
+        val choices = PreferencesStore(getSharedPreferences("app_choices", Context.MODE_PRIVATE))
+        features = AppFeatures(choices)
+        val settingsOfLock = LockSettings(choices)
+        val phone = PhoneLock(this)
+        currentPhone = phone
+        val first = sharedPolicy == null
+        val policy = sharedPolicy ?: LockPolicy(settingsOfLock, { currentPhone?.availability() ?: LockAvailability.None }).also { sharedPolicy = it }
+        gate = LockGate(policy, settingsOfLock, phone)
+        // A new run of the application starts locked when the person chose so, also when the activity is being restored.
+        if (first) appLocked = policy.openRequired()
         if (savedInstanceState == null) restoreSession()
         setContent {
             var choice by rememberSaveable { mutableStateOf(stored.load()) }
@@ -131,6 +153,7 @@ class NexuswaveActivity : ComponentActivity() {
                 enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
             }
             MaterialTheme(colorScheme = colorScheme(theme)) {
+                CompositionLocalProvider(LocalLockGate provides gate, LocalFeatures provides features) {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     LaunchedEffect(Unit) {
                         while (true) {
@@ -145,6 +168,10 @@ class NexuswaveActivity : ComponentActivity() {
                     if (account.session != null && browsing) browsing = false
                     val onBook: (ProfileBook) -> Unit = { useBook(servers, it) }
                     when {
+                        appLocked -> LockScreen(gate, onUnlocked = { appLocked = false }, onPasswordInstead = {
+                            passwordInstead()
+                            browsing = false
+                        })
                         account.restoring -> RestoringScreen()
                         entry -> LoginScreen(view, book, account, localNetworkDenied, onBook = onBook, onBrowse = { browsing = true })
                         else -> Shell(
@@ -169,6 +196,7 @@ class NexuswaveActivity : ComponentActivity() {
                             splash = false
                         }
                     }
+                }
                 }
             }
         }
@@ -237,11 +265,28 @@ class NexuswaveActivity : ComponentActivity() {
                         Page.STATUS -> ConnectionCard(view, localNetworkDenied)
                         Page.MORE -> MorePage(account, theme, onTheme, onOpen = onPage, onAccount = { profile = true })
                         Page.SERVER -> ServerPage(book, onBook)
+                        Page.APP -> AppPage()
+                        Page.HISTORY, Page.EMISSION -> {
+                            val records = recordsOf()
+                            val session = account.session
+                            val reader = session?.let { Reader(it.target, it.token) } ?: targetOf(book.current)?.let { Reader(it, ReadToken.value.takeIf(::isToken)) }
+                            SideEffect { records.use(reader) }
+                            if (page == Page.HISTORY) HistoryPage(records) else EmissionPage(records)
+                        }
                         else -> PageBody(page, view, account)
                     }
                 }
             }
         }
+    }
+
+    /** The person cannot give the phone's lock: everything that would sign in by itself is forgotten and the sign-in asks for the password. */
+    private fun passwordInstead() {
+        account.signOut()
+        account.drop()
+        listOf("sessions", "sign_in").forEach { getSharedPreferences(it, Context.MODE_PRIVATE).edit().clear().apply() }
+        ReadToken.value = ""
+        appLocked = false
     }
 
     /** The saved servers changed: who was signed in belongs to the old one. */
@@ -269,6 +314,7 @@ class NexuswaveActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
+        if (sharedPolicy?.returned() == true) appLocked = true
         if (Build.VERSION.SDK_INT >= LOCAL_NETWORK_SDK && checkSelfPermission(LOCAL_NETWORK) == PackageManager.PERMISSION_GRANTED) {
             localNetworkDenied = false
         }
@@ -281,6 +327,7 @@ class NexuswaveActivity : ComponentActivity() {
     override fun onStop() {
         worker?.shutdownNow()
         worker = null
+        if (!isChangingConfigurations) sharedPolicy?.left()
         super.onStop()
     }
 

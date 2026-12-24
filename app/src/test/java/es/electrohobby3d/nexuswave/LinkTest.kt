@@ -158,7 +158,7 @@ class LinkTest {
                 "/api/v1/info" -> """{"name":"nexuswave-server","version":"0.0.2"}"""
                 "/api/v1/nodes" -> """{"nodes":[]}"""
                 "/api/v1/alarms" -> """{"active":[{"node_id":"tx-1","code":"level_silence","severity":"critical","acknowledged":false}],"history":[]}"""
-                "/api/v1/chain" -> """{"simulated":true,"nodes":[]}"""
+                "/api/v1/chain?detail=meters" -> """{"simulated":true,"nodes":[]}"""
                 "/api/v1/redundancy" -> """{"simulated":true,"chains":[{"chain_id":"program-sim","active":"backup","mode":"automatic","locks":[],"legs":[]}]}"""
                 "/api/v1/redundancy/program-sim/events" -> """{"events":[{"sequence":1,"kind":"switch","reason":"link","leg":"backup"}]}"""
                 else -> "{}"

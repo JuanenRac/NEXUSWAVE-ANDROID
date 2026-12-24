@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of the lock of the phone and of the monitoring pages. -->
+<resources>
+    <string name="page_app">Security and sections</string>
+    <string name="lock_card_title">Lock with the phone</string>
+    <string name="lock_has_biometric">This phone has fingerprint or face, with its PIN as the way out.</string>
+    <string name="lock_has_pin">This phone only has a PIN, pattern or password: that is what will be asked.</string>
+    <string name="lock_has_none">This phone has no screen lock, so nothing can be asked. Set a PIN, pattern or password in the settings of the phone.</string>
+    <string name="lock_open">Ask to open the application</string>
+    <string name="lock_open_help">Off at the factory. You can always get in with the password instead.</string>
+    <string name="lock_sensitive">Ask before orders that change something</string>
+    <string name="lock_sensitive_help">Off at the factory. Stopping a transmission is never delayed.</string>
+    <string name="lock_grace">How long one check counts</string>
+    <string name="lock_grace_always">Every time</string>
+    <string name="lock_grace_30s">30 s</string>
+    <string name="lock_grace_2m">2 min</string>
+    <string name="lock_grace_5m">5 min</string>
+    <string name="lock_prompt_title">Confirm it is you</string>
+    <string name="lock_prompt_open">Open the application</string>
+    <string name="lock_prompt_change">Change the lock of the application</string>
+    <string name="lock_prompt_order">Send this order</string>
+    <string name="lock_screen_title">The application is locked</string>
+    <string name="lock_screen_text">Confirm it is you with the lock of the phone.</string>
+    <string name="lock_unlock">Unlock</string>
+    <string name="lock_password_instead">I cannot: sign in with the password</string>
+    <string name="lock_password_note">This forgets the kept sessions and remembered sign-ins on this phone. Nothing on the server is touched.</string>
+    <string name="lock_failed">Could not check. Try again.</string>
+    <string name="sections_title">Sections shown</string>
+    <string name="sections_note">Turning one off only hides it on this phone.</string>
+    <string name="feature_meters">Level meters (VU)</string>
+    <string name="feature_history">History of readings</string>
+    <string name="feature_emission">Emission log</string>
+    <string name="page_history">History</string>
+    <string name="page_emission">Emission log</string>
+    <string name="period_hour">1 h</string>
+    <string name="period_6h">6 h</string>
+    <string name="period_day">24 h</string>
+    <string name="history_choose">Node</string>
+    <string name="history_none">Nothing kept for this period.</string>
+    <string name="history_kept">The server keeps %1$d h.</string>
+    <string name="history_range">Lowest %1$s, highest %2$s</string>
+    <string name="emission_none">Nothing in the log.</string>
+    <string name="emission_unavailable">The server keeps no emission log.</string>
+    <string name="emission_now">on air now</string>
+    <string name="emission_interrupted">interrupted</string>
+    <string name="meter_title">Audio input, dBFS</string>
+    <string name="meter_left">Left</string>
+    <string name="meter_right">Right</string>
+    <string name="meter_silence">Silence</string>
+    <string name="meter_clip">Clipping</string>
+    <string name="meter_stale">The readings have stopped arriving.</string>
+    <string name="meter_deviation">Peak deviation</string>
+    <string name="meter_pilot">Pilot</string>
+</resources>
