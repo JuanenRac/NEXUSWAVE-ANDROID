@@ -143,6 +143,9 @@
     <string name="kind_raised">発生</string>
     <string name="kind_acknowledged">確認</string>
     <string name="kind_cleared">解消</string>
+    <string name="alarm_reading">測定値: %1$s</string>
+    <string name="alarm_since">発生時刻: %1$s</string>
+    <string name="alarm_lasted">継続時間: %1$s</string>
     <string name="simulated_data">シミュレーションのデータ</string>
     <string name="no_audio">音声を報告するノードはありません。</string>
     <string name="audio_level">レベル %1$.1f dBFS、クロック偏差 %2$.1f ppm</string>

@@ -143,6 +143,9 @@
     <string name="kind_raised">Ativado</string>
     <string name="kind_acknowledged">Reconhecido</string>
     <string name="kind_cleared">Resolvido</string>
+    <string name="alarm_reading">Leitura: %1$s</string>
+    <string name="alarm_since">Desde %1$s</string>
+    <string name="alarm_lasted">Ativo durante %1$s</string>
     <string name="simulated_data">Dados simulados</string>
     <string name="no_audio">Nenhum nó comunica o seu áudio.</string>
     <string name="audio_level">Nível %1$.1f dBFS, desvio de relógio %2$.1f ppm</string>

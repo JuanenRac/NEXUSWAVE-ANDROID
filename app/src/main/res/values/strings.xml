@@ -144,6 +144,9 @@
     <string name="kind_raised">Raised</string>
     <string name="kind_acknowledged">Acknowledged</string>
     <string name="kind_cleared">Cleared</string>
+    <string name="alarm_reading">Reading: %1$s</string>
+    <string name="alarm_since">Since %1$s</string>
+    <string name="alarm_lasted">Active for %1$s</string>
     <string name="simulated_data">Simulated data</string>
     <string name="no_audio">No node reports its audio.</string>
     <string name="audio_level">Level %1$.1f dBFS, clock drift %2$.1f ppm</string>

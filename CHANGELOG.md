@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Alarms: the reading that raised one, the mark of simulated values and since when it is active; in the latest changes, when each one happened, who acknowledged it and how long the alarm lasted. Eight languages and tests.
 - CodeQL workflow: newer pinned version of the CodeQL action.
 - The project manifest and the texts of the README files (eight languages) describe what the repository does today in place of calling it a skeleton.
 - An operator is no longer offered to restart a node; administrators and technicians are, as the server now requires. Identify and the orders of the transmitter stay for the three roles. Eight languages and a test.

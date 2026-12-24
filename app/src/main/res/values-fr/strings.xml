@@ -143,6 +143,9 @@
     <string name="kind_raised">Déclenchée</string>
     <string name="kind_acknowledged">Acquittée</string>
     <string name="kind_cleared">Disparue</string>
+    <string name="alarm_reading">Mesure : %1$s</string>
+    <string name="alarm_since">Depuis %1$s</string>
+    <string name="alarm_lasted">Active pendant %1$s</string>
     <string name="simulated_data">Données simulées</string>
     <string name="no_audio">Aucun nœud ne rapporte son audio.</string>
     <string name="audio_level">Niveau %1$.1f dBFS, dérive d\'horloge %2$.1f ppm</string>

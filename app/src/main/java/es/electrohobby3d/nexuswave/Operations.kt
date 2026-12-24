@@ -12,9 +12,18 @@ private val CODE = Regex("^[a-z0-9_]{1,64}$")
 
 enum class Severity { INFO, WARNING, CRITICAL }
 
-data class Alarm(val node: String, val code: String, val severity: Severity, val message: String, val acknowledged: Boolean, val acknowledgedBy: String)
+data class Alarm(
+    val node: String,
+    val code: String,
+    val severity: Severity,
+    val message: String,
+    val acknowledged: Boolean,
+    val acknowledgedBy: String,
+    val sinceMs: Long = 0,
+)
 
-data class AlarmChange(val node: String, val code: String, val severity: Severity, val kind: String)
+/** [actor] is who acknowledged it; empty for the other kinds. */
+data class AlarmChange(val node: String, val code: String, val severity: Severity, val kind: String, val atMs: Long = 0, val actor: String = "")
 
 data class Alarms(val active: List<Alarm>, val history: List<AlarmChange>)
 
@@ -70,13 +79,46 @@ fun alarmsOf(body: String): Alarms? {
             val node = it.optString("node_id")
             val code = it.optString("code")
             if (!ID.matches(node) || !CODE.matches(code)) return@mapNotNull null
-            Alarm(node, code, severity, it.optString("message").take(256), it.optBoolean("acknowledged"), it.optString("acknowledged_by").take(64))
+            Alarm(node, code, severity, it.optString("message").take(256), it.optBoolean("acknowledged"), it.optString("acknowledged_by").take(64), it.optLong("since_ms"))
         },
         history.objects().mapNotNull {
             val severity = severityOf(it.optString("severity")) ?: return@mapNotNull null
-            AlarmChange(it.optString("node_id"), it.optString("code"), severity, it.optString("kind"))
+            AlarmChange(it.optString("node_id"), it.optString("code"), severity, it.optString("kind"), it.optLong("at_ms"), it.optString("actor").take(64))
         },
     )
+}
+
+/** NEXUSWAVE-MONITORING ends the message of an alarm of simulated readings with this mark. */
+private const val SIMULATED_MARK = "[simulated]"
+
+data class Reading(val text: String, val simulated: Boolean)
+
+/** The reading a message holds, without the mark, and whether it had it. */
+fun readingOf(message: String): Reading {
+    val text = message.trim()
+    return if (text.endsWith(SIMULATED_MARK)) Reading(text.removeSuffix(SIMULATED_MARK).trim(), true) else Reading(text, false)
+}
+
+/** "8 s", "2 min 5 s" or "3 h 20 min": the unit symbols are the same in the eight languages. */
+fun durationText(ms: Long): String {
+    val seconds = (maxOf(0L, ms) + 500) / 1000
+    return when {
+        seconds < 60 -> "$seconds s"
+        seconds < 3600 -> "${seconds / 60} min ${seconds % 60} s"
+        else -> "${seconds / 3600} h ${seconds / 60 % 60} min"
+    }
+}
+
+/**
+ * For the "cleared" entry at [index] of a history that is newest first: how long the alarm was active. A change of severity
+ * raises it again, so the oldest "raised" since the previous "cleared" counts. Null when the entry is not a clearing or its
+ * beginning is no longer in the history.
+ */
+fun lastedMs(history: List<AlarmChange>, index: Int): Long? {
+    val end = history.getOrNull(index)?.takeIf { it.kind == "cleared" } ?: return null
+    val before = history.drop(index + 1).filter { it.node == end.node && it.code == end.code }.takeWhile { it.kind != "cleared" }
+    val began = before.lastOrNull { it.kind == "raised" } ?: return null
+    return end.atMs - began.atMs
 }
 
 fun audioOf(body: String): AudioChain? {
