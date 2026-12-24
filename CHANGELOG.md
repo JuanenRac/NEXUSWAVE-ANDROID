@@ -5,6 +5,10 @@
 - The project manifest and the texts of the README files (eight languages) describe what the repository does today in place of calling it a skeleton.
 - An operator is no longer offered to restart a node; administrators and technicians are, as the server now requires. Identify and the orders of the transmitter stay for the three roles. Eight languages and a test.
 
+### Added
+
+- Workflow `Release APK starts` (`.github/workflows/release-smoke.yml`, with `tools/release_smoke.sh`): builds the release APK, signs it with a throwaway key made in the run, starts it twice in an emulator and fails when the app closes. It runs on pull requests that change the app or its build, and by hand. No release key is in it.
+
 ## [0.0.1] - Sign-in, alarms, chains and orders on the phone
 
 - README in eight languages brought up to date with what is on `main`, generated from NEXUSWAVE-DOCS. The picture is taken again on the emulator and the notes of the manifest say what the application does now.
