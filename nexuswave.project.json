@@ -18,5 +18,5 @@
   "parent": null,
   "native_version": "0.0.1",
   "build": "gradlew :app:testDebugUnitTest :app:assembleDebug",
-  "notes": "Connects to the server over HTTPS with a fixed certificate. Not tried against a real installation or on a device; nothing has been tried on real hardware."
+  "notes": "Phone app that connects to the server over HTTPS with a confirmed certificate and shows alarms, audio, RDS and the main and backup chains; the roles that may do it acknowledge alarms, select a path and send orders after a confirmation. Tried only against test doubles, not against an installed server or on a device. Nothing has been tried on real hardware."
 }
