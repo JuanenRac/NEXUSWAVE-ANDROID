@@ -30,6 +30,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -40,7 +42,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 
 /** The first five are on the bar at the bottom (orders only for who may give them); the rest open from the last of them. */
-enum class Page { STATUS, ALARMS, AUDIO, REDUNDANCY, ORDERS, MORE, SERVER, UPDATES, BACKUP, HELP, ABOUT }
+enum class Page { STATUS, ALARMS, AUDIO, REDUNDANCY, ORDERS, MORE, SERVER, UPDATES, BACKUP, HELP, ABOUT, HISTORY, EMISSION, APP }
 
 internal fun noticeText(notice: Notice): Int = when (notice) {
     Notice.CODE_REQUIRED -> R.string.notice_code_required
@@ -75,11 +77,29 @@ internal fun PlainField(value: String, onChange: (String) -> Unit, label: String
 }
 
 @Composable
-fun Confirm(text: String, onYes: () -> Unit, onNo: () -> Unit) {
+fun Confirm(text: String, onYes: () -> Unit, onNo: () -> Unit, sensitive: Boolean = true) {
+    val gate = LocalLockGate.current
+    val scope = rememberCoroutineScope()
+    var asking by remember { mutableStateOf(false) }
+    val title = stringResource(R.string.lock_prompt_title)
+    val subtitle = stringResource(R.string.lock_prompt_order)
+    // Gone with its question, an order is not sent: the phone's answer is waited for inside the dialog.
+    val yes: () -> Unit = {
+        if (!sensitive || gate == null) {
+            onYes()
+        } else if (!asking) {
+            asking = true
+            scope.launch {
+                val allowed = gate.allow(title, subtitle)
+                asking = false
+                if (allowed) onYes()
+            }
+        }
+    }
     AlertDialog(
         onDismissRequest = onNo,
         text = { Text(text) },
-        confirmButton = { TextButton(onClick = onYes) { Text(stringResource(R.string.confirm)) } },
+        confirmButton = { TextButton(onClick = yes) { Text(stringResource(R.string.confirm)) } },
         dismissButton = { TextButton(onClick = onNo) { Text(stringResource(R.string.cancel)) } },
     )
 }
@@ -132,6 +152,9 @@ internal fun pageTitle(page: Page): Int = when (page) {
     Page.BACKUP -> R.string.backup
     Page.HELP -> R.string.help
     Page.ABOUT -> R.string.about
+    Page.HISTORY -> R.string.page_history
+    Page.EMISSION -> R.string.page_emission
+    Page.APP -> R.string.page_app
 }
 
 /** The last page of the bar. Updates and backup appear only for an account that may use them. */
@@ -139,9 +162,12 @@ internal fun pageTitle(page: Page): Int = when (page) {
 fun MorePage(account: AccountController, theme: String, onTheme: (String) -> Unit, onOpen: (Page) -> Unit, onAccount: () -> Unit) {
     val rights = account.rights
     val pages = buildList {
+        if (featureOn(Feature.HISTORY)) add(Page.HISTORY)
+        if (featureOn(Feature.EMISSION)) add(Page.EMISSION)
         add(Page.SERVER)
         if (Right.SEE_UPDATES in rights) add(Page.UPDATES)
         if (Right.BACKUP in rights) add(Page.BACKUP)
+        add(Page.APP)
         add(Page.HELP)
         add(Page.ABOUT)
     }

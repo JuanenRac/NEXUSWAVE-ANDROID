@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of the lock of the phone and of the monitoring pages. -->
+<resources>
+    <string name="page_app">Sicherheit und Bereiche</string>
+    <string name="lock_card_title">Sperre mit dem Telefon</string>
+    <string name="lock_has_biometric">Dieses Telefon hat Fingerabdruck oder Gesicht, mit der PIN als Ausweg.</string>
+    <string name="lock_has_pin">Dieses Telefon hat nur PIN, Muster oder Passwort: danach wird gefragt.</string>
+    <string name="lock_has_none">Dieses Telefon hat keine Bildschirmsperre, daher kann nichts verlangt werden. Richte in den Telefoneinstellungen PIN, Muster oder Passwort ein.</string>
+    <string name="lock_open">Zum Öffnen der App verlangen</string>
+    <string name="lock_open_help">Ab Werk aus. Du kommst immer auch mit dem Passwort hinein.</string>
+    <string name="lock_sensitive">Vor Befehlen verlangen, die etwas ändern</string>
+    <string name="lock_sensitive_help">Ab Werk aus. Das Beenden einer Sendung wird nie verzögert.</string>
+    <string name="lock_grace">Wie lange eine Prüfung gilt</string>
+    <string name="lock_grace_always">Jedes Mal</string>
+    <string name="lock_grace_30s">30 s</string>
+    <string name="lock_grace_2m">2 min</string>
+    <string name="lock_grace_5m">5 min</string>
+    <string name="lock_prompt_title">Bestätige, dass du es bist</string>
+    <string name="lock_prompt_open">App öffnen</string>
+    <string name="lock_prompt_change">Sperre der App ändern</string>
+    <string name="lock_prompt_order">Diesen Befehl senden</string>
+    <string name="lock_screen_title">Die App ist gesperrt</string>
+    <string name="lock_screen_text">Bestätige mit der Telefonsperre, dass du es bist.</string>
+    <string name="lock_unlock">Entsperren</string>
+    <string name="lock_password_instead">Geht nicht: mit dem Passwort anmelden</string>
+    <string name="lock_password_note">Damit werden gespeicherte Sitzungen und Anmeldungen auf diesem Telefon vergessen. Am Server ändert sich nichts.</string>
+    <string name="lock_failed">Prüfung fehlgeschlagen. Versuche es erneut.</string>
+    <string name="sections_title">Angezeigte Bereiche</string>
+    <string name="sections_note">Ausschalten blendet ihn nur auf diesem Telefon aus.</string>
+    <string name="feature_meters">Pegelanzeigen (VU)</string>
+    <string name="feature_history">Messwertverlauf</string>
+    <string name="feature_emission">Sendeprotokoll</string>
+    <string name="page_history">Verlauf</string>
+    <string name="page_emission">Sendeprotokoll</string>
+    <string name="period_hour">1 h</string>
+    <string name="period_6h">6 h</string>
+    <string name="period_day">24 h</string>
+    <string name="history_choose">Knoten</string>
+    <string name="history_none">Für diesen Zeitraum ist nichts gespeichert.</string>
+    <string name="history_kept">Der Server speichert %1$d h.</string>
+    <string name="history_range">Minimum %1$s, Maximum %2$s</string>
+    <string name="emission_none">Das Protokoll ist leer.</string>
+    <string name="emission_unavailable">Der Server führt kein Sendeprotokoll.</string>
+    <string name="emission_now">läuft gerade</string>
+    <string name="emission_interrupted">unterbrochen</string>
+    <string name="meter_title">Audioeingang, dBFS</string>
+    <string name="meter_left">Links</string>
+    <string name="meter_right">Rechts</string>
+    <string name="meter_silence">Stille</string>
+    <string name="meter_clip">Übersteuerung</string>
+    <string name="meter_stale">Die Messwerte kommen nicht mehr an.</string>
+    <string name="meter_deviation">Spitzenhub</string>
+    <string name="meter_pilot">Pilotton</string>
+</resources>

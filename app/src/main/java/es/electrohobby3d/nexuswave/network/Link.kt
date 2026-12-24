@@ -116,7 +116,7 @@ fun probe(http: Http, target: Target, bearer: String?): Attempt {
     // Without the nodes there is no permission to read; the other routes are not tried.
     if (nodes == null) return Attempt.Ok(Answer(name.optString("version").take(32), null, false))
     val alarms = get(http, target, "/api/v1/alarms", secret, ALARMS_LIMIT)?.let(::alarmsOf)
-    val audio = get(http, target, "/api/v1/chain", secret)?.let(::audioOf)
+    val audio = get(http, target, "/api/v1/chain?detail=meters", secret)?.let(::audioOf)
     return Attempt.Ok(Answer(name.optString("version").take(32), nodes, false, alarms, audio, redundancyWithEvents(http, target, secret)))
 }
 

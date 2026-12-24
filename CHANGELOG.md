@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+- Optional lock with the phone (fingerprint, face, PIN, pattern or password): to open the application, before orders that change something, and how long one check counts. Both off by factory; a phone without a screen lock is never shut out and the locked screen offers signing in again with the password. Stopping a transmission is never held back by it.
+- Level meters of the audio input of each node on the audio page, with silence, clipping and composite figures, when the server gives them; readings that stop arriving are not shown as current, and simulated values are marked.
+- History of the readings of a node (1 h, 6 h, 24 h) and the emission log, as NEXUSWAVE-SERVER gives them. Read only.
+- A page for the lock and for switching each new section off on the phone. Eight languages and tests. Not tried on a device.
+
 ## [0.0.2] - New sign-in and logo at start
 
 - Sign-in as the first screen, as in the other phone applications of the family: official logo, state of the link, server address and certificate fingerprint, user, password with an eye, "remember me", the one-time code as its own step, saved servers, clear errors, where the first user of a new server comes from, and reading without an account. The session is kept encrypted on the phone (never the password) until it expires or the person signs out. Eight languages and tests. Not tried on a device.

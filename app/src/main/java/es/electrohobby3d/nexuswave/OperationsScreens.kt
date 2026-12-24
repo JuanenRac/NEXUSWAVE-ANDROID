@@ -127,12 +127,15 @@ fun AlarmsPage(view: LinkView, account: AccountController) {
 
 @Composable
 fun AudioPage(view: LinkView) {
+    val meters = featureOn(Feature.METERS)
     Current(view, view.answer?.audio, R.string.not_offered) { chain ->
         if (chain.simulated) Text(stringResource(R.string.simulated_data))
         if (chain.nodes.isEmpty()) Text(stringResource(R.string.no_audio))
         chain.nodes.forEach {
             Block {
                 Text(it.node, style = MaterialTheme.typography.titleMedium)
+                if (it.simulated) Text(stringResource(R.string.simulated_data), color = MaterialTheme.colorScheme.tertiary)
+                if (meters) NodeMeters(it.node, it.meters, it.updatedMs)
                 Text(stringResource(R.string.audio_level, it.levelDbfs, it.driftPpm))
                 Text(stringResource(R.string.audio_rtp, it.received, it.lost, it.reordered))
                 Text(stringResource(when {
@@ -238,6 +241,6 @@ fun OrdersPage(view: LinkView, account: AccountController) {
         Confirm(stringResource(if (kind.startsRf) R.string.start_confirm else R.string.order_confirm, stringResource(orderText(kind)), node), {
             asking = null
             account.order(node, kind, allowStart)
-        }, { asking = null })
+        }, { asking = null }, sensitive = kind != OrderKind.STOP)
     }
 }

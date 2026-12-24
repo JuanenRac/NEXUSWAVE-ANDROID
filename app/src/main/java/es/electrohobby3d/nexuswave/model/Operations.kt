@@ -41,6 +41,10 @@ data class AudioNode(
     val limiterActive: Boolean,
     val pi: String,
     val ps: String,
+    /** Null when the node or the server gives none. */
+    val meters: Meters? = null,
+    val updatedMs: Long = 0,
+    val simulated: Boolean = false,
 )
 
 data class AudioChain(val simulated: Boolean, val nodes: List<AudioNode>)
@@ -139,6 +143,7 @@ fun audioOf(body: String): AudioChain? {
                 rtp?.optLong("received") ?: 0, rtp?.optLong("lost") ?: 0, rtp?.optLong("reordered") ?: 0,
                 limiter?.optBoolean("enabled") == true, limiter?.optBoolean("active") == true,
                 rds?.optString("pi").orEmpty().take(4), rds?.optString("ps").orEmpty().take(8),
+                metersOf(it), it.optLong("updated_ms"), it.optBoolean("simulated"),
             )
         },
     )

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of the lock of the phone and of the monitoring pages. -->
+<resources>
+    <string name="page_app">セキュリティと表示項目</string>
+    <string name="lock_card_title">スマートフォンのロックを使う</string>
+    <string name="lock_has_biometric">この端末は指紋または顔認証が使えます。代わりに PIN も使えます。</string>
+    <string name="lock_has_pin">この端末には PIN、パターン、パスワードのみがあります。それを求めます。</string>
+    <string name="lock_has_none">この端末には画面ロックがないため確認できません。端末の設定で PIN、パターン、パスワードを設定してください。</string>
+    <string name="lock_open">アプリを開くときに確認する</string>
+    <string name="lock_open_help">初期状態はオフです。パスワードでいつでも入れます。</string>
+    <string name="lock_sensitive">変更を伴う操作の前に確認する</string>
+    <string name="lock_sensitive_help">初期状態はオフです。送信の停止は遅らせません。</string>
+    <string name="lock_grace">確認の有効時間</string>
+    <string name="lock_grace_always">毎回</string>
+    <string name="lock_grace_30s">30 秒</string>
+    <string name="lock_grace_2m">2 分</string>
+    <string name="lock_grace_5m">5 分</string>
+    <string name="lock_prompt_title">本人確認</string>
+    <string name="lock_prompt_open">アプリを開く</string>
+    <string name="lock_prompt_change">アプリのロックを変更する</string>
+    <string name="lock_prompt_order">この操作を送信する</string>
+    <string name="lock_screen_title">アプリはロックされています</string>
+    <string name="lock_screen_text">スマートフォンのロックで本人確認してください。</string>
+    <string name="lock_unlock">ロック解除</string>
+    <string name="lock_password_instead">できない場合はパスワードでサインイン</string>
+    <string name="lock_password_note">この端末に保存されたセッションとログイン情報を消去します。サーバー側は変わりません。</string>
+    <string name="lock_failed">確認できませんでした。もう一度お試しください。</string>
+    <string name="sections_title">表示する項目</string>
+    <string name="sections_note">オフにしてもこの端末で非表示になるだけです。</string>
+    <string name="feature_meters">レベルメーター（VU）</string>
+    <string name="feature_history">計測値の履歴</string>
+    <string name="feature_emission">送信ログ</string>
+    <string name="page_history">履歴</string>
+    <string name="page_emission">送信ログ</string>
+    <string name="period_hour">1 時間</string>
+    <string name="period_6h">6 時間</string>
+    <string name="period_day">24 時間</string>
+    <string name="history_choose">ノード</string>
+    <string name="history_none">この期間の記録はありません。</string>
+    <string name="history_kept">サーバーは %1$d 時間分を保存します。</string>
+    <string name="history_range">最小 %1$s、最大 %2$s</string>
+    <string name="emission_none">ログはありません。</string>
+    <string name="emission_unavailable">サーバーは送信ログを記録していません。</string>
+    <string name="emission_now">送信中</string>
+    <string name="emission_interrupted">中断</string>
+    <string name="meter_title">オーディオ入力 (dBFS)</string>
+    <string name="meter_left">左</string>
+    <string name="meter_right">右</string>
+    <string name="meter_silence">無音</string>
+    <string name="meter_clip">クリッピング</string>
+    <string name="meter_stale">計測値が届かなくなりました。</string>
+    <string name="meter_deviation">ピーク偏移</string>
+    <string name="meter_pilot">パイロット</string>
+</resources>

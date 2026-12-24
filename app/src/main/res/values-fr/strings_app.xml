@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of the lock of the phone and of the monitoring pages. -->
+<resources>
+    <string name="page_app">Sécurité et rubriques</string>
+    <string name="lock_card_title">Verrouillage avec le téléphone</string>
+    <string name="lock_has_biometric">Ce téléphone a l\'empreinte ou le visage, avec le code PIN en secours.</string>
+    <string name="lock_has_pin">Ce téléphone n\'a qu\'un code, un schéma ou un mot de passe : c\'est ce qui sera demandé.</string>
+    <string name="lock_has_none">Ce téléphone n\'a pas de verrouillage d\'écran, rien ne peut être demandé. Définissez un code, un schéma ou un mot de passe dans les réglages du téléphone.</string>
+    <string name="lock_open">Le demander pour ouvrir l\'application</string>
+    <string name="lock_open_help">Désactivé à l\'origine. Vous pouvez toujours entrer avec le mot de passe.</string>
+    <string name="lock_sensitive">Le demander avant les ordres qui changent quelque chose</string>
+    <string name="lock_sensitive_help">Désactivé à l\'origine. L\'arrêt d\'une émission n\'est jamais retardé.</string>
+    <string name="lock_grace">Durée de validité d\'une vérification</string>
+    <string name="lock_grace_always">À chaque fois</string>
+    <string name="lock_grace_30s">30 s</string>
+    <string name="lock_grace_2m">2 min</string>
+    <string name="lock_grace_5m">5 min</string>
+    <string name="lock_prompt_title">Confirmez que c\'est vous</string>
+    <string name="lock_prompt_open">Ouvrir l\'application</string>
+    <string name="lock_prompt_change">Modifier le verrouillage de l\'application</string>
+    <string name="lock_prompt_order">Envoyer cet ordre</string>
+    <string name="lock_screen_title">L\'application est verrouillée</string>
+    <string name="lock_screen_text">Confirmez que c\'est vous avec le verrouillage du téléphone.</string>
+    <string name="lock_unlock">Déverrouiller</string>
+    <string name="lock_password_instead">Impossible : se connecter avec le mot de passe</string>
+    <string name="lock_password_note">Cela oublie les sessions conservées et les connexions mémorisées sur ce téléphone. Rien n\'est touché sur le serveur.</string>
+    <string name="lock_failed">Vérification impossible. Réessayez.</string>
+    <string name="sections_title">Rubriques affichées</string>
+    <string name="sections_note">Désactiver masque seulement la rubrique sur ce téléphone.</string>
+    <string name="feature_meters">Vumètres</string>
+    <string name="feature_history">Historique des mesures</string>
+    <string name="feature_emission">Journal d\'antenne</string>
+    <string name="page_history">Historique</string>
+    <string name="page_emission">Journal d\'antenne</string>
+    <string name="period_hour">1 h</string>
+    <string name="period_6h">6 h</string>
+    <string name="period_day">24 h</string>
+    <string name="history_choose">Nœud</string>
+    <string name="history_none">Rien n\'est conservé pour cette période.</string>
+    <string name="history_kept">Le serveur conserve %1$d h.</string>
+    <string name="history_range">Minimum %1$s, maximum %2$s</string>
+    <string name="emission_none">Le journal est vide.</string>
+    <string name="emission_unavailable">Le serveur ne tient pas de journal d\'antenne.</string>
+    <string name="emission_now">en cours</string>
+    <string name="emission_interrupted">interrompu</string>
+    <string name="meter_title">Entrée audio, dBFS</string>
+    <string name="meter_left">Gauche</string>
+    <string name="meter_right">Droite</string>
+    <string name="meter_silence">Silence</string>
+    <string name="meter_clip">Saturation</string>
+    <string name="meter_stale">Les mesures n\'arrivent plus.</string>
+    <string name="meter_deviation">Excursion de crête</string>
+    <string name="meter_pilot">Pilote</string>
+</resources>

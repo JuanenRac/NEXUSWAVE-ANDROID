@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of the lock of the phone and of the monitoring pages. -->
+<resources>
+    <string name="page_app">安全与功能区</string>
+    <string name="lock_card_title">使用手机锁</string>
+    <string name="lock_has_biometric">此手机支持指纹或面容，也可改用 PIN。</string>
+    <string name="lock_has_pin">此手机只有 PIN、图案或密码：将要求输入它们。</string>
+    <string name="lock_has_none">此手机没有屏幕锁，无法进行验证。请在手机设置中设置 PIN、图案或密码。</string>
+    <string name="lock_open">打开应用时验证</string>
+    <string name="lock_open_help">出厂默认关闭。随时可以改用密码进入。</string>
+    <string name="lock_sensitive">执行会改变状态的指令前验证</string>
+    <string name="lock_sensitive_help">出厂默认关闭。停止发射永远不会被延迟。</string>
+    <string name="lock_grace">一次验证的有效时间</string>
+    <string name="lock_grace_always">每次</string>
+    <string name="lock_grace_30s">30 秒</string>
+    <string name="lock_grace_2m">2 分钟</string>
+    <string name="lock_grace_5m">5 分钟</string>
+    <string name="lock_prompt_title">确认是您本人</string>
+    <string name="lock_prompt_open">打开应用</string>
+    <string name="lock_prompt_change">更改应用锁</string>
+    <string name="lock_prompt_order">发送此指令</string>
+    <string name="lock_screen_title">应用已锁定</string>
+    <string name="lock_screen_text">请使用手机锁确认是您本人。</string>
+    <string name="lock_unlock">解锁</string>
+    <string name="lock_password_instead">无法验证：使用密码登录</string>
+    <string name="lock_password_note">这将清除本手机上保存的会话和记住的登录信息。服务器不受影响。</string>
+    <string name="lock_failed">无法验证，请重试。</string>
+    <string name="sections_title">显示的功能区</string>
+    <string name="sections_note">关闭后仅在本手机上隐藏。</string>
+    <string name="feature_meters">电平表（VU）</string>
+    <string name="feature_history">读数历史</string>
+    <string name="feature_emission">播出日志</string>
+    <string name="page_history">历史</string>
+    <string name="page_emission">播出日志</string>
+    <string name="period_hour">1 小时</string>
+    <string name="period_6h">6 小时</string>
+    <string name="period_day">24 小时</string>
+    <string name="history_choose">节点</string>
+    <string name="history_none">该时段没有记录。</string>
+    <string name="history_kept">服务器保存 %1$d 小时。</string>
+    <string name="history_range">最小 %1$s，最大 %2$s</string>
+    <string name="emission_none">日志为空。</string>
+    <string name="emission_unavailable">服务器不记录播出日志。</string>
+    <string name="emission_now">正在播出</string>
+    <string name="emission_interrupted">已中断</string>
+    <string name="meter_title">音频输入 (dBFS)</string>
+    <string name="meter_left">左</string>
+    <string name="meter_right">右</string>
+    <string name="meter_silence">静音</string>
+    <string name="meter_clip">削波</string>
+    <string name="meter_stale">读数已停止到达。</string>
+    <string name="meter_deviation">峰值频偏</string>
+    <string name="meter_pilot">导频</string>
+</resources>
