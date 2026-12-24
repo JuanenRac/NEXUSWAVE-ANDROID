@@ -14,7 +14,7 @@ HTTPS only, port 18543 unless another is written. A certificate made by the inst
 
 ## Accounts, updates and backup
 
-- Sign-in with user name, password and, when asked, a one-time code; or an optional read token. Both tokens live in memory only and the session is only sent to the address and certificate that gave it.
+- Sign-in with user name, password and, when asked, a one-time code; or an optional read token. The read token lives in memory only. The session is kept sealed with a key of the Android Keystore, tied to the address and certificate that gave it, and is only sent back to them.
 - "Remember me" is off by default and seals the user and the password with a key of the Android Keystore.
 - The role decides what is offered; the server decides again on every request. Administrators and technicians see updates; only an administrator installs, goes back and makes backups.
 - Updates do what the server has switched on (GitHub, signed package), and installing or going back asks for confirmation.
@@ -22,7 +22,7 @@ HTTPS only, port 18543 unless another is written. A certificate made by the inst
 
 ## Handing the session over to the watch
 
-When signed in, the account page can send the session to NEXUSWAVE-WATCH-ANDROID through the Data Layer of Wear OS: the address, the certificate fingerprint and the session token, never the password, and only after a confirmation that names the watch and the server. It needs the fingerprint: without one nothing is offered. The message is a request that is not stored on the way, and nothing of it is logged. When the session ends on the phone (signing out, the server ending it or choosing another server) a data item without any secret tells the watch to erase it, also when the watch is reached later. If the phone application is closed by the system its session is forgotten without that order; the watch then keeps it until the server ends it.
+When signed in, the account page can send the session to NEXUSWAVE-WATCH-ANDROID through the Data Layer of Wear OS: the address, the certificate fingerprint and the session token, never the password, and only after a confirmation that names the watch and the server. It needs the fingerprint: without one nothing is offered. The message is a request that is not stored on the way, and nothing of it is logged. When the session ends on the phone (signing out, the server ending it or choosing another server) a data item without any secret tells the watch to erase it, also when the watch is reached later. The phone keeps its own session sealed and takes it up at the next start after asking the server; it forgets it on signing out or when the server refuses it.
 
 Both applications have the identifier `es.electrohobby3d.nexuswave`, and the Data Layer also requires them to be signed with the same key. No release key is configured: a debug build is signed with the debug key of the computer that builds it, so the phone and watch packages must come from the same computer (or be signed afterwards with one key). The packages of two separate GitHub Actions runs have different keys and do not find each other. Both devices need Google Play services.
 

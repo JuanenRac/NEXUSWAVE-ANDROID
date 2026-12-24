@@ -3,6 +3,8 @@
 
 package es.electrohobby3d.nexuswave
 
+import es.electrohobby3d.nexuswave.model.*
+import es.electrohobby3d.nexuswave.network.*
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue

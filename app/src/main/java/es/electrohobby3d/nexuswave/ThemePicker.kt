@@ -3,6 +3,8 @@
 
 package es.electrohobby3d.nexuswave
 
+import es.electrohobby3d.nexuswave.model.*
+import es.electrohobby3d.nexuswave.network.*
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem

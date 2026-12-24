@@ -1,8 +1,10 @@
 // NEXUSWAVE-ANDROID - the requests of a signed in account to NEXUSWAVE-SERVER. Only an order to start a transmitter switches RF on.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
-package es.electrohobby3d.nexuswave
+package es.electrohobby3d.nexuswave.network
 
+import es.electrohobby3d.nexuswave.*
+import es.electrohobby3d.nexuswave.model.*
 import org.json.JSONException
 import org.json.JSONObject
 import java.util.Base64
@@ -84,6 +86,11 @@ class NexuswaveApi(private val http: Http) : ServerApi {
         val left = if (data.has("recovery_codes_left")) data.optInt("recovery_codes_left") else null
         return Login.Ok(Session(target, token, data.optString("name"), data.optString("role"), data.optBoolean("totp"), left))
     }
+
+    override fun resume(session: Session): Answered<Session> =
+        call(session, "GET", "/api/v1/me") {
+            session.copy(name = it.optString("name"), role = it.optString("role"), twoFactor = it.optBoolean("totp"))
+        }
 
     override fun logout(session: Session) {
         http.send(session.target, "POST", "/api/v1/logout", session.token, Payload.json("{}"))

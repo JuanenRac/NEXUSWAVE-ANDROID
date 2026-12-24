@@ -3,6 +3,8 @@
 
 package es.electrohobby3d.nexuswave
 
+import es.electrohobby3d.nexuswave.model.*
+import es.electrohobby3d.nexuswave.network.*
 import android.content.Context
 import com.google.android.gms.tasks.Tasks
 import com.google.android.gms.wearable.CapabilityClient

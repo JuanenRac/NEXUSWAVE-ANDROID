@@ -33,8 +33,6 @@
     <string name="one_time_code">Codice monouso o di recupero, se l\'account lo richiede</string>
     <string name="remember_me">Ricordami</string>
     <string name="remember_note">Utente e password sono conservati cifrati su questo telefono, solo per questo server. Togli la spunta per dimenticarli subito.</string>
-    <string name="sign_in_needs_server">Salva prima l\'indirizzo del server.</string>
-    <string name="sign_in_other_path">Usa l\'altro indirizzo</string>
     <string name="signed_in_as">Accesso come %1$s (%2$s)</string>
     <string name="two_factor_on">Secondo fattore: attivo</string>
     <string name="two_factor_off">Secondo fattore: disattivato (si attiva dalla console)</string>
@@ -71,7 +69,7 @@
     <string name="about_version">Versione %1$s</string>
     <string name="about_text">Un client del server. Non provato su apparati reali.</string>
     <string name="help_connect">Server: inserisci l\'indirizzo HTTPS e, con un certificato proprio, l\'impronta SHA-256 mostrata all\'installazione. Si possono salvare più server.</string>
-    <string name="help_sign_in">Accedi con l\'utente creato da un amministratore. Con il secondo fattore scrivi anche il codice dell\'app di autenticazione. La sessione si dimentica alla chiusura dell\'app.</string>
+    <string name="help_sign_in">Accedi con l\'utente creato da un amministratore. Con il secondo fattore scrivi anche il codice dell\'app di autenticazione. La sessione resta, cifrata, finché non scade o esci.</string>
     <string name="help_updates">Gli aggiornamenti compaiono solo per i ruoli autorizzati e fanno solo ciò che il server ha attivato. Nulla si installa senza conferma.</string>
     <string name="help_backup">Un amministratore può salvare un backup cifrato in un file. Si ripristina dalla console sul computer, non dal telefono.</string>
     <string name="help_rf">Un trasmettitore si avvia solo se lo consenti nella pagina dei comandi e confermi. Allarmi, commutazioni e riconnessioni non ne avviano mai.</string>
@@ -189,4 +187,20 @@
     <string name="status_timed_out">nessuna risposta in tempo</string>
     <string name="notice_done">Accettato dal server.</string>
     <string name="notice_order_sent">Comando inviato. Aggiorna per vederne l\'esito.</string>
+    <string name="tagline">Rete FM</string>
+    <string name="restoring">Connessione al server…</string>
+    <string name="saved_servers">Server salvati</string>
+    <string name="browse_on">Leggi senza account</string>
+    <string name="browse_off">Accedi con un account</string>
+    <string name="connect">Connetti</string>
+    <string name="no_user_yet">Nessun utente ancora?</string>
+    <string name="help_first_user">Un server nuovo non ha utenti. Imposta NEXUSWAVE_ADMIN_TOKEN (almeno 24 caratteri) e riavvialo, apri il pannello degli account di NEXUSWAVE Studio con quel token e crea un amministratore con una password di almeno 12 caratteri. Poi accedi qui.</string>
+    <string name="two_factor_title">Secondo fattore</string>
+    <string name="code">Codice</string>
+    <string name="session_note">La password non resta sul telefono. La sessione sì, cifrata, finché non scade o esci.</string>
+    <string name="reading_only">Stai leggendo senza account: non si possono inviare ordini.</string>
+    <string name="close">Chiudi</string>
+    <string name="more">Altro</string>
+    <string name="server_page">Connessione al server</string>
+    <string name="page_status">Stato</string>
 </resources>

@@ -1,17 +1,14 @@
-// NEXUSWAVE-ANDROID - the first screen: the state of the server and where it is.
+// NEXUSWAVE-ANDROID - what the link to the server says, and the page where the server is set.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
 package es.electrohobby3d.nexuswave
 
+import es.electrohobby3d.nexuswave.model.*
+import es.electrohobby3d.nexuswave.network.*
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -28,7 +25,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 
-private fun stateText(connection: Connection): Int = when (connection) {
+internal fun stateText(connection: Connection): Int = when (connection) {
     Connection.NOT_CONFIGURED -> R.string.not_configured
     Connection.CONNECTING -> R.string.connecting
     Connection.CONNECTED -> R.string.connected
@@ -42,33 +39,10 @@ private fun failureText(failure: Failure): Int = when (failure) {
     Failure.NOT_NEXUSWAVE -> R.string.failure_not_nexuswave
 }
 
+/** How the link to the server is, and the nodes it says are there. */
 @Composable
-fun ServerScreen(
-    view: LinkView,
-    book: ProfileBook,
-    account: AccountController,
-    localNetworkDenied: Boolean,
-    themeChoice: String,
-    onTheme: (String) -> Unit,
-    onBook: (ProfileBook) -> Unit,
-    onOpen: (Page) -> Unit,
-) {
-    val saved = book.current
-    var address by rememberSaveable(book.active, book.profiles.size) { mutableStateOf(saved.values["address"].orEmpty()) }
-    var fingerprint by rememberSaveable(book.active, book.profiles.size) { mutableStateOf(saved.values["fingerprint"].orEmpty()) }
-    var name by rememberSaveable(book.active, book.profiles.size) { mutableStateOf(saved.name) }
-    // Not saveable on purpose: the token stays out of the saved state of the activity.
-    var token by remember { mutableStateOf(ReadToken.value) }
-    val addressWrong = address.isNotBlank() && baseOf(address) == null
-    val fingerprintWrong = fingerprint.isNotBlank() && parseFingerprint(fingerprint) == null
-    val tokenWrong = token.isNotBlank() && !isToken(token.trim())
-
-    Column(
-        modifier = Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary)
+fun ConnectionCard(view: LinkView, localNetworkDenied: Boolean) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp), horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
         Text(stringResource(stateText(view.connection)), style = MaterialTheme.typography.titleLarge)
         view.failure?.let { Text(stringResource(failureText(it))) }
         if (localNetworkDenied) Text(stringResource(R.string.local_network_denied))
@@ -89,26 +63,38 @@ fun ServerScreen(
         if (view.connection == Connection.CONNECTED && pending > 0) {
             Text(stringResource(R.string.alarms_pending, pending), color = MaterialTheme.colorScheme.error)
         }
-        Menu(account, onOpen)
-
-        Field(address, { address = it }, R.string.server_address, if (addressWrong) R.string.address_wrong else null)
-        Field(fingerprint, { fingerprint = it }, R.string.fingerprint, if (fingerprintWrong) R.string.fingerprint_wrong else null)
-        SecretField(token, { token = it }, stringResource(R.string.token), stringResource(if (tokenWrong) R.string.token_wrong else R.string.token_hint), tokenWrong)
-        Field(name, { name = it.take(PROFILE_NAME_MAX) }, R.string.profile_name, null)
-        Button(
-            enabled = !addressWrong && !fingerprintWrong && !tokenWrong,
-            onClick = {
-                ReadToken.value = token.trim()
-                onBook(book.update(Profile(name, mapOf("address" to address.trim(), "fingerprint" to fingerprint.trim()))))
-            },
-        ) { Text(stringResource(R.string.save)) }
-        ProfileRow(book, onBook)
-        ThemePicker(themeChoice, onTheme)
     }
 }
 
+/** The address of the server, the certificate, the token to read with and the saved servers. */
 @Composable
-private fun Field(value: String, onChange: (String) -> Unit, label: Int, error: Int?) {
+fun ServerPage(book: ProfileBook, onBook: (ProfileBook) -> Unit) {
+    val saved = book.current
+    var address by rememberSaveable(book.active, book.profiles.size) { mutableStateOf(saved.values["address"].orEmpty()) }
+    var fingerprint by rememberSaveable(book.active, book.profiles.size) { mutableStateOf(saved.values["fingerprint"].orEmpty()) }
+    var name by rememberSaveable(book.active, book.profiles.size) { mutableStateOf(saved.name) }
+    // Not saveable on purpose: the token stays out of the saved state of the activity.
+    var token by remember { mutableStateOf(ReadToken.value) }
+    val addressWrong = address.isNotBlank() && baseOf(address) == null
+    val fingerprintWrong = fingerprint.isNotBlank() && parseFingerprint(fingerprint) == null
+    val tokenWrong = token.isNotBlank() && !isToken(token.trim())
+
+    Field(address, { address = it }, R.string.server_address, if (addressWrong) R.string.address_wrong else null)
+    Field(fingerprint, { fingerprint = it }, R.string.fingerprint, if (fingerprintWrong) R.string.fingerprint_wrong else null)
+    SecretField(token, { token = it }, stringResource(R.string.token), stringResource(if (tokenWrong) R.string.token_wrong else R.string.token_hint), tokenWrong)
+    Field(name, { name = it.take(PROFILE_NAME_MAX) }, R.string.profile_name, null)
+    Button(
+        enabled = !addressWrong && !fingerprintWrong && !tokenWrong,
+        onClick = {
+            ReadToken.value = token.trim()
+            onBook(book.update(Profile(name, mapOf("address" to address.trim(), "fingerprint" to fingerprint.trim()))))
+        },
+    ) { Text(stringResource(R.string.save)) }
+    ProfileRow(book, onBook)
+}
+
+@Composable
+internal fun Field(value: String, onChange: (String) -> Unit, label: Int, error: Int?) {
     OutlinedTextField(
         value = value,
         onValueChange = onChange,

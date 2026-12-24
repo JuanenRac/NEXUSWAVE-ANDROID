@@ -3,6 +3,8 @@
 
 package es.electrohobby3d.nexuswave
 
+import es.electrohobby3d.nexuswave.model.*
+import es.electrohobby3d.nexuswave.network.*
 import android.content.Context
 
 /** Keeps the name of a theme and nothing else. */

@@ -3,6 +3,8 @@
 
 package es.electrohobby3d.nexuswave
 
+import es.electrohobby3d.nexuswave.model.*
+import es.electrohobby3d.nexuswave.network.*
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

@@ -20,6 +20,7 @@ dependencies {
     implementation(platform("androidx.compose:compose-bom:2026.12.00"))
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.compose.material3:material3")
+    implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.compose.ui:ui")
     // The release lint refuses the old androidx.fragment that comes in transitively with the activity result API.
     implementation("androidx.fragment:fragment:1.8.9")

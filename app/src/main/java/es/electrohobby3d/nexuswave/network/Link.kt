@@ -1,8 +1,10 @@
 // NEXUSWAVE-ANDROID - the link with the server and what it reads. Orders are sent only by ServerApi.kt, after a confirmation.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
-package es.electrohobby3d.nexuswave
+package es.electrohobby3d.nexuswave.network
 
+import es.electrohobby3d.nexuswave.*
+import es.electrohobby3d.nexuswave.model.*
 import org.json.JSONException
 import org.json.JSONObject
 import java.net.URI
