@@ -196,7 +196,7 @@ class AccountControllerTest {
     @Test
     fun anAnswerAfterSigningOutIsDropped() {
         val waiting = mutableListOf<Runnable>()
-        val account = AccountController(Fake("boss"), vault) { waiting.add(it) }
+        val account = AccountController(Fake("boss"), vault, { waiting.add(it) })
         account.signIn(TARGET, "maria", "a long password", "", false)
         account.drop()
         waiting.forEach { it.run() }
