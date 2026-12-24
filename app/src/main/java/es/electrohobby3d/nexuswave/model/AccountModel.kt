@@ -1,6 +1,9 @@
 // NEXUSWAVE-ANDROID - accounts, roles, updates and backup as the application sees them.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
-package es.electrohobby3d.nexuswave
+package es.electrohobby3d.nexuswave.model
+
+import es.electrohobby3d.nexuswave.*
+import es.electrohobby3d.nexuswave.network.*
 
 /** What an account may be offered. The server decides again on every request. */
 enum class Right {
@@ -85,6 +88,9 @@ interface ServerApi {
     fun login(target: Target, user: String, password: String, code: String): Login
 
     fun logout(session: Session)
+
+    /** Asks whether a kept session is still good, and reads again who it belongs to. */
+    fun resume(session: Session): Answered<Session> = Answered.Ok(session)
 
     fun updates(session: Session): Answered<UpdateStatus>
 

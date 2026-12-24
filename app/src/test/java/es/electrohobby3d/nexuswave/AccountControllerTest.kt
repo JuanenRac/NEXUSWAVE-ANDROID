@@ -2,6 +2,8 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 package es.electrohobby3d.nexuswave
 
+import es.electrohobby3d.nexuswave.model.*
+import es.electrohobby3d.nexuswave.network.*
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull

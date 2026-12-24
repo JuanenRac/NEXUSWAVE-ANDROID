@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Sign-in as the first screen, as in the other phone applications of the family: official logo, state of the link, server address and certificate fingerprint, user, password with an eye, "remember me", the one-time code as its own step, saved servers, clear errors, where the first user of a new server comes from, and reading without an account. The session is kept encrypted on the phone (never the password) until it expires or the person signs out. Eight languages and tests. Not tried on a device.
+- The application opens with the NEXUSWAVE logo, which now is also its icon; the splash does not hold back the start.
+- A bar at the bottom with Status, Alarms, Audio and RDS, Redundancy, Orders and More; the account is behind the icon at the top. Sources are now in `model` and `network` packages and the screens in files by their part, as in the rest of the family.
+- Workflow `Debug APK` (`.github/workflows/apk-debug.yml`): builds the debug APK of each pull request and of main and keeps it with its SHA-256.
 - Alarms: the reading that raised one, the mark of simulated values and since when it is active; in the latest changes, when each one happened, who acknowledged it and how long the alarm lasted. Eight languages and tests.
 - CodeQL workflow: newer pinned version of the CodeQL action.
 - The project manifest and the texts of the README files (eight languages) describe what the repository does today in place of calling it a skeleton.

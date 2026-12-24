@@ -1,7 +1,9 @@
 // NEXUSWAVE-ANDROID - the servers saved on this phone.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
-package es.electrohobby3d.nexuswave
+package es.electrohobby3d.nexuswave.model
 
+import es.electrohobby3d.nexuswave.*
+import es.electrohobby3d.nexuswave.network.*
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject

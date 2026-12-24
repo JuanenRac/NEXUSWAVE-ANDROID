@@ -1,10 +1,11 @@
-// NEXUSWAVE-ANDROID - the menu and the pages of the account, updates, backup, help and about.
+// NEXUSWAVE-ANDROID - the pages behind the bar at the bottom: the list of the last one, updates, backup, help and about.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 package es.electrohobby3d.nexuswave
 
+import es.electrohobby3d.nexuswave.model.*
+import es.electrohobby3d.nexuswave.network.*
 import android.net.Uri
 import android.provider.OpenableColumns
-import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -14,18 +15,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -41,17 +35,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 
-enum class Page { MAIN, ALARMS, AUDIO, REDUNDANCY, ORDERS, ACCOUNT, UPDATES, BACKUP, HELP, ABOUT }
+/** The first five are on the bar at the bottom (orders only for who may give them); the rest open from the last of them. */
+enum class Page { STATUS, ALARMS, AUDIO, REDUNDANCY, ORDERS, MORE, SERVER, UPDATES, BACKUP, HELP, ABOUT }
 
-private fun noticeText(notice: Notice): Int = when (notice) {
+internal fun noticeText(notice: Notice): Int = when (notice) {
     Notice.CODE_REQUIRED -> R.string.notice_code_required
     Notice.WRONG_LOGIN -> R.string.notice_wrong_login
     Notice.TOO_MANY -> R.string.notice_too_many
@@ -71,33 +62,8 @@ private fun noticeText(notice: Notice): Int = when (notice) {
     Notice.ORDER_SENT -> R.string.notice_order_sent
 }
 
-/** A field that hides what is typed, with an eye to show it and hide it again. */
 @Composable
-fun SecretField(value: String, onChange: (String) -> Unit, label: String, hint: String? = null, isError: Boolean = false) {
-    var visible by remember { mutableStateOf(false) }
-    OutlinedTextField(
-        value = value,
-        onValueChange = onChange,
-        label = { Text(label) },
-        supportingText = hint?.let { { Text(it) } },
-        isError = isError,
-        singleLine = true,
-        visualTransformation = if (visible) VisualTransformation.None else PasswordVisualTransformation(),
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false),
-        trailingIcon = {
-            IconButton(onClick = { visible = !visible }) {
-                Icon(
-                    painterResource(if (visible) R.drawable.ic_eye_off else R.drawable.ic_eye),
-                    contentDescription = stringResource(if (visible) R.string.hide_secret else R.string.show_secret),
-                )
-            }
-        },
-        modifier = Modifier.fillMaxWidth(),
-    )
-}
-
-@Composable
-private fun PlainField(value: String, onChange: (String) -> Unit, label: String) {
+internal fun PlainField(value: String, onChange: (String) -> Unit, label: String) {
     OutlinedTextField(
         value = value,
         onValueChange = onChange,
@@ -153,118 +119,52 @@ fun ProfileRow(book: ProfileBook, onBook: (ProfileBook) -> Unit) {
     }
 }
 
-/** The ways into the other pages. Updates and backup appear only for an account that may use them. */
+/** The title of a page. */
+internal fun pageTitle(page: Page): Int = when (page) {
+    Page.STATUS -> R.string.page_status
+    Page.ALARMS -> R.string.alarms
+    Page.AUDIO -> R.string.audio_rds
+    Page.REDUNDANCY -> R.string.redundancy
+    Page.ORDERS -> R.string.orders
+    Page.MORE -> R.string.more
+    Page.SERVER -> R.string.server_page
+    Page.UPDATES -> R.string.updates
+    Page.BACKUP -> R.string.backup
+    Page.HELP -> R.string.help
+    Page.ABOUT -> R.string.about
+}
+
+/** The last page of the bar. Updates and backup appear only for an account that may use them. */
 @Composable
-fun Menu(account: AccountController, onOpen: (Page) -> Unit) {
+fun MorePage(account: AccountController, theme: String, onTheme: (String) -> Unit, onOpen: (Page) -> Unit, onAccount: () -> Unit) {
     val rights = account.rights
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        val session = account.session
-        if (session != null) Text(stringResource(R.string.signed_in_as, session.name, stringResource(roleText(session.role))))
-        OutlinedButton(onClick = { onOpen(Page.ALARMS) }) { Text(stringResource(R.string.alarms)) }
-        OutlinedButton(onClick = { onOpen(Page.AUDIO) }) { Text(stringResource(R.string.audio_rds)) }
-        OutlinedButton(onClick = { onOpen(Page.REDUNDANCY) }) { Text(stringResource(R.string.redundancy)) }
-        if (Right.ORDER in rights) OutlinedButton(onClick = { onOpen(Page.ORDERS) }) { Text(stringResource(R.string.orders)) }
-        OutlinedButton(onClick = { onOpen(Page.ACCOUNT) }) { Text(stringResource(if (session == null) R.string.sign_in else R.string.account)) }
-        if (Right.SEE_UPDATES in rights) OutlinedButton(onClick = { onOpen(Page.UPDATES) }) { Text(stringResource(R.string.updates)) }
-        if (Right.BACKUP in rights) OutlinedButton(onClick = { onOpen(Page.BACKUP) }) { Text(stringResource(R.string.backup)) }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            TextButton(onClick = { onOpen(Page.HELP) }) { Text(stringResource(R.string.help)) }
-            TextButton(onClick = { onOpen(Page.ABOUT) }) { Text(stringResource(R.string.about)) }
-        }
+    val pages = buildList {
+        add(Page.SERVER)
+        if (Right.SEE_UPDATES in rights) add(Page.UPDATES)
+        if (Right.BACKUP in rights) add(Page.BACKUP)
+        add(Page.HELP)
+        add(Page.ABOUT)
     }
+    OutlinedButton(onClick = onAccount, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.account)) }
+    pages.forEach { page -> OutlinedButton(onClick = { onOpen(page) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(pageTitle(page))) } }
+    ThemePicker(theme, onTheme)
 }
 
-/** Every page but the first one. */
+/** What a page that is not the list, the status or the server shows under its title. */
 @Composable
-fun SubPage(page: Page, view: LinkView, account: AccountController, targets: List<Target>, onBack: () -> Unit) {
-    val back = {
-        account.clearNotice()
-        onBack()
+fun PageBody(page: Page, view: LinkView, account: AccountController) {
+    account.notice?.let { Text(stringResource(noticeText(it), account.detail)) }
+    if (account.busy) Text(stringResource(R.string.working))
+    when (page) {
+        Page.ALARMS -> AlarmsPage(view, account)
+        Page.AUDIO -> AudioPage(view)
+        Page.REDUNDANCY -> RedundancyPage(view, account)
+        Page.ORDERS -> OrdersPage(view, account)
+        Page.UPDATES -> UpdatesPage(account)
+        Page.BACKUP -> BackupPage(account)
+        Page.HELP -> HelpPage()
+        else -> AboutPage()
     }
-    BackHandler(onBack = back)
-    Column(
-        modifier = Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        TextButton(onClick = back) { Text(stringResource(R.string.back)) }
-        val title = when (page) {
-            Page.ALARMS -> R.string.alarms
-            Page.AUDIO -> R.string.audio_rds
-            Page.REDUNDANCY -> R.string.redundancy
-            Page.ORDERS -> R.string.orders
-            Page.ACCOUNT -> R.string.account
-            Page.UPDATES -> R.string.updates
-            Page.BACKUP -> R.string.backup
-            Page.HELP -> R.string.help
-            else -> R.string.about
-        }
-        Text(stringResource(title), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
-        account.notice?.let { Text(stringResource(noticeText(it), account.detail)) }
-        if (account.busy) Text(stringResource(R.string.working))
-        when (page) {
-            Page.ALARMS -> AlarmsPage(view, account)
-            Page.AUDIO -> AudioPage(view)
-            Page.REDUNDANCY -> RedundancyPage(view, account)
-            Page.ORDERS -> OrdersPage(view, account)
-            Page.ACCOUNT -> AccountPage(account, targets)
-            Page.UPDATES -> UpdatesPage(account)
-            Page.BACKUP -> BackupPage(account)
-            Page.HELP -> HelpPage()
-            else -> AboutPage()
-        }
-    }
-}
-
-@Composable
-private fun AccountPage(account: AccountController, targets: List<Target>) {
-    val session = account.session
-    if (session != null) {
-        Text(stringResource(R.string.signed_in_as, session.name, stringResource(roleText(session.role))))
-        Text(session.target.base)
-        Text(stringResource(if (session.twoFactor) R.string.two_factor_on else R.string.two_factor_off))
-        session.recoveryLeft?.let { Text(stringResource(R.string.recovery_codes_left, it)) }
-        account.watch?.let { WatchSection(it, session) }
-        Button(onClick = account::signOut) { Text(stringResource(R.string.sign_out)) }
-        return
-    }
-    if (targets.isEmpty()) {
-        Text(stringResource(R.string.sign_in_needs_server))
-        return
-    }
-    var chosen by remember { mutableStateOf(0) }
-    val target = targets[chosen.coerceIn(0, targets.size - 1)]
-    val kept = remember(target.base) { account.remembered(target) }
-    // Not saveable on purpose: a password never goes into the saved state of the activity.
-    var user by remember(target.base) { mutableStateOf(kept?.username.orEmpty()) }
-    var password by remember(target.base) { mutableStateOf(kept?.password.orEmpty()) }
-    var code by remember(target.base) { mutableStateOf("") }
-    var keep by remember(target.base) { mutableStateOf(kept != null) }
-    if (targets.size > 1) {
-        TextButton(onClick = { chosen = (chosen + 1) % targets.size }) { Text(stringResource(R.string.sign_in_other_path)) }
-    }
-    Text(target.base)
-    PlainField(user, { user = it.take(64) }, stringResource(R.string.user_name))
-    SecretField(password, { password = it.take(256) }, stringResource(R.string.password))
-    PlainField(code, { code = it.take(64) }, stringResource(R.string.one_time_code))
-    Row(
-        modifier = Modifier.fillMaxWidth().toggleable(value = keep, role = Role.Checkbox) {
-            keep = it
-            if (!it) account.forget(target)
-        },
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Checkbox(checked = keep, onCheckedChange = null, modifier = Modifier.padding(12.dp))
-        Text(stringResource(R.string.remember_me))
-    }
-    if (keep) Text(stringResource(R.string.remember_note))
-    Button(
-        enabled = !account.busy && user.isNotBlank() && password.isNotEmpty(),
-        onClick = {
-            account.signIn(target, user.trim(), password, code.trim(), keep)
-            code = ""
-        },
-    ) { Text(stringResource(R.string.sign_in)) }
 }
 
 private class Picked(val uri: Uri, val name: String, val size: Long)
@@ -394,14 +294,15 @@ private fun BackupPage(account: AccountController) {
 
 @Composable
 private fun HelpPage() {
-    listOf(R.string.help_connect, R.string.help_sign_in, R.string.help_roles, R.string.help_updates, R.string.help_backup, R.string.help_rf)
+    listOf(R.string.help_first_user, R.string.help_connect, R.string.help_sign_in, R.string.help_roles, R.string.help_updates, R.string.help_backup, R.string.help_rf)
         .forEach { Text(stringResource(it), modifier = Modifier.fillMaxWidth()) }
 }
 
 @Composable
-private fun AboutPage() {
+internal fun AboutPage() {
     val context = LocalContext.current
     val version = remember { runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull().orEmpty() }
+    NexuswaveLogo(96)
     Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleLarge)
     Text(stringResource(R.string.about_version, version))
     Text("JuanenRac (Electro Hobby 3D)")

@@ -33,8 +33,6 @@
     <string name="one_time_code">ワンタイムコードまたはリカバリーコード（求められる場合）</string>
     <string name="remember_me">ログイン情報を保存</string>
     <string name="remember_note">ユーザー名とパスワードは、このサーバー専用にこの端末へ暗号化して保存します。チェックを外すとすぐに削除します。</string>
-    <string name="sign_in_needs_server">先にサーバーのアドレスを保存してください。</string>
-    <string name="sign_in_other_path">もう一方のアドレスを使う</string>
     <string name="signed_in_as">%1$s（%2$s）でログイン中</string>
     <string name="two_factor_on">二要素認証：有効</string>
     <string name="two_factor_off">二要素認証：無効（コンソールで有効にします）</string>
@@ -71,7 +69,7 @@
     <string name="about_version">バージョン %1$s</string>
     <string name="about_text">サーバーのクライアントです。実機では未検証です。</string>
     <string name="help_connect">サーバー：HTTPS アドレスを入力し、独自の証明書の場合はインストール時に表示される SHA-256 フィンガープリントも入力します。複数のサーバーを保存できます。</string>
-    <string name="help_sign_in">管理者が作成したユーザーでログインします。二要素認証の場合は認証アプリのコードも入力します。アプリを終了するとセッションは破棄されます。</string>
+    <string name="help_sign_in">管理者が作成したユーザーでログインします。二要素認証の場合は認証アプリのコードも入力します。セッションは暗号化して保存され、期限切れかログアウトまで続きます。</string>
     <string name="help_updates">更新は権限のある役割にのみ表示され、サーバーで有効な操作だけを行います。確認なしにインストールすることはありません。</string>
     <string name="help_backup">管理者は暗号化バックアップをファイルに保存できます。復元はスマートフォンではなくコンピューターのコンソールで行います。</string>
     <string name="help_rf">送信機は、指令ページで許可して確認した場合にのみ開始します。アラーム、系統の切替、再接続で開始することはありません。</string>
@@ -189,4 +187,20 @@
     <string name="status_timed_out">時間内に応答なし</string>
     <string name="notice_done">サーバーが受け付けました。</string>
     <string name="notice_order_sent">指令を送信しました。更新して結果を確認してください。</string>
+    <string name="tagline">FM ネットワーク</string>
+    <string name="restoring">サーバーに接続しています…</string>
+    <string name="saved_servers">保存したサーバー</string>
+    <string name="browse_on">アカウントなしで閲覧</string>
+    <string name="browse_off">アカウントでログイン</string>
+    <string name="connect">接続</string>
+    <string name="no_user_yet">ユーザーがまだありませんか？</string>
+    <string name="help_first_user">新しいサーバーにはユーザーがありません。設定で NEXUSWAVE_ADMIN_TOKEN（24 文字以上）を指定して再起動し、そのトークンで NEXUSWAVE Studio のアカウント画面を開いて、12 文字以上のパスワードを持つ管理者を作成してから、ここでログインしてください。</string>
+    <string name="two_factor_title">二要素認証</string>
+    <string name="code">コード</string>
+    <string name="session_note">パスワードはこの端末に保存されません。セッションは暗号化して保存され、期限切れかログアウトまで有効です。</string>
+    <string name="reading_only">アカウントなしで閲覧中です。命令は送信できません。</string>
+    <string name="close">閉じる</string>
+    <string name="more">その他</string>
+    <string name="server_page">サーバー接続</string>
+    <string name="page_status">状態</string>
 </resources>

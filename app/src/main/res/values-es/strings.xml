@@ -33,8 +33,6 @@
     <string name="one_time_code">Código de un solo uso o de recuperación, si la cuenta lo pide</string>
     <string name="remember_me">Recordarme</string>
     <string name="remember_note">El usuario y la contraseña se guardan cifrados en este móvil, solo para este servidor. Quita la marca para olvidarlos al momento.</string>
-    <string name="sign_in_needs_server">Guarda primero la dirección del servidor.</string>
-    <string name="sign_in_other_path">Usar la otra dirección</string>
     <string name="signed_in_as">Sesión de %1$s (%2$s)</string>
     <string name="two_factor_on">Segundo factor: activado</string>
     <string name="two_factor_off">Segundo factor: desactivado (se activa en la consola)</string>
@@ -71,7 +69,7 @@
     <string name="about_version">Versión %1$s</string>
     <string name="about_text">Cliente del servidor. No se ha probado con equipos reales.</string>
     <string name="help_connect">Servidor: escribe su dirección HTTPS y, si usa un certificado propio, la huella SHA-256 que se muestra al instalarlo. Se pueden guardar varios servidores.</string>
-    <string name="help_sign_in">Inicia sesión con el usuario que te creó un administrador. Con segundo factor, escribe también el código de tu aplicación de autenticación. La sesión se olvida al cerrar la aplicación.</string>
+    <string name="help_sign_in">Inicia sesión con el usuario que te creó un administrador. Con segundo factor, escribe también el código de tu aplicación de autenticación. La sesión se conserva, cifrada, hasta que caduque o la cierres.</string>
     <string name="help_updates">Las actualizaciones solo aparecen para los roles que pueden usarlas y solo hacen lo que el servidor tenga activado. Nada se instala sin tu confirmación.</string>
     <string name="help_backup">Un administrador puede guardar una copia cifrada en un archivo. Se restaura desde la consola en el ordenador, no desde el móvil.</string>
     <string name="help_rf">Un transmisor solo se arranca si lo permites en la página de órdenes y lo confirmas. Las alarmas, los cambios de cadena y las reconexiones nunca arrancan ninguno.</string>
@@ -189,4 +187,20 @@
     <string name="status_timed_out">sin respuesta a tiempo</string>
     <string name="notice_done">Aceptado por el servidor.</string>
     <string name="notice_order_sent">Orden enviada. Actualiza para ver en qué queda.</string>
+    <string name="tagline">Red de FM</string>
+    <string name="restoring">Conectando con tu servidor…</string>
+    <string name="saved_servers">Servidores guardados</string>
+    <string name="browse_on">Leer sin cuenta</string>
+    <string name="browse_off">Entrar con una cuenta</string>
+    <string name="connect">Conectar</string>
+    <string name="no_user_yet">¿Aún no tienes usuario?</string>
+    <string name="help_first_user">Un servidor nuevo no tiene ningún usuario. Pon NEXUSWAVE_ADMIN_TOKEN (24 caracteres o más) en sus ajustes y reinícialo, abre el panel de cuentas de NEXUSWAVE Studio con ese token y crea un administrador con una contraseña de 12 caracteres o más. Después inicia sesión aquí.</string>
+    <string name="two_factor_title">Segundo factor</string>
+    <string name="code">Código</string>
+    <string name="session_note">Tu contraseña no se guarda en el móvil. La sesión sí, cifrada, hasta que caduque o la cierres.</string>
+    <string name="reading_only">Estás leyendo sin cuenta: no se pueden enviar órdenes.</string>
+    <string name="close">Cerrar</string>
+    <string name="more">Más</string>
+    <string name="server_page">Conexión con el servidor</string>
+    <string name="page_status">Estado</string>
 </resources>

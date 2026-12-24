@@ -1,7 +1,9 @@
 // NEXUSWAVE-ANDROID - requests over HTTPS with the certificate of the equipment, when one is given.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
-package es.electrohobby3d.nexuswave
+package es.electrohobby3d.nexuswave.network
 
+import es.electrohobby3d.nexuswave.*
+import es.electrohobby3d.nexuswave.model.*
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.io.InputStream
