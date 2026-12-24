@@ -3,6 +3,7 @@
 
 package es.electrohobby3d.nexuswave
 
+import es.electrohobby3d.nexuswave.network.Target
 import es.electrohobby3d.nexuswave.model.*
 import es.electrohobby3d.nexuswave.network.*
 import org.json.JSONObject
