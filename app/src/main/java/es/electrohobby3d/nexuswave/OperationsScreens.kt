@@ -23,6 +23,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import java.text.DateFormat
+import java.util.Date
+
+/** Date and time as the telephone writes them. */
+private fun timeText(ms: Long): String = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.MEDIUM).format(Date(ms))
 
 private fun severityText(severity: Severity): Int = when (severity) {
     Severity.INFO -> R.string.severity_info
@@ -84,7 +89,10 @@ fun AlarmsPage(view: LinkView, account: AccountController) {
                 Text(stringResource(R.string.alarm_line, stringResource(severityText(alarm.severity)), alarm.node, text.title),
                     color = if (alarm.severity == Severity.CRITICAL) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
                 if (text.action.isNotEmpty()) Text(text.action, style = MaterialTheme.typography.bodySmall)
-                if (alarm.message.isNotEmpty()) Text(alarm.message, style = MaterialTheme.typography.bodySmall)
+                val reading = readingOf(alarm.message)
+                if (reading.text.isNotEmpty()) Text(stringResource(R.string.alarm_reading, reading.text), style = MaterialTheme.typography.bodySmall)
+                if (reading.simulated) Text(stringResource(R.string.simulated_data), style = MaterialTheme.typography.bodySmall)
+                if (alarm.sinceMs > 0) Text(stringResource(R.string.alarm_since, timeText(alarm.sinceMs)), style = MaterialTheme.typography.bodySmall)
                 if (alarm.acknowledged) {
                     Text(stringResource(R.string.acknowledged_by, alarm.acknowledgedBy.ifEmpty { "-" }))
                 } else if (Right.ACKNOWLEDGE in account.rights) {
@@ -93,13 +101,18 @@ fun AlarmsPage(view: LinkView, account: AccountController) {
             }
         }
         if (alarms.history.isNotEmpty()) Text(stringResource(R.string.history), style = MaterialTheme.typography.titleMedium)
-        alarms.history.take(10).forEach {
+        alarms.history.take(10).forEachIndexed { index, it ->
             val kind = when (it.kind) {
                 "raised" -> R.string.kind_raised
                 "acknowledged" -> R.string.kind_acknowledged
                 else -> R.string.kind_cleared
             }
             Text(stringResource(R.string.alarm_line, stringResource(kind), it.node, AlarmCatalogue.text(it.code, language).title), style = MaterialTheme.typography.bodySmall)
+            val told = mutableListOf<String>()
+            if (it.atMs > 0) told += timeText(it.atMs)
+            if (it.actor.isNotEmpty()) told += stringResource(R.string.acknowledged_by, it.actor)
+            lastedMs(alarms.history, index)?.let { ms -> told += stringResource(R.string.alarm_lasted, durationText(ms)) }
+            if (told.isNotEmpty()) Text(told.joinToString(" \u00b7 "), style = MaterialTheme.typography.bodySmall)
         }
     }
     asking?.let { alarm ->

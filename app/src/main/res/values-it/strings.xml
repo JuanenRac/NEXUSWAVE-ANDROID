@@ -143,6 +143,9 @@
     <string name="kind_raised">Attivato</string>
     <string name="kind_acknowledged">Riconosciuto</string>
     <string name="kind_cleared">Rientrato</string>
+    <string name="alarm_reading">Lettura: %1$s</string>
+    <string name="alarm_since">Dal %1$s</string>
+    <string name="alarm_lasted">Attivo per %1$s</string>
     <string name="simulated_data">Dati simulati</string>
     <string name="no_audio">Nessun nodo riporta il suo audio.</string>
     <string name="audio_level">Livello %1$.1f dBFS, deriva del clock %2$.1f ppm</string>

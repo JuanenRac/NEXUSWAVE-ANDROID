@@ -143,6 +143,9 @@
     <string name="kind_raised">触发</string>
     <string name="kind_acknowledged">已确认</string>
     <string name="kind_cleared">已解除</string>
+    <string name="alarm_reading">读数：%1$s</string>
+    <string name="alarm_since">开始时间：%1$s</string>
+    <string name="alarm_lasted">持续 %1$s</string>
     <string name="simulated_data">模拟数据</string>
     <string name="no_audio">没有节点上报音频。</string>
     <string name="audio_level">电平 %1$.1f dBFS，时钟漂移 %2$.1f ppm</string>

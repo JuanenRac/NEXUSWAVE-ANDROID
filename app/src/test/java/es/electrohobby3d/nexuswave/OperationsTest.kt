@@ -25,6 +25,33 @@ class OperationsTest {
     }
 
     @Test
+    fun theReadingTheTimeAndThePersonOfAnAlarmAreRead() {
+        val alarms = alarmsOf(
+            """{"active":[{"node_id":"mpx-1","code":"level_silence","severity":"critical","acknowledged":false,"message":"level_dbfs -70 [simulated]",
+                "since_ms":5,"updated_ms":6}],"history":[{"node_id":"mpx-1","code":"level_silence","severity":"critical","kind":"acknowledged","at_ms":7,"actor":"ana"}]}""",
+        )!!
+        assertEquals(5L, alarms.active.single().sinceMs)
+        assertEquals(listOf(AlarmChange("mpx-1", "level_silence", Severity.CRITICAL, "acknowledged", 7, "ana")), alarms.history)
+        assertEquals(Reading("level_dbfs -70", true), readingOf(alarms.active.single().message))
+        assertEquals(Reading("", true), readingOf("[simulated]"))
+        assertEquals(Reading("temperature 70", false), readingOf("temperature 70"))
+    }
+
+    @Test
+    fun aClearedAlarmSaysHowLongItWasActive() {
+        fun at(kind: String, ms: Long, code: String = "level_silence") = AlarmChange("mpx-1", code, Severity.CRITICAL, kind, ms)
+        val history = listOf(
+            at("cleared", 200_000), at("raised", 90_000), at("raised", 80_000, "level_high"), at("acknowledged", 70_000),
+            at("raised", 60_000), at("cleared", 50_000), at("raised", 10_000),
+        )
+        assertEquals(140_000L, lastedMs(history, 0))
+        assertEquals(40_000L, lastedMs(history, 5))
+        assertNull(lastedMs(history, 1))
+        assertNull(lastedMs(listOf(at("cleared", 5)), 0))
+        assertEquals(listOf("8 s", "2 min 5 s", "3 h 20 min", "0 s"), listOf(8_200L, 125_000L, 12_000_000L, -5L).map(::durationText))
+    }
+
+    @Test
     fun audioAndRdsAreReadAndANodeWithoutLevelIsNotInvented() {
         val chain = audioOf(
             """{"simulated":false,"nodes":[{"node_id":"a","level_dbfs":-12.5,"clock_drift_ppm":1.5,"rtp":{"received":10,"lost":1,"reordered":2},
