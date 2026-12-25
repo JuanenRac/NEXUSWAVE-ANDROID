@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- The lock of the application now counts the time the phone sleeps: it used a clock that stops then, so an application left for hours could open without asking.
+- More tests: answers of the server cut at every length or with values of another kind are read without failing.
 - README (eight languages): the phone lock, the level meters and the history and emission pages.
 - Optional lock with the phone (fingerprint, face, PIN, pattern or password): to open the application, before orders that change something, and how long one check counts. Both off by factory; a phone without a screen lock is never shut out and the locked screen offers signing in again with the password. Stopping a transmission is never held back by it.
 - Level meters of the audio input of each node on the audio page, with silence, clipping and composite figures, when the server gives them; readings that stop arriving are not shown as current, and simulated values are marked.
