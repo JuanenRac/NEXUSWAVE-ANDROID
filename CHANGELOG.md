@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.0.3] - History, level meters and a lock timeout fix
+
 - The lock of the application now counts the time the phone sleeps: it used a clock that stops then, so an application left for hours could open without asking.
 - More tests: answers of the server cut at every length or with values of another kind are read without failing.
 - README (eight languages): the phone lock, the level meters and the history and emission pages.
