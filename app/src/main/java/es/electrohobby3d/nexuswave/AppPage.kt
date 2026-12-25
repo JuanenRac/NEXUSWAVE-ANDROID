@@ -25,6 +25,8 @@ private fun featureName(feature: Feature): Int = when (feature) {
     Feature.METERS -> R.string.feature_meters
     Feature.HISTORY -> R.string.feature_history
     Feature.EMISSION -> R.string.feature_emission
+    Feature.QR_PAIRING -> R.string.feature_qr
+    Feature.DISCOVERY -> R.string.feature_discovery
 }
 
 @Composable

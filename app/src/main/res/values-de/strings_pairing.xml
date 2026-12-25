@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of pairing, of the search on the network and of the silences. -->
+<resources>
+    <string name="pair_open">Einrichten ohne Adresse einzutippen</string>
+    <string name="feature_qr">Mit QR-Code koppeln</string>
+    <string name="feature_qr_help">Liest den QR-Code, den Studio zeigt. Ab Werk aus.</string>
+    <string name="feature_discovery">Im lokalen Netz suchen</string>
+    <string name="feature_discovery_help">Listet die Server auf, die in diesem Netz antworten. Ab Werk aus.</string>
+    <string name="pair_scan">QR-Code scannen</string>
+    <string name="pair_search">Server suchen</string>
+    <string name="pair_searching">Suche läuft…</string>
+    <string name="pair_none">Kein Server hat geantwortet. Prüfen Sie, ob die Suche in Studio an ist, oder tippen Sie die Adresse ein.</string>
+    <string name="pair_bad_code">Das ist kein NEXUSWAVE-Kopplungscode.</string>
+    <string name="pair_code_failed">Der Code konnte nicht geprüft werden: abgelaufen, schon benutzt oder der Server antwortet nicht.</string>
+    <string name="pair_scanner_failed">Der Codeleser konnte auf diesem Telefon nicht geöffnet werden.</string>
+    <string name="pair_done">Server eingestellt. Melden Sie sich wie gewohnt an.</string>
+    <string name="pair_use">Diesen Server verwenden</string>
+    <string name="pair_confirm_title">Fingerabdruck prüfen</string>
+    <string name="pair_confirm_text">Vergleichen Sie ihn mit dem in Studio angezeigten, bevor Sie diesen Server verwenden:\n\n%1$s</string>
+    <string name="pair_no_fingerprint">Dieser Server nennt keinen Zertifikat-Fingerabdruck. Das Telefon verbindet sich nur, wenn es dem Zertifikat bereits vertraut.</string>
+    <string name="silences_title">Von den Knoten gemeldete Stille</string>
+</resources>

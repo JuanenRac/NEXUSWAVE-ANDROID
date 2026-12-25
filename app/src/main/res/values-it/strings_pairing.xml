@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of pairing, of the search on the network and of the silences. -->
+<resources>
+    <string name="pair_open">Configurare senza scrivere l\'indirizzo</string>
+    <string name="feature_qr">Abbinamento con codice QR</string>
+    <string name="feature_qr_help">Legge il QR mostrato da Studio. Spento di fabbrica.</string>
+    <string name="feature_discovery">Cerca nella rete locale</string>
+    <string name="feature_discovery_help">Elenca i server che rispondono in questa rete. Spento di fabbrica.</string>
+    <string name="pair_scan">Scansiona il codice QR</string>
+    <string name="pair_search">Cerca server</string>
+    <string name="pair_searching">Ricerca in corso…</string>
+    <string name="pair_none">Nessun server ha risposto. Controlla che il rilevamento sia attivo in Studio o scrivi l\'indirizzo.</string>
+    <string name="pair_bad_code">Non è un codice di abbinamento NEXUSWAVE.</string>
+    <string name="pair_code_failed">Impossibile verificare il codice: scaduto, già usato o il server non risponde.</string>
+    <string name="pair_scanner_failed">Impossibile aprire il lettore di codici su questo telefono.</string>
+    <string name="pair_done">Server impostato. Accedi come sempre.</string>
+    <string name="pair_use">Usa questo server</string>
+    <string name="pair_confirm_title">Controlla l\'impronta</string>
+    <string name="pair_confirm_text">Confrontala con quella mostrata da Studio prima di usare questo server:\n\n%1$s</string>
+    <string name="pair_no_fingerprint">Questo server non fornisce l\'impronta del certificato. Il telefono si collegherà solo se si fida già.</string>
+    <string name="silences_title">Silenzi segnalati dai nodi</string>
+</resources>

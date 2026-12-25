@@ -97,7 +97,10 @@ data class Entry(
     val simulated: Boolean,
 )
 
-data class Emission(val available: Boolean, val simulated: Boolean, val entries: List<Entry>)
+/** A silence a node reported; [endMs] is null while it goes on. */
+data class Silence(val node: String, val startMs: Long, val endMs: Long?, val interrupted: Boolean, val simulated: Boolean)
+
+data class Emission(val available: Boolean, val simulated: Boolean, val entries: List<Entry>, val silences: List<Silence> = emptyList())
 
 fun emissionOf(body: String): Emission? {
     val data = json(body) ?: return null
@@ -110,5 +113,12 @@ fun emissionOf(body: String): Emission? {
             it.optString("reason").take(32), it.optString("by").take(64), it.optBoolean("interrupted"), it.optBoolean("simulated"),
         )
     }.sortedByDescending { it.startMs }
-    return Emission(data.optBoolean("available"), data.optBoolean("simulated") || entries.any { it.simulated }, entries)
+    // A server from before the silences has none.
+    val silences = if (data.optJSONArray("silences") == null) emptyList() else objects(data, "silences").map {
+        Silence(
+            it.optString("node_id").take(64), it.optLong("start_ms"), if (it.has("end_ms") && !it.isNull("end_ms")) it.optLong("end_ms") else null,
+            it.optBoolean("interrupted"), it.optBoolean("simulated"),
+        )
+    }.sortedByDescending { it.startMs }
+    return Emission(data.optBoolean("available"), data.optBoolean("simulated") || entries.any { it.simulated }, entries, silences)
 }

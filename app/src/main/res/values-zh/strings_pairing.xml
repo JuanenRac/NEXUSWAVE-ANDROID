@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of pairing, of the search on the network and of the silences. -->
+<resources>
+    <string name="pair_open">无需输入地址即可设置</string>
+    <string name="feature_qr">用二维码配对</string>
+    <string name="feature_qr_help">读取 Studio 显示的二维码。出厂时关闭。</string>
+    <string name="feature_discovery">搜索局域网</string>
+    <string name="feature_discovery_help">列出在此网络中应答的服务器。出厂时关闭。</string>
+    <string name="pair_scan">扫描二维码</string>
+    <string name="pair_search">搜索服务器</string>
+    <string name="pair_searching">正在搜索…</string>
+    <string name="pair_none">没有服务器应答。请确认 Studio 中已开启发现功能，或直接输入地址。</string>
+    <string name="pair_bad_code">这不是 NEXUSWAVE 配对码。</string>
+    <string name="pair_code_failed">无法验证代码：已过期、已使用或服务器无应答。</string>
+    <string name="pair_scanner_failed">无法在此手机上打开扫码器。</string>
+    <string name="pair_done">服务器已设置。请照常登录。</string>
+    <string name="pair_use">使用此服务器</string>
+    <string name="pair_confirm_title">核对指纹</string>
+    <string name="pair_confirm_text">使用此服务器前，请与 Studio 显示的指纹比较：\n\n%1$s</string>
+    <string name="pair_no_fingerprint">此服务器未提供证书指纹。只有手机已经信任其证书时才能连接。</string>
+    <string name="silences_title">节点上报的静音</string>
+</resources>
