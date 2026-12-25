@@ -1,4 +1,4 @@
-// NEXUSWAVE-ANDROID - reads the history and the emission log while their page is on the screen. It only reads.
+// NEXUSWAVE-ANDROID - reads the history, the emission log and the warnings that are on. It only reads.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
 package es.electrohobby3d.nexuswave
@@ -26,6 +26,16 @@ class RecordsController(private val http: Http, private val work: Executor, priv
         private set
     var emission by mutableStateOf<Emission?>(null)
         private set
+
+    /** Null when the server has no warnings or none has been read. */
+    var alerts by mutableStateOf<Alerts?>(null)
+        private set
+
+    /** The last reading of the warnings failed, so [alerts] is what was known before. */
+    var alertsOld by mutableStateOf(false)
+        private set
+    var silenceLog by mutableStateOf<Boolean?>(null)
+        private set
     var busy by mutableStateOf(false)
         private set
 
@@ -48,6 +58,9 @@ class RecordsController(private val http: Http, private val work: Executor, priv
         index = null
         series = null
         emission = null
+        alerts = null
+        alertsOld = false
+        silenceLog = null
         notice = null
     }
 
@@ -81,6 +94,28 @@ class RecordsController(private val http: Http, private val work: Executor, priv
         }
     }
 
+    /** Read without a word on the screen: it runs behind the other pages. */
+    private fun <T> peek(route: String, read: (String) -> T?, into: (T?) -> Unit) {
+        val at: Reader
+        val mine: Int
+        synchronized(this) {
+            at = reader ?: return
+            mine = epoch
+        }
+        work.execute {
+            val reply = runCatching { http.send(at.target, "GET", route, at.bearer, limit = ANSWER_LIMIT) }.getOrNull()
+            synchronized(this) {
+                if (mine != epoch) return@execute
+                into((reply as? Reply.Got)?.takeIf { it.status == 200 }?.let { read(it.body) })
+            }
+        }
+    }
+
+    fun refreshAlerts() = peek("/api/v1/rds-alerts", ::alertsOf) {
+        alertsOld = it == null && alerts != null
+        if (it != null) alerts = it
+    }
+
     fun refreshIndex() = ask("/api/v1/history", ::historyIndexOf) { index = it }
 
     fun showHistory(node: String, hours: Int) {
@@ -90,5 +125,9 @@ class RecordsController(private val http: Http, private val work: Executor, priv
         ask("/api/v1/history/${URLEncoder.encode(node, "UTF-8")}?from_ms=$from&to_ms=$end&max_points=$POINTS", ::historyOf) { series = it }
     }
 
-    fun refreshEmission() = ask("/api/v1/emission?limit=$EMISSION_LIMIT", ::emissionOf) { emission = it }
+    fun refreshEmission() {
+        ask("/api/v1/emission?limit=$EMISSION_LIMIT", ::emissionOf) { emission = it }
+        peek("/api/v1/emission/settings", ::silenceLogOf) { silenceLog = it }
+        refreshAlerts()
+    }
 }

@@ -13,6 +13,12 @@ enum class Right {
     /** Acknowledge an alarm. */
     ACKNOWLEDGE,
 
+    /** Switch emergency warnings and traffic messages on or off in the server. */
+    ALERT_SWITCHES,
+
+    /** Switch the writing down of silences. */
+    SILENCE_LOG,
+
     /** Give orders to nodes and chains. */
     ORDER,
 }
@@ -113,4 +119,11 @@ interface ServerApi {
     fun order(session: Session, node: String, kind: OrderKind): Answered<Unit>
 
     fun orders(session: Session): Answered<List<Sent>>
+
+    /** Sends the node its settings again with the alarm off. A warning is never started from here. */
+    fun endWarning(session: Session, node: String): Answered<Unit> = Answered.Refused("")
+
+    fun setAlertSwitches(session: Session, tmc: Boolean, ews: Boolean): Answered<Unit> = Answered.Refused("")
+
+    fun setSilenceLog(session: Session, on: Boolean): Answered<Unit> = Answered.Refused("")
 }

@@ -234,6 +234,31 @@ class AccountController(private val api: ServerApi, private val vault: Credentia
         asked({ api.orderChain(it, chain, order) }) { notice = Notice.DONE }
     }
 
+    /** [after] reads the warnings again. Ending one needs the same right as giving an order. */
+    fun endWarning(node: String, after: () -> Unit) {
+        if (Right.ORDER !in rights) return
+        asked({ api.endWarning(it, node) }) {
+            notice = Notice.ORDER_SENT
+            after()
+        }
+    }
+
+    fun setAlertSwitches(tmc: Boolean, ews: Boolean, after: () -> Unit) {
+        if (Right.ALERT_SWITCHES !in rights) return
+        asked({ api.setAlertSwitches(it, tmc, ews) }) {
+            notice = Notice.DONE
+            after()
+        }
+    }
+
+    fun setSilenceLog(on: Boolean, after: () -> Unit) {
+        if (Right.SILENCE_LOG !in rights) return
+        asked({ api.setSilenceLog(it, on) }) {
+            notice = Notice.DONE
+            after()
+        }
+    }
+
     /** [allowStart] is the switch of the orders screen: without it an order that switches RF on is never sent. */
     fun order(node: String, kind: OrderKind, allowStart: Boolean) {
         if (Right.ORDER !in rights || (kind.startsRf && !allowStart)) return

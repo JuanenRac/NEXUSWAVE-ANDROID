@@ -3,6 +3,7 @@
 
 package es.electrohobby3d.nexuswave
 
+import androidx.lifecycle.Lifecycle
 import es.electrohobby3d.nexuswave.network.Target
 import es.electrohobby3d.nexuswave.model.*
 import es.electrohobby3d.nexuswave.network.*
@@ -77,6 +78,8 @@ private val http = Http { _, url -> url.openConnection() }
 
 /** One for the whole run, so turning the phone does not sign out. */
 private var sharedAccount: AccountController? = null
+private const val ALERTS_EVERY_MS = 10_000L
+
 private var sharedRecords: RecordsController? = null
 
 /** The lock of the phone: the rules of the run, the screen over everything and the phone's question of this activity. */
@@ -260,19 +263,26 @@ class NexuswaveActivity : ComponentActivity() {
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     if (below) TextButton(onClick = { onPage(Page.MORE) }) { Text(stringResource(R.string.back)) }
+                    val records = recordsOf()
+                    val session = account.session
+                    val reader = session?.let { Reader(it.target, it.token) } ?: targetOf(book.current)?.let { Reader(it, ReadToken.value.takeIf(::isToken)) }
+                    SideEffect { records.use(reader) }
+                    LaunchedEffect(reader) {
+                        while (true) {
+                            // Nothing is asked while the application is not on the screen.
+                            if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) records.refreshAlerts()
+                            delay(ALERTS_EVERY_MS)
+                        }
+                    }
+                    WarningBanner(records, account)
                     Text(stringResource(pageTitle(page)), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
                     when (page) {
                         Page.STATUS -> ConnectionCard(view, localNetworkDenied)
                         Page.MORE -> MorePage(account, theme, onTheme, onOpen = onPage, onAccount = { profile = true })
                         Page.SERVER -> ServerPage(book, onBook)
                         Page.APP -> AppPage()
-                        Page.HISTORY, Page.EMISSION -> {
-                            val records = recordsOf()
-                            val session = account.session
-                            val reader = session?.let { Reader(it.target, it.token) } ?: targetOf(book.current)?.let { Reader(it, ReadToken.value.takeIf(::isToken)) }
-                            SideEffect { records.use(reader) }
-                            if (page == Page.HISTORY) HistoryPage(records) else EmissionPage(records)
-                        }
+                        Page.HISTORY -> HistoryPage(records)
+                        Page.EMISSION -> EmissionPage(records, account)
                         else -> PageBody(page, view, account)
                     }
                 }

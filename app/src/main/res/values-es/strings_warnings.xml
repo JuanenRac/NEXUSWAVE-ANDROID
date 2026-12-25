@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of the emergency warnings and of their switches. -->
+<resources>
+    <string name="warning_on_title">Aviso de emergencia activo</string>
+    <string name="warning_alarm">Alarma de emergencia en %1$s</string>
+    <string name="warning_test">Aviso de prueba en %1$s</string>
+    <string name="warning_started">Iniciado %1$s por %2$s</string>
+    <string name="warning_limit">Se apaga solo a los %1$d min</string>
+    <string name="warning_no_limit">Sin límite de tiempo</string>
+    <string name="warning_unanswered">El nodo aún no ha contestado</string>
+    <string name="warning_old">Sin conexión: esto es lo que se sabía antes</string>
+    <string name="warning_end">Terminar aviso</string>
+    <string name="warning_end_confirm">¿Terminar el aviso de %1$s?</string>
+    <string name="warning_ended">Terminado %1$s por %2$s</string>
+    <string name="warning_expired">Venció el tiempo %1$s (%2$s)</string>
+    <string name="warning_refused">Rechazado por el nodo %1$s (%2$s)</string>
+    <string name="warning_replaced">Sustituido %1$s por %2$s</string>
+    <string name="warnings_title">Avisos de emergencia</string>
+    <string name="warning_not_verified">No verificado contra ningún receptor. Muestra lo que envió el servidor, no lo que está en antena.</string>
+    <string name="alerts_title">Avisos y registros</string>
+    <string name="ews_switch">Avisos de emergencia (EWS)</string>
+    <string name="tmc_switch">Mensajes de tráfico (TMC)</string>
+    <string name="silence_switch">Anotar los silencios</string>
+    <string name="ews_change_confirm">¿Cambiar si este servidor permite avisos de emergencia?</string>
+    <string name="tmc_change_confirm">¿Cambiar si este servidor permite mensajes de tráfico?</string>
+    <string name="silence_change_confirm">¿Cambiar si se anotan los silencios?</string>
+</resources>

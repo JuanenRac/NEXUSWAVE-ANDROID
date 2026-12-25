@@ -66,7 +66,7 @@ internal fun statusOf(data: JSONObject): UpdateStatus {
 class NexuswaveApi(private val http: Http) : ServerApi {
     override fun rights(role: String): Set<Right> = when (role) {
         "admin" -> Right.entries.toSet()
-        "technician" -> setOf(Right.SEE_UPDATES, Right.CHECK_UPDATES, Right.ACKNOWLEDGE, Right.ORDER)
+        "technician" -> setOf(Right.SEE_UPDATES, Right.CHECK_UPDATES, Right.ACKNOWLEDGE, Right.ORDER, Right.SILENCE_LOG)
         "operator" -> setOf(Right.ACKNOWLEDGE, Right.ORDER)
         else -> emptySet()
     }
@@ -138,6 +138,15 @@ class NexuswaveApi(private val http: Http) : ServerApi {
 
     override fun orders(session: Session): Answered<List<Sent>> =
         call(session, "GET", "/api/v1/commands", limit = 262_144) { commandsOf(it.toString()).orEmpty() }
+
+    override fun endWarning(session: Session, node: String): Answered<Unit> =
+        call(session, "POST", "/api/v1/nodes/$node/rds-warning/end", Payload.json("{}")) {}
+
+    override fun setAlertSwitches(session: Session, tmc: Boolean, ews: Boolean): Answered<Unit> =
+        call(session, "PUT", "/api/v1/rds-alerts", Payload.json(JSONObject().put("tmc", tmc).put("ews", ews).toString())) {}
+
+    override fun setSilenceLog(session: Session, on: Boolean): Answered<Unit> =
+        call(session, "PUT", "/api/v1/emission/settings", Payload.json(JSONObject().put("silence_log", on).toString())) {}
 
     private fun <T> call(
         session: Session,
