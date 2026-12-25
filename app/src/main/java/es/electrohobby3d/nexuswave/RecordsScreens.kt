@@ -136,4 +136,17 @@ fun EmissionPage(records: RecordsController) {
             if (told.isNotEmpty()) Text(told.joinToString(" · "), style = MaterialTheme.typography.bodySmall)
         }
     }
+    // What the nodes report, real or simulated; recording is switched in Studio.
+    if (log.silences.isNotEmpty()) Text(stringResource(R.string.silences_title), style = MaterialTheme.typography.titleMedium)
+    log.silences.forEach { silence ->
+        SettingsCard(silence.node) {
+            val end = silence.endMs?.let(::moment) ?: stringResource(R.string.emission_now)
+            Text(moment(silence.startMs) + " – " + end)
+            val told = listOfNotNull(
+                if (silence.simulated) stringResource(R.string.simulated_data) else null,
+                if (silence.interrupted) stringResource(R.string.emission_interrupted) else null,
+            )
+            if (told.isNotEmpty()) Text(told.joinToString(" · "), style = MaterialTheme.typography.bodySmall)
+        }
+    }
 }

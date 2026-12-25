@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Setting up without typing the address: scan the pairing QR code of Studio, or search the local network for servers. Each has its switch, off at the factory; neither signs anybody in. A server found on the network shows its certificate fingerprint to compare before it is used. Eight languages. It needs a NEXUSWAVE-SERVER with these functions; not tried on a phone.
+- Emission page: the silences the nodes report, with their start and end, simulated ones marked.
+
 ## [0.0.3] - History, level meters and a lock timeout fix
 
 - The lock of the application now counts the time the phone sleeps: it used a clock that stops then, so an application left for hours could open without asking.

@@ -197,6 +197,12 @@ fun LoginScreen(view: LinkView, book: ProfileBook, account: AccountController, l
                 Field(address, { address = it }, R.string.server_address, if (addressWrong) R.string.address_wrong else null)
                 Field(fingerprint, { fingerprint = it }, R.string.fingerprint, if (fingerprintWrong) R.string.fingerprint_wrong else null)
 
+                PairingSection { found, print ->
+                    address = found
+                    fingerprint = print
+                    keepServer()
+                }
+
                 if (browsing) {
                     SecretField(token, { token = it }, stringResource(R.string.token), stringResource(if (tokenWrong) R.string.token_wrong else R.string.token_hint), tokenWrong)
                     Button(

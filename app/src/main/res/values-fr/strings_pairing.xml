@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of pairing, of the search on the network and of the silences. -->
+<resources>
+    <string name="pair_open">Configurer sans saisir l\'adresse</string>
+    <string name="feature_qr">Appairer avec un code QR</string>
+    <string name="feature_qr_help">Lit le code QR affiché par Studio. Désactivé d\'usine.</string>
+    <string name="feature_discovery">Chercher sur le réseau local</string>
+    <string name="feature_discovery_help">Liste les serveurs qui répondent sur ce réseau. Désactivé d\'usine.</string>
+    <string name="pair_scan">Scanner le code QR</string>
+    <string name="pair_search">Chercher des serveurs</string>
+    <string name="pair_searching">Recherche…</string>
+    <string name="pair_none">Aucun serveur n\'a répondu. Vérifiez que la découverte est activée dans Studio ou saisissez l\'adresse.</string>
+    <string name="pair_bad_code">Ce n\'est pas un code d\'appairage NEXUSWAVE.</string>
+    <string name="pair_code_failed">Le code n\'a pas pu être vérifié : expiré, déjà utilisé ou le serveur ne répond pas.</string>
+    <string name="pair_scanner_failed">Le lecteur de codes n\'a pas pu s\'ouvrir sur ce téléphone.</string>
+    <string name="pair_done">Serveur configuré. Connectez-vous comme d\'habitude.</string>
+    <string name="pair_use">Utiliser ce serveur</string>
+    <string name="pair_confirm_title">Vérifiez l\'empreinte</string>
+    <string name="pair_confirm_text">Comparez-la avec celle qu\'affiche Studio avant d\'utiliser ce serveur :\n\n%1$s</string>
+    <string name="pair_no_fingerprint">Ce serveur ne donne pas d\'empreinte de certificat. Le téléphone ne se connectera que s\'il lui fait déjà confiance.</string>
+    <string name="silences_title">Silences signalés par les nœuds</string>
+</resources>

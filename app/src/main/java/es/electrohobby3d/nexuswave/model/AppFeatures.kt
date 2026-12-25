@@ -1,14 +1,15 @@
-// NEXUSWAVE-ANDROID - the sections of the application the person may switch off. Each is shown until it is switched off.
+// NEXUSWAVE-ANDROID - what the person may switch off or on. A section is shown until it is switched off; pairing and the
+// search on the network are off until they are switched on.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
 package es.electrohobby3d.nexuswave.model
 
 import es.electrohobby3d.nexuswave.KeyValueStore
 
-enum class Feature { METERS, HISTORY, EMISSION }
+enum class Feature(val factory: Boolean = true) { METERS, HISTORY, EMISSION, QR_PAIRING(false), DISCOVERY(false) }
 
 class AppFeatures(private val store: KeyValueStore) {
-    fun on(feature: Feature): Boolean = store.get(key(feature)) != "0"
+    fun on(feature: Feature): Boolean = store.get(key(feature))?.let { it != "0" } ?: feature.factory
 
     fun set(feature: Feature, on: Boolean) = store.put(key(feature), if (on) "1" else "0")
 

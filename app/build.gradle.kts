@@ -26,6 +26,8 @@ dependencies {
     implementation("androidx.fragment:fragment:1.8.9")
     // The Data Layer of Wear OS, to hand the session over to the watch.
     implementation("com.google.android.gms:play-services-wearable:20.0.1")
+    // Reads the pairing QR code; it needs no camera permission of its own.
+    implementation("com.google.android.gms:play-services-code-scanner:16.1.0")
     testImplementation("junit:junit:4.13.2")
     // The unit tests run without Android, whose own org.json is only a stub there.
     testImplementation("org.json:json:20250517")

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of pairing, of the search on the network and of the silences. -->
+<resources>
+    <string name="pair_open">Set up without typing the address</string>
+    <string name="feature_qr">Pairing with a QR code</string>
+    <string name="feature_qr_help">Reads the QR that Studio shows. Off at the factory.</string>
+    <string name="feature_discovery">Search the local network</string>
+    <string name="feature_discovery_help">Lists the servers that answer on this network. Off at the factory.</string>
+    <string name="pair_scan">Scan the QR code</string>
+    <string name="pair_search">Search for servers</string>
+    <string name="pair_searching">Searching…</string>
+    <string name="pair_none">No server answered. Check that discovery is on in Studio, or type the address.</string>
+    <string name="pair_bad_code">That is not a NEXUSWAVE pairing code.</string>
+    <string name="pair_code_failed">The code could not be checked: it has ended, was used, or the server does not answer.</string>
+    <string name="pair_scanner_failed">The code reader could not be opened on this phone.</string>
+    <string name="pair_done">The server is set. Sign in as always.</string>
+    <string name="pair_use">Use this server</string>
+    <string name="pair_confirm_title">Check the fingerprint</string>
+    <string name="pair_confirm_text">Compare it with the one Studio shows before using this server:\n\n%1$s</string>
+    <string name="pair_no_fingerprint">This server gives no certificate fingerprint. The phone will only connect if it already trusts its certificate.</string>
+    <string name="silences_title">Silences reported by the nodes</string>
+</resources>

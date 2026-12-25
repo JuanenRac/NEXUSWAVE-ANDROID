@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of pairing, of the search on the network and of the silences. -->
+<resources>
+    <string name="pair_open">Configurar sem escrever o endereço</string>
+    <string name="feature_qr">Emparelhar com um código QR</string>
+    <string name="feature_qr_help">Lê o QR que o Studio mostra. Desligado de fábrica.</string>
+    <string name="feature_discovery">Procurar na rede local</string>
+    <string name="feature_discovery_help">Lista os servidores que respondem nesta rede. Desligado de fábrica.</string>
+    <string name="pair_scan">Ler o código QR</string>
+    <string name="pair_search">Procurar servidores</string>
+    <string name="pair_searching">A procurar…</string>
+    <string name="pair_none">Nenhum servidor respondeu. Verifique se a descoberta está ligada no Studio ou escreva o endereço.</string>
+    <string name="pair_bad_code">Esse não é um código de emparelhamento NEXUSWAVE.</string>
+    <string name="pair_code_failed">Não foi possível verificar o código: expirou, já foi usado ou o servidor não responde.</string>
+    <string name="pair_scanner_failed">Não foi possível abrir o leitor de códigos neste telemóvel.</string>
+    <string name="pair_done">Servidor configurado. Inicie sessão como sempre.</string>
+    <string name="pair_use">Usar este servidor</string>
+    <string name="pair_confirm_title">Verifique a impressão digital</string>
+    <string name="pair_confirm_text">Compare-a com a que o Studio mostra antes de usar este servidor:\n\n%1$s</string>
+    <string name="pair_no_fingerprint">Este servidor não indica a impressão digital do certificado. O telemóvel só liga se já confiar nele.</string>
+    <string name="silences_title">Silêncios comunicados pelos nós</string>
+</resources>

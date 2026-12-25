@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of pairing, of the search on the network and of the silences. -->
+<resources>
+    <string name="pair_open">アドレスを入力せずに設定する</string>
+    <string name="feature_qr">QRコードでペアリング</string>
+    <string name="feature_qr_help">Studioが表示するQRコードを読み取ります。工場出荷時はオフです。</string>
+    <string name="feature_discovery">ローカルネットワークを検索</string>
+    <string name="feature_discovery_help">このネットワークで応答するサーバーを一覧表示します。工場出荷時はオフです。</string>
+    <string name="pair_scan">QRコードを読み取る</string>
+    <string name="pair_search">サーバーを検索</string>
+    <string name="pair_searching">検索中…</string>
+    <string name="pair_none">応答するサーバーがありません。Studioで検出がオンか確認するか、アドレスを入力してください。</string>
+    <string name="pair_bad_code">NEXUSWAVEのペアリングコードではありません。</string>
+    <string name="pair_code_failed">コードを確認できませんでした。期限切れ、使用済み、またはサーバーが応答しません。</string>
+    <string name="pair_scanner_failed">この端末でコードリーダーを開けませんでした。</string>
+    <string name="pair_done">サーバーを設定しました。いつもどおりサインインしてください。</string>
+    <string name="pair_use">このサーバーを使う</string>
+    <string name="pair_confirm_title">フィンガープリントを確認</string>
+    <string name="pair_confirm_text">このサーバーを使う前に、Studioの表示と比べてください。\n\n%1$s</string>
+    <string name="pair_no_fingerprint">このサーバーは証明書のフィンガープリントを示しません。端末がすでに信頼している場合のみ接続します。</string>
+    <string name="silences_title">ノードが報告した無音</string>
+</resources>
