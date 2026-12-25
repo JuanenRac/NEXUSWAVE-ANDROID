@@ -24,4 +24,6 @@
     <string name="ews_change_confirm">Ändern, ob dieser Server Notfallwarnungen erlaubt?</string>
     <string name="tmc_change_confirm">Ändern, ob dieser Server Verkehrsmeldungen erlaubt?</string>
     <string name="silence_change_confirm">Ändern, ob Stille protokolliert wird?</string>
+    <string name="operator_switch">Bediener dürfen Alarme starten</string>
+    <string name="operator_change_confirm">Ändern, ob Bediener Alarme starten dürfen?</string>
 </resources>

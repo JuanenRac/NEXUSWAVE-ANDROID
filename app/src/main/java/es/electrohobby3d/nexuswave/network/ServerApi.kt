@@ -142,8 +142,11 @@ class NexuswaveApi(private val http: Http) : ServerApi {
     override fun endWarning(session: Session, node: String): Answered<Unit> =
         call(session, "POST", "/api/v1/nodes/$node/rds-warning/end", Payload.json("{}")) {}
 
-    override fun setAlertSwitches(session: Session, tmc: Boolean, ews: Boolean): Answered<Unit> =
-        call(session, "PUT", "/api/v1/rds-alerts", Payload.json(JSONObject().put("tmc", tmc).put("ews", ews).toString())) {}
+    override fun setAlertSwitches(session: Session, tmc: Boolean, ews: Boolean, operatorStart: Boolean?): Answered<Unit> {
+        val body = JSONObject().put("tmc", tmc).put("ews", ews)
+        if (operatorStart != null) body.put("operator_start", operatorStart)
+        return call(session, "PUT", "/api/v1/rds-alerts", Payload.json(body.toString())) {}
+    }
 
     override fun setSilenceLog(session: Session, on: Boolean): Answered<Unit> =
         call(session, "PUT", "/api/v1/emission/settings", Payload.json(JSONObject().put("silence_log", on).toString())) {}

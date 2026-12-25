@@ -24,4 +24,6 @@
     <string name="ews_change_confirm">Alterar se este servidor permite avisos de emergência?</string>
     <string name="tmc_change_confirm">Alterar se este servidor permite mensagens de trânsito?</string>
     <string name="silence_change_confirm">Alterar se os silêncios são registados?</string>
+    <string name="operator_switch">Os operadores podem iniciar alarmes</string>
+    <string name="operator_change_confirm">Alterar se os operadores podem iniciar alarmes?</string>
 </resources>

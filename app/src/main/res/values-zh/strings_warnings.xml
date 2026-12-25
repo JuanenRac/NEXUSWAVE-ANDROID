@@ -24,4 +24,6 @@
     <string name="ews_change_confirm">更改此服务器是否允许紧急警报？</string>
     <string name="tmc_change_confirm">更改此服务器是否允许交通信息？</string>
     <string name="silence_change_confirm">更改是否记录静音？</string>
+    <string name="operator_switch">操作员可以启动警报</string>
+    <string name="operator_change_confirm">更改操作员是否可以启动警报？</string>
 </resources>

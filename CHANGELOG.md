@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- A server switch lets operators start an emergency alarm or test too (changed by an administrator, off at the factory), with the same confirmation and record. Not checked against receivers. The switch is in the emission page; an alarm is still not started from the phone.
 - Emergency warnings (EWS): a banner on every page while one is on, with the button to end it (operator, technician and administrator), its log in the emission page and the switches of warnings and of traffic messages (administrator), both off at the factory. A warning is not started from the phone. Not checked against receivers. Eight languages. It needs a NEXUSWAVE-SERVER with these functions; not tried on a phone.
 - The writing down of silences can be switched on and off on the phone too (administrator and technician).
 - Setting up without typing the address: scan the pairing QR code of Studio, or search the local network for servers. Each has its switch, off at the factory; neither signs anybody in. A server found on the network shows its certificate fingerprint to compare before it is used. Eight languages. It needs a NEXUSWAVE-SERVER with these functions; not tried on a phone.
