@@ -217,7 +217,7 @@ class LinkTest {
         serve { 200 to """{"token":"t","name":"maria","role":"technician","totp":true}""" }
         val session = (api.login(target(), "maria", "a long password", "123456") as Login.Ok).session
         assertEquals(Session(target(), "t", "maria", "technician", true), session)
-        assertEquals(setOf(Right.SEE_UPDATES, Right.CHECK_UPDATES, Right.ACKNOWLEDGE, Right.ORDER), api.rights(session.role))
+        assertEquals(setOf(Right.SEE_UPDATES, Right.CHECK_UPDATES, Right.ACKNOWLEDGE, Right.ORDER, Right.SILENCE_LOG), api.rights(session.role))
         assertEquals(setOf(Right.ACKNOWLEDGE, Right.ORDER), api.rights("operator"))
         assertTrue(api.rights("observer").isEmpty())
         serve { 200 to """{"token":"t","name":"maria","role":"admin","totp":true,"recovery_codes_left":9}""" }

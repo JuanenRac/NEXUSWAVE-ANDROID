@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of the emergency warnings and of their switches. -->
+<resources>
+    <string name="warning_on_title">緊急警報が有効です</string>
+    <string name="warning_alarm">%1$s で緊急アラーム</string>
+    <string name="warning_test">%1$s で試験警報</string>
+    <string name="warning_started">%1$s に %2$s が開始</string>
+    <string name="warning_limit">%1$d 分後に自動終了</string>
+    <string name="warning_no_limit">時間制限なし</string>
+    <string name="warning_unanswered">ノードはまだ応答していません</string>
+    <string name="warning_old">接続なし: 以前の情報を表示しています</string>
+    <string name="warning_end">警報を終了</string>
+    <string name="warning_end_confirm">%1$s の警報を終了しますか?</string>
+    <string name="warning_ended">%1$s に %2$s が終了</string>
+    <string name="warning_expired">%1$s に時間切れ (%2$s)</string>
+    <string name="warning_refused">%1$s にノードが拒否 (%2$s)</string>
+    <string name="warning_replaced">%1$s に %2$s が置き換え</string>
+    <string name="warnings_title">緊急警報</string>
+    <string name="warning_not_verified">受信機では未検証です。サーバーが送った内容を示し、放送中の内容ではありません。</string>
+    <string name="alerts_title">警報と記録</string>
+    <string name="ews_switch">緊急警報 (EWS)</string>
+    <string name="tmc_switch">交通情報 (TMC)</string>
+    <string name="silence_switch">無音を記録する</string>
+    <string name="ews_change_confirm">このサーバーで緊急警報を許可する設定を変更しますか?</string>
+    <string name="tmc_change_confirm">このサーバーで交通情報を許可する設定を変更しますか?</string>
+    <string name="silence_change_confirm">無音の記録の設定を変更しますか?</string>
+</resources>

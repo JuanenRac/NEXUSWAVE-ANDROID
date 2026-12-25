@@ -116,10 +116,11 @@ fun HistoryPage(records: RecordsController) {
 }
 
 @Composable
-fun EmissionPage(records: RecordsController) {
+fun EmissionPage(records: RecordsController, account: AccountController) {
     LaunchedEffect(records) { records.refreshEmission() }
     Problem(records)
     OutlinedButton(enabled = !records.busy, onClick = { records.refreshEmission() }) { Text(stringResource(R.string.refresh)) }
+    AlertSettings(records, account)
     val log = records.emission ?: return
     if (!log.available) Text(stringResource(R.string.emission_unavailable))
     if (log.simulated) Text(stringResource(R.string.simulated_data), color = MaterialTheme.colorScheme.tertiary)
@@ -136,7 +137,8 @@ fun EmissionPage(records: RecordsController) {
             if (told.isNotEmpty()) Text(told.joinToString(" · "), style = MaterialTheme.typography.bodySmall)
         }
     }
-    // What the nodes report, real or simulated; recording is switched in Studio.
+    WarningLog(log.warnings)
+    // What the nodes report, real or simulated.
     if (log.silences.isNotEmpty()) Text(stringResource(R.string.silences_title), style = MaterialTheme.typography.titleMedium)
     log.silences.forEach { silence ->
         SettingsCard(silence.node) {

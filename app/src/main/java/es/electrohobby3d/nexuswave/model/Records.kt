@@ -100,7 +100,13 @@ data class Entry(
 /** A silence a node reported; [endMs] is null while it goes on. */
 data class Silence(val node: String, val startMs: Long, val endMs: Long?, val interrupted: Boolean, val simulated: Boolean)
 
-data class Emission(val available: Boolean, val simulated: Boolean, val entries: List<Entry>, val silences: List<Silence> = emptyList())
+data class Emission(
+    val available: Boolean,
+    val simulated: Boolean,
+    val entries: List<Entry>,
+    val silences: List<Silence> = emptyList(),
+    val warnings: List<Warning> = emptyList(),
+)
 
 fun emissionOf(body: String): Emission? {
     val data = json(body) ?: return null
@@ -120,5 +126,6 @@ fun emissionOf(body: String): Emission? {
             it.optBoolean("interrupted"), it.optBoolean("simulated"),
         )
     }.sortedByDescending { it.startMs }
-    return Emission(data.optBoolean("available"), data.optBoolean("simulated") || entries.any { it.simulated }, entries, silences)
+    val warnings = warningsIn(data, "warnings").sortedByDescending { it.startMs }
+    return Emission(data.optBoolean("available"), data.optBoolean("simulated") || entries.any { it.simulated }, entries, silences, warnings)
 }

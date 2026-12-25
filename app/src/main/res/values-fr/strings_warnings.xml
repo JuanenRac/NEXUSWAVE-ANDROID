@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of the emergency warnings and of their switches. -->
+<resources>
+    <string name="warning_on_title">Alerte d’urgence active</string>
+    <string name="warning_alarm">Alarme d’urgence sur %1$s</string>
+    <string name="warning_test">Alerte d’essai sur %1$s</string>
+    <string name="warning_started">Lancée %1$s par %2$s</string>
+    <string name="warning_limit">S’arrête seule après %1$d min</string>
+    <string name="warning_no_limit">Sans limite de durée</string>
+    <string name="warning_unanswered">Le nœud n’a pas encore répondu</string>
+    <string name="warning_old">Pas de connexion : voici ce qui était connu</string>
+    <string name="warning_end">Arrêter l’alerte</string>
+    <string name="warning_end_confirm">Arrêter l’alerte sur %1$s ?</string>
+    <string name="warning_ended">Terminée %1$s par %2$s</string>
+    <string name="warning_expired">Durée écoulée %1$s (%2$s)</string>
+    <string name="warning_refused">Refusée par le nœud %1$s (%2$s)</string>
+    <string name="warning_replaced">Remplacée %1$s par %2$s</string>
+    <string name="warnings_title">Alertes d’urgence</string>
+    <string name="warning_not_verified">Non vérifié avec un récepteur. Indique ce que le serveur a envoyé, pas ce qui est à l’antenne.</string>
+    <string name="alerts_title">Alertes et journaux</string>
+    <string name="ews_switch">Alertes d’urgence (EWS)</string>
+    <string name="tmc_switch">Messages de trafic (TMC)</string>
+    <string name="silence_switch">Noter les silences</string>
+    <string name="ews_change_confirm">Changer si ce serveur autorise les alertes d’urgence ?</string>
+    <string name="tmc_change_confirm">Changer si ce serveur autorise les messages de trafic ?</string>
+    <string name="silence_change_confirm">Changer si les silences sont notés ?</string>
+</resources>

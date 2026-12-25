@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of the emergency warnings and of their switches. -->
+<resources>
+    <string name="warning_on_title">Notfallwarnung aktiv</string>
+    <string name="warning_alarm">Notfallalarm auf %1$s</string>
+    <string name="warning_test">Testwarnung auf %1$s</string>
+    <string name="warning_started">Gestartet %1$s von %2$s</string>
+    <string name="warning_limit">Endet von selbst nach %1$d min</string>
+    <string name="warning_no_limit">Keine Zeitbegrenzung</string>
+    <string name="warning_unanswered">Der Knoten hat noch nicht geantwortet</string>
+    <string name="warning_old">Keine Verbindung: dies ist der letzte bekannte Stand</string>
+    <string name="warning_end">Warnung beenden</string>
+    <string name="warning_end_confirm">Warnung auf %1$s beenden?</string>
+    <string name="warning_ended">Beendet %1$s von %2$s</string>
+    <string name="warning_expired">Zeit abgelaufen %1$s (%2$s)</string>
+    <string name="warning_refused">Vom Knoten abgelehnt %1$s (%2$s)</string>
+    <string name="warning_replaced">Ersetzt %1$s von %2$s</string>
+    <string name="warnings_title">Notfallwarnungen</string>
+    <string name="warning_not_verified">Mit keinem Empfänger geprüft. Zeigt, was der Server gesendet hat, nicht was auf Sendung ist.</string>
+    <string name="alerts_title">Warnungen und Protokolle</string>
+    <string name="ews_switch">Notfallwarnungen (EWS)</string>
+    <string name="tmc_switch">Verkehrsmeldungen (TMC)</string>
+    <string name="silence_switch">Stille protokollieren</string>
+    <string name="ews_change_confirm">Ändern, ob dieser Server Notfallwarnungen erlaubt?</string>
+    <string name="tmc_change_confirm">Ändern, ob dieser Server Verkehrsmeldungen erlaubt?</string>
+    <string name="silence_change_confirm">Ändern, ob Stille protokolliert wird?</string>
+</resources>
