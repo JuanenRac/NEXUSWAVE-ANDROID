@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.0.4] - Set up by QR, emergency warning banner and node silences
+
 - A server switch lets operators start an emergency alarm or test too (changed by an administrator, off at the factory), with the same confirmation and record. Not checked against receivers. The switch is in the emission page; an alarm is still not started from the phone.
 - Emergency warnings (EWS): a banner on every page while one is on, with the button to end it (operator, technician and administrator), its log in the emission page and the switches of warnings and of traffic messages (administrator), both off at the factory. A warning is not started from the phone. Not checked against receivers. Eight languages. It needs a NEXUSWAVE-SERVER with these functions; not tried on a phone.
 - The writing down of silences can be switched on and off on the phone too (administrator and technician).

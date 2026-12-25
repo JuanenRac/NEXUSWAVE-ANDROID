@@ -25,19 +25,19 @@ GPL-3.0-or-later - see LICENSE
 
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL--3.0--or--later-0284c7.svg" alt="License">
-  <img src="https://img.shields.io/badge/Version-0.0.3-1d4ed8.svg" alt="Version">
+  <img src="https://img.shields.io/badge/Version-0.0.4-1d4ed8.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-94a3b8.svg" alt="Maturity">
 </p>
 
 ---
 
-**Where it stands:** version 0.0.3. So far there are first working pieces, tried only with automated tests on a PC; the rest of the features below are planned. Nothing has been tried on real hardware.
+**Where it stands:** version 0.0.4. So far there are first working pieces, tried only with automated tests on a PC; the rest of the features below are planned. Nothing has been tried on real hardware.
 
 ## Overview
 
 NEXUSWAVE is a modular platform of nodes, subsystems and tools to generate, process, distribute, monitor and control analog FM broadcast. It works with MPX baseband; it does not generate or amplify RF.
 
-The phone and tablet app to watch and operate the system through the server, with no real-time critical functions. Today it connects to NEXUSWAVE-SERVER over HTTPS only, with the server's own certificate fixed by its fingerprint, and shows the state of the link and of the nodes; old data is never shown as the state of now. It has sign-in with roles and an optional second factor (or an optional read token), several saved servers, updates and an encrypted backup as the role allows, help and about pages, and it can hand the session over to the watch app after a confirmation. It shows the alarms, the audio and RDS of each node and the main and backup chains; the roles that may do it acknowledge alarms, select a path and send orders to nodes, each after a confirmation. Starting a transmitter switches RF on and needs an extra box ticked. Tried only against test doubles, not against an installed server or on a device. The first screen also has a selector of colour themes, the same catalogue as NEXUSWAVE-STUDIO, with the brand theme first; the choice is remembered on the phone. It has not been seen on a device. It also has an optional lock with the phone, off as delivered, level meters of each node when the server gives them, the history of the readings and the emission log, read only, with a switch for each new section; simulated values are marked. Not tried on a device.
+The phone and tablet app to watch and operate the system through the server, with no real-time critical functions. Today it connects to NEXUSWAVE-SERVER over HTTPS only, with the server's own certificate fixed by its fingerprint, and shows the state of the link and of the nodes; old data is never shown as the state of now. It has sign-in with roles and an optional second factor (or an optional read token), several saved servers, updates and an encrypted backup as the role allows, help and about pages, and it can hand the session over to the watch app after a confirmation. It shows the alarms, the audio and RDS of each node and the main and backup chains; the roles that may do it acknowledge alarms, select a path and send orders to nodes, each after a confirmation. Starting a transmitter switches RF on and needs an extra box ticked. Tried only against test doubles, not against an installed server or on a device. The first screen also has a selector of colour themes, the same catalogue as NEXUSWAVE-STUDIO, with the brand theme first; the choice is remembered on the phone. It has not been seen on a device. It also has an optional lock with the phone, off as delivered, level meters of each node when the server gives them, the history of the readings and the emission log, read only, with a switch for each new section; simulated values are marked. Not tried on a device. The server can also be set up by scanning the pairing QR code of Studio or by searching the local network, each with its switch, off as delivered; neither signs anybody in. The emission page shows the silences the nodes report. Unit tests only; not tried on a phone. While an emergency warning is on, every page shows a banner with the button to end it; a warning is not started from the phone. The emission page has the warning log, and an administrator changes the server switches of warnings and traffic messages (off by default) and the switch of the silence log. Not checked against any receiver; unit tests only.
 
 ## Screenshots
 
