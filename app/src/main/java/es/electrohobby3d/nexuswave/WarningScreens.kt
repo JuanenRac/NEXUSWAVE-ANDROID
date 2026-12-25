@@ -101,14 +101,20 @@ fun AlertSettings(records: RecordsController, account: AccountController) {
     val warningsText = stringResource(R.string.ews_change_confirm)
     val trafficText = stringResource(R.string.tmc_change_confirm)
     val silencesText = stringResource(R.string.silence_change_confirm)
+    val operatorText = stringResource(R.string.operator_change_confirm)
     SettingsCard(stringResource(R.string.alerts_title)) {
         if (alerts != null) {
             val may = Right.ALERT_SWITCHES in account.rights && !account.busy && !records.alertsOld
             Choice(R.string.ews_switch, alerts.ews, may) { on ->
-                asking = warningsText to { account.setAlertSwitches(alerts.tmc, on) { records.refreshAlerts() } }
+                asking = warningsText to { account.setAlertSwitches(alerts.tmc, on, null) { records.refreshAlerts() } }
             }
             Choice(R.string.tmc_switch, alerts.tmc, may) { on ->
-                asking = trafficText to { account.setAlertSwitches(on, alerts.ews) { records.refreshAlerts() } }
+                asking = trafficText to { account.setAlertSwitches(on, alerts.ews, null) { records.refreshAlerts() } }
+            }
+            alerts.operatorStart?.let { current ->
+                Choice(R.string.operator_switch, current, may) { on ->
+                    asking = operatorText to { account.setAlertSwitches(alerts.tmc, alerts.ews, on) { records.refreshAlerts() } }
+                }
             }
         }
         if (silences != null) {

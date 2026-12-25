@@ -24,4 +24,6 @@
     <string name="ews_change_confirm">このサーバーで緊急警報を許可する設定を変更しますか?</string>
     <string name="tmc_change_confirm">このサーバーで交通情報を許可する設定を変更しますか?</string>
     <string name="silence_change_confirm">無音の記録の設定を変更しますか?</string>
+    <string name="operator_switch">オペレーターが警報を開始できる</string>
+    <string name="operator_change_confirm">オペレーターが警報を開始できる設定を変更しますか?</string>
 </resources>

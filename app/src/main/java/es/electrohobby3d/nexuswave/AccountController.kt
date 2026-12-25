@@ -243,9 +243,9 @@ class AccountController(private val api: ServerApi, private val vault: Credentia
         }
     }
 
-    fun setAlertSwitches(tmc: Boolean, ews: Boolean, after: () -> Unit) {
+    fun setAlertSwitches(tmc: Boolean, ews: Boolean, operatorStart: Boolean?, after: () -> Unit) {
         if (Right.ALERT_SWITCHES !in rights) return
-        asked({ api.setAlertSwitches(it, tmc, ews) }) {
+        asked({ api.setAlertSwitches(it, tmc, ews, operatorStart) }) {
             notice = Notice.DONE
             after()
         }

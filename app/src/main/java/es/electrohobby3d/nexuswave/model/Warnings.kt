@@ -25,8 +25,8 @@ data class Warning(
     val simulated: Boolean,
 )
 
-/** The two switches of the server, both off from the factory, and the warnings that are on. */
-data class Alerts(val tmc: Boolean, val ews: Boolean, val active: List<Warning>)
+/** The switches of the server, off from the factory, and the warnings that are on. [operatorStart] is null on a server without it. */
+data class Alerts(val tmc: Boolean, val ews: Boolean, val active: List<Warning>, val operatorStart: Boolean? = null)
 
 private fun parse(body: String): JSONObject? = try {
     JSONObject(body)
@@ -55,7 +55,7 @@ fun warningsIn(data: JSONObject?, name: String): List<Warning> {
 fun alertsOf(body: String): Alerts? {
     val data = parse(body) ?: return null
     if (data.opt("tmc") !is Boolean || data.opt("ews") !is Boolean || data.optJSONArray("active") == null) return null
-    return Alerts(data.optBoolean("tmc"), data.optBoolean("ews"), warningsIn(data, "active"))
+    return Alerts(data.optBoolean("tmc"), data.optBoolean("ews"), warningsIn(data, "active"), data.opt("operator_start") as? Boolean)
 }
 
 /** Whether the nodes' silences are being written down; null when the answer does not say. */
