@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- A test stops a password, PIN or token field without the eye that shows and hides it.
+
 ## [0.0.4] - Set up by QR, emergency warning banner and node silences
 
 - A server switch lets operators start an emergency alarm or test too (changed by an administrator, off at the factory), with the same confirmation and record. Not checked against receivers. The switch is in the emission page; an alarm is still not started from the phone.
