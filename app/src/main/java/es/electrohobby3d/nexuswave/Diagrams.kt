@@ -145,7 +145,6 @@ internal fun SignalChain(node: AudioNode, onOpen: ((StageKind) -> Unit)? = null)
         val stage = stages.first { it.kind == kind }
         val lines = stageLines(kind, node)
         DetailDialog(stageIcon(kind), stringResource(stageName(kind)) + " · " + node.node, stage.tone, { open = null }, onOpen?.let { go -> { go(kind) } }) {
-            if (node.simulated) SimulatedChip()
             if (lines.isEmpty()) Text(stringResource(R.string.stage_unknown))
             lines.forEach { Text(it) }
             if (kind == StageKind.AUDIO) {
@@ -251,7 +250,6 @@ internal fun NetworkDiagram(node: PathNode) {
         Heading(Icons.Filled.Router, node.node, stringResource(R.string.net_title), MaterialTheme.colorScheme.primary) {
             Icon(Icons.Filled.ChevronRight, contentDescription = stringResource(R.string.details), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        if (node.simulated) SimulatedChip()
         paths.forEach { (up, _, label) ->
             val state = pathTone(node.metrics[up])
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -264,7 +262,6 @@ internal fun NetworkDiagram(node: PathNode) {
     }
     if (open) {
         DetailDialog(Icons.Filled.Router, node.node, tone, { open = false }) {
-            if (node.simulated) SimulatedChip()
             paths.forEach { (up, _, label) ->
                 Text(stringResource(R.string.net_line, stringResource(label), stringResource(if (pathTone(node.metrics[up]) == Tone.OK) R.string.net_up else R.string.net_down)))
             }

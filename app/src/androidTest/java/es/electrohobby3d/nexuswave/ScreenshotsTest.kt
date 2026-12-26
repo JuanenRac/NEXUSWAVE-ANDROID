@@ -1,5 +1,5 @@
 // NEXUSWAVE-ANDROID - the pictures of the screens, taken in an emulator. The server is a stand-in that answers inside the test:
-// every reading is made up and says "simulated". Nothing here talks to a network or to a real installation.
+// every reading is made up and says "simulated", so every page shows the mark, once. Nothing here talks to a network or to a real installation.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
 package es.electrohobby3d.nexuswave
@@ -11,8 +11,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
+import es.electrohobby3d.nexuswave.model.SIMULATED_TAG
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.foundation.layout.fillMaxSize
@@ -162,6 +165,7 @@ class ScreenshotsTest {
             }
         }
         shot("01-login")
+        rule.onAllNodesWithTag(SIMULATED_TAG).assertCountEquals(0)
         login = false
         val pages = listOf(
             Page.STATUS to "02-status", Page.ALARMS to "03-alarms", Page.AUDIO to "04-audio", Page.REDUNDANCY to "05-redundancy",
@@ -174,6 +178,7 @@ class ScreenshotsTest {
             for ((wanted, name) in pages) {
                 page = wanted
                 shot("$name-$tone")
+                rule.onAllNodesWithTag(SIMULATED_TAG).assertCountEquals(1)
                 if (wanted == Page.STATUS || wanted == Page.AUDIO || wanted == Page.HISTORY) {
                     for (part in 2..3) {
                         rule.onRoot().performTouchInput { swipeUp(startY = height * 0.75f, endY = height * 0.2f, durationMillis = 600) }

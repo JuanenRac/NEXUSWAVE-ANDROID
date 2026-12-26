@@ -127,7 +127,6 @@ fun StatusPage(view: LinkView, localNetworkDenied: Boolean, account: AccountCont
         val pending = answer.alarms?.active?.count { !it.acknowledged }
         val audio = answer.audio
         val chains = answer.redundancy?.chains
-        if (audio?.simulated == true || answer.redundancy?.simulated == true) SimulatedChip()
         val tiles = mutableListOf<@Composable (Modifier) -> Unit>()
         if (nodes != null) {
             val online = nodes.count { it.online }
@@ -156,7 +155,6 @@ fun StatusPage(view: LinkView, localNetworkDenied: Boolean, account: AccountCont
                     audio.nodes.forEach { FilterChip(selected = it.node == node.node, onClick = { chosen = it.node }, label = { Text(it.node) }) }
                 }
             }
-            if (node.simulated) SimulatedChip()
             val mayOrder = Right.ORDER in account.rights
             SignalChain(node) { kind -> onOpen(if (kind == StageKind.TRANSMITTER && mayOrder) Page.ORDERS else Page.AUDIO) }
         }

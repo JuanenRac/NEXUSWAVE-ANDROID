@@ -1,4 +1,4 @@
-// NEXUSWAVE-ANDROID - the history of readings and the emission log. Read only; simulated data is said.
+// NEXUSWAVE-ANDROID - the history of readings and the emission log. Read only; the mark in the corner says when data is simulated.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
 package es.electrohobby3d.nexuswave
@@ -166,7 +166,6 @@ fun HistoryPage(records: RecordsController) {
     if (series.isEmpty()) EmptyState(Icons.Filled.Inbox, stringResource(R.string.history_none))
     series.forEach {
         SettingsCard("${it.kind} · ${it.metric}", Icons.AutoMirrored.Filled.ShowChart) {
-            if (it.simulated) SimulatedChip()
             StatTile(Icons.Filled.Schedule, number(it.points.last().mean), stringResource(R.string.last_value), Tone.UNKNOWN)
             Chart(it)
             Text(stringResource(R.string.history_range, number(it.low ?: 0.0), number(it.high ?: 0.0)))
@@ -183,7 +182,6 @@ fun EmissionPage(records: RecordsController, account: AccountController) {
     AlertSettings(records, account)
     val log = records.emission ?: return
     if (!log.available) EmptyState(Icons.Filled.PowerOff, stringResource(R.string.emission_unavailable))
-    if (log.simulated) SimulatedChip()
     if (log.available && log.entries.isEmpty()) EmptyState(Icons.Filled.Inbox, stringResource(R.string.emission_none))
     log.entries.forEach { entry ->
         val on = entry.endMs == null
@@ -200,14 +198,13 @@ fun EmissionPage(records: RecordsController, account: AccountController) {
         }
     }
     WarningLog(log.warnings)
-    // What the nodes report, real or simulated.
+    // What the nodes report.
     if (log.silences.isNotEmpty()) SectionTitle(Icons.AutoMirrored.Filled.VolumeOff, stringResource(R.string.silences_title))
     log.silences.forEach { silence ->
         Panel(tone = if (silence.endMs == null) Tone.ALARM else null) {
             Heading(Icons.AutoMirrored.Filled.VolumeOff, silence.node, size = 36.dp)
             val end = silence.endMs?.let(::moment) ?: stringResource(R.string.emission_now)
             Fact(Icons.Filled.Schedule, moment(silence.startMs) + " – " + end)
-            if (silence.simulated) SimulatedChip()
             if (silence.interrupted) Text(stringResource(R.string.emission_interrupted), style = MaterialTheme.typography.bodySmall)
         }
     }
