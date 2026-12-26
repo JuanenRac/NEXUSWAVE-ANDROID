@@ -65,7 +65,7 @@ private fun answer(path: String, now: Long): String = when {
     path.startsWith("/api/v1/history/") -> """{"series":[{"kind":"audio","metric":"level_dbfs","simulated":true,"points":[""" +
         (0..60).joinToString(",") {
             val mean = -14 + 5 * kotlin.math.sin(it / 6.0)
-            """{"t_ms":${now - (60 - it) * 60_000L},"min":${mean - 3},"mean":$mean,"max":${mean + 3}}"""
+            """{"t_ms":${now - (60 - it) * 1_440_000L},"min":${mean - 3},"mean":$mean,"max":${mean + 3}}"""
         } + "]}]}"
     path == "/api/v1/emission/settings" -> """{"silence_log":true}"""
     path == "/api/v1/emission" -> """{"available":true,"simulated":true,"entries":[{"start_ms":${now - 1_800_000},"source_name":"Demo programme","profile_name":"Day","by":"demo"},
@@ -139,7 +139,7 @@ class ScreenshotsTest {
         account.signIn(target, "demo", "demo", "", false)
         val records = RecordsController(http, direct)
         records.use(Reader(target, "demo"))
-        records.showHistory("demo-studio", 1)
+        records.showHistory("demo-studio", 24)
         val book = ProfileBook().update(Profile("Demo", mapOf("address" to BASE, "fingerprint" to "")))
         val features = AppFeatures(Memory())
 
@@ -174,7 +174,7 @@ class ScreenshotsTest {
             for ((wanted, name) in pages) {
                 page = wanted
                 shot("$name-$tone")
-                if (wanted == Page.STATUS || wanted == Page.AUDIO) {
+                if (wanted == Page.STATUS || wanted == Page.AUDIO || wanted == Page.HISTORY) {
                     for (part in 2..3) {
                         rule.onRoot().performTouchInput { swipeUp(startY = height * 0.75f, endY = height * 0.2f, durationMillis = 600) }
                         shot("$name-$tone-$part")

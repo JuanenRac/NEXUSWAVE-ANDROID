@@ -23,4 +23,6 @@
     <string name="chart_touch">触摸图表读取数值</string>
     <string name="last_value">最新</string>
     <string name="sections_menu">全部功能</string>
+    <string name="bar_audio">音频</string>
+    <string name="bar_chains">链路</string>
 </resources>

@@ -26,4 +26,6 @@
     <string name="chart_at" translatable="false">%1$s: %2$s</string>
     <string name="last_value">Latest</string>
     <string name="sections_menu">All sections</string>
+    <string name="bar_audio">Audio</string>
+    <string name="bar_chains">Chains</string>
 </resources>

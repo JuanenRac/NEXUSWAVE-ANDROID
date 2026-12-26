@@ -44,6 +44,13 @@ import kotlinx.coroutines.delay
 
 private const val ALERTS_EVERY_MS = 10_000L
 
+/** The bar is narrow: two of its pages have a shorter name there. The icon still says the full one. */
+private fun barLabel(page: Page): Int = when (page) {
+    Page.AUDIO -> R.string.bar_audio
+    Page.REDUNDANCY -> R.string.bar_chains
+    else -> pageTitle(page)
+}
+
 /** The pages on the bar at the bottom. */
 private val TABS = listOf(Page.STATUS, Page.ALARMS, Page.AUDIO, Page.REDUNDANCY, Page.ORDERS, Page.MORE)
 
@@ -107,7 +114,7 @@ internal fun AppShell(state: ShellState, account: AccountController, records: Re
                                 Icon(pageIcon(tab), contentDescription = stringResource(pageTitle(tab)))
                             }
                         },
-                        label = { Text(stringResource(pageTitle(tab)), maxLines = 1, style = MaterialTheme.typography.labelSmall) },
+                        label = { Text(stringResource(barLabel(tab)), maxLines = 1, style = MaterialTheme.typography.labelSmall) },
                     )
                 }
             }

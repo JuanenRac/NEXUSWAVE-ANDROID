@@ -23,4 +23,6 @@
     <string name="chart_touch">グラフに触れると値を表示します</string>
     <string name="last_value">最新</string>
     <string name="sections_menu">すべての項目</string>
+    <string name="bar_audio">音声</string>
+    <string name="bar_chains">系統</string>
 </resources>

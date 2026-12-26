@@ -23,4 +23,6 @@
     <string name="chart_touch">Touchez le graphique pour lire une valeur</string>
     <string name="last_value">Dernière</string>
     <string name="sections_menu">Toutes les sections</string>
+    <string name="bar_audio">Audio</string>
+    <string name="bar_chains">Chaînes</string>
 </resources>

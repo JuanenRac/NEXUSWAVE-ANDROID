@@ -88,7 +88,7 @@ internal fun Panel(
 ) {
     val edge = if (tone == null || tone == Tone.UNKNOWN) MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f) else toneColor(tone)
     val border = BorderStroke(if (tone == null || tone == Tone.UNKNOWN) 1.dp else 2.dp, edge)
-    val colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
+    val colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer, contentColor = MaterialTheme.colorScheme.onSurface)
     val shape = RoundedCornerShape(18.dp)
     val body: @Composable ColumnScope.() -> Unit = {
         Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(spacing), content = content)

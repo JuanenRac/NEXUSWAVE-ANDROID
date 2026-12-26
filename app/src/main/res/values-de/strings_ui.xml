@@ -23,4 +23,6 @@
     <string name="chart_touch">Diagramm antippen, um einen Wert abzulesen</string>
     <string name="last_value">Zuletzt</string>
     <string name="sections_menu">Alle Bereiche</string>
+    <string name="bar_audio">Audio</string>
+    <string name="bar_chains">Ketten</string>
 </resources>
