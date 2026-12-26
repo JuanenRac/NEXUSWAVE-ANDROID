@@ -118,7 +118,7 @@ fun LoginScreen(view: LinkView, book: ProfileBook, account: AccountController, l
     if (firstUser) {
         AlertDialog(
             onDismissRequest = { firstUser = false },
-            confirmButton = { TextButton(onClick = { firstUser = false }) { Text(stringResource(R.string.close)) } },
+            confirmButton = { TextButton(onClick = { firstUser = false }) { ActionText(R.string.close) } },
             title = { Text(stringResource(R.string.no_user_yet)) },
             text = { Text(stringResource(R.string.help_first_user), modifier = Modifier.verticalScroll(rememberScrollState())) },
         )
@@ -126,7 +126,7 @@ fun LoginScreen(view: LinkView, book: ProfileBook, account: AccountController, l
     if (about) {
         AlertDialog(
             onDismissRequest = { about = false },
-            confirmButton = { TextButton(onClick = { about = false }) { Text(stringResource(R.string.close)) } },
+            confirmButton = { TextButton(onClick = { about = false }) { ActionText(R.string.close) } },
             title = { Text(stringResource(R.string.about)) },
             text = { Column(Modifier.verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) { AboutPage() } },
         )
@@ -157,7 +157,7 @@ fun LoginScreen(view: LinkView, book: ProfileBook, account: AccountController, l
                     codeStep = false
                     code = ""
                     account.clearNotice()
-                }) { Text(stringResource(R.string.back)) }
+                }) { ActionText(R.string.back) }
             } else {
                 if (book.profiles.size > 1) {
                     Text(stringResource(R.string.saved_servers), fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
@@ -244,7 +244,7 @@ fun ProfileDialog(account: AccountController, onSignIn: () -> Unit, onDismiss: (
     val session = account.session
     AlertDialog(
         onDismissRequest = onDismiss,
-        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.close)) } },
+        confirmButton = { TextButton(onClick = onDismiss) { ActionText(R.string.close) } },
         title = { Text(stringResource(R.string.account)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -263,7 +263,7 @@ fun ProfileDialog(account: AccountController, onSignIn: () -> Unit, onDismiss: (
                             account.signOut()
                         },
                         modifier = Modifier.fillMaxWidth(),
-                    ) { Text(stringResource(R.string.sign_out)) }
+                    ) { ActionText(R.string.sign_out) }
                 }
             }
         },

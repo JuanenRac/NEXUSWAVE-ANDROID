@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of the measuring points of the audio path and of the listening. -->
+<resources>
+    <string name="points_title">测量点</string>
+    <string name="points_processor">音频处理器</string>
+    <string name="points_coder">立体声编码器</string>
+    <string name="points_input">输入</string>
+    <string name="points_output">输出</string>
+    <string name="points_both">输入和输出</string>
+    <string name="points_composite">频偏 %1$s kHz · 导频 %2$s %% · RDS %3$s %%</string>
+    <string name="listen_title">监听</string>
+    <string name="listen_allow">在服务器上允许监听</string>
+    <string name="listen_stream">监听网络传来的音频</string>
+    <string name="listen_processed">监听处理器之后的音频</string>
+    <string name="listen_coded">监听立体声编码器之后的音频</string>
+    <string name="listen_stop">停止监听</string>
+    <string name="listen_off">服务器上的监听已关闭</string>
+    <string name="listen_no_audio">没有可监听的音频来源</string>
+    <string name="listen_no_right">监听需要管理员、技术员或操作员账户</string>
+    <string name="listen_failed">无法播放声音</string>
+    <string name="listen_pick">选择要监听的内容</string>
+</resources>

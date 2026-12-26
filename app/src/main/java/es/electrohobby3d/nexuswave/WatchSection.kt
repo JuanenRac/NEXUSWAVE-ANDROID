@@ -36,8 +36,8 @@ fun WatchSection(watch: HandoffController, session: Session) {
         AlertDialog(
             onDismissRequest = watch::cancel,
             text = { Text(stringResource(R.string.watch_confirm, watch.watches.joinToString { it.name }, session.target.base)) },
-            confirmButton = { TextButton(onClick = { watch.confirm(session) }) { Text(stringResource(R.string.confirm)) } },
-            dismissButton = { TextButton(onClick = watch::cancel) { Text(stringResource(R.string.cancel)) } },
+            confirmButton = { TextButton(onClick = { watch.confirm(session) }) { ActionText(R.string.confirm) } },
+            dismissButton = { TextButton(onClick = watch::cancel) { ActionText(R.string.cancel) } },
         )
     }
 }

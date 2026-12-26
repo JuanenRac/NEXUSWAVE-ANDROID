@@ -5,6 +5,7 @@
 
 package es.electrohobby3d.nexuswave
 
+import androidx.compose.material.icons.filled.Delete
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -209,8 +210,8 @@ private fun FilesCard(editor: RdsEditor, choices: RdsChoices, user: String) {
                         editor.take(it.form)
                         name = preset.name
                     }
-                }) { Text(rds("l_load")) }
-                TextButton(onClick = { presets = choices.remove(user, preset.name) }) { Text(rds("l_remove")) }
+                }) { ActionSign(rds("l_load"), Icons.Filled.FolderOpen) }
+                TextButton(onClick = { presets = choices.remove(user, preset.name) }) { ActionSign(rds("l_remove"), Icons.Filled.Delete) }
             }
         }
         TextButton(onClick = { clearing = true }) { Text(rds("x_new_settings")) }
@@ -279,7 +280,7 @@ private fun StationCard(editor: RdsEditor, shows: (RdsProfile) -> Boolean, types
                         Picker(rds("l_seconds"), secondsOf(frame.repeat.toIntOrNull() ?: 2).toString(), (2..30).map { "$it" to "$it s" }, Modifier.weight(1f)) {
                             replace(frame.copy(repeat = repeatOf(it.toInt()).toString()))
                         }
-                        TextButton(onClick = { replace(null) }) { Text(rds("l_remove")) }
+                        TextButton(onClick = { replace(null) }) { ActionSign(rds("l_remove"), Icons.Filled.Delete) }
                     }
                 }
                 IconTextButton(Icons.Filled.Add, rds("l_add"), enabled = form.frames.size < MAX_FRAMES) {
@@ -356,7 +357,7 @@ private fun NetworksCard(editor: RdsEditor, types: List<String>) {
             RdsField(rds("e_map"), at("map"), { set("map", it) })
             Picker(rds("e_pty"), at("pty"), types.mapIndexed { number, name -> "$number" to "$number $name" }) { set("pty", it) }
             Chips(listOf("tp" to rds("e_tp"), "ta" to rds("e_ta")), { at(it) == "1" }) { set(it, if (at(it) == "1") "0" else "1") }
-            TextButton(onClick = { editor.form = editor.form.copy(networks = editor.form.networks.filterIndexed { at, _ -> at != index }) }) { Text(rds("e_remove")) }
+            TextButton(onClick = { editor.form = editor.form.copy(networks = editor.form.networks.filterIndexed { at, _ -> at != index }) }) { ActionSign(rds("e_remove"), Icons.Filled.Delete) }
         }
         IconTextButton(Icons.Filled.Add, rds("e_addNetwork"), enabled = form.networks.size < MAX_NETWORKS) {
             editor.form = editor.form.copy(networks = editor.form.networks + NETWORK_DEFAULTS)
@@ -453,7 +454,7 @@ private fun GroupsCard(editor: RdsEditor) {
             RdsField(rds("i_bits"), group.bits, { replace(group.copy(bits = hex(it))) }, max = 2)
             if (!group.type.endsWith("B")) RdsField(rds("i_blockC"), group.c, { replace(group.copy(c = hex(it))) }, max = 4)
             RdsField(rds("i_blockD"), group.d, { replace(group.copy(d = hex(it))) }, max = 4)
-            TextButton(onClick = { replace(null) }) { Text(rds("i_remove")) }
+            TextButton(onClick = { replace(null) }) { ActionSign(rds("i_remove"), Icons.Filled.Delete) }
         }
         IconTextButton(Icons.Filled.Add, rds("i_add") + ": " + rds("i_freeGroup"), enabled = form.freeGroups.size < MAX_FREE_GROUPS) {
             editor.form = editor.form.copy(freeGroups = editor.form.freeGroups + FreeGroup("8A", "00", "0000", "0000"))
@@ -466,7 +467,7 @@ private fun GroupsCard(editor: RdsEditor) {
             Picker(rds("i_groupType"), application.type, types(application.type)) { replace(application.copy(type = it)) }
             RdsField(rds("i_aid"), application.aid, { replace(application.copy(aid = hex(it))) }, max = 4)
             RdsField(rds("i_messageBits"), application.message, { replace(application.copy(message = hex(it))) }, max = 4)
-            TextButton(onClick = { replace(null) }) { Text(rds("i_remove")) }
+            TextButton(onClick = { replace(null) }) { ActionSign(rds("i_remove"), Icons.Filled.Delete) }
         }
         IconTextButton(Icons.Filled.Add, rds("i_add") + ": " + rds("i_application"), enabled = form.oda.size < MAX_ODA) {
             editor.form = editor.form.copy(oda = editor.form.oda + Oda("12A", "0000", "0000"))

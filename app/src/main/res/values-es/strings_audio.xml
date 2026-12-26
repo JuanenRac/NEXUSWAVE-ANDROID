@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of the measuring points of the audio path and of the listening. -->
+<resources>
+    <string name="points_title">Puntos de medida</string>
+    <string name="points_processor">Procesador de audio</string>
+    <string name="points_coder">Codificador estéreo</string>
+    <string name="points_input">Entrada</string>
+    <string name="points_output">Salida</string>
+    <string name="points_both">Entrada y salida</string>
+    <string name="points_composite">Desviación %1$s kHz · piloto %2$s %% · RDS %3$s %%</string>
+    <string name="listen_title">Escucha</string>
+    <string name="listen_allow">Permitir la escucha en el servidor</string>
+    <string name="listen_stream">Escuchar lo que llega por la red</string>
+    <string name="listen_processed">Escuchar después del procesador</string>
+    <string name="listen_coded">Escuchar después del codificador estéreo</string>
+    <string name="listen_stop">Dejar de escuchar</string>
+    <string name="listen_off">La escucha está apagada en el servidor</string>
+    <string name="listen_no_audio">Nada envía audio que escuchar</string>
+    <string name="listen_no_right">Para escuchar hace falta una cuenta de administrador, técnico u operador</string>
+    <string name="listen_failed">No se pudo reproducir el sonido</string>
+    <string name="listen_pick">Elige qué escuchar</string>
+</resources>

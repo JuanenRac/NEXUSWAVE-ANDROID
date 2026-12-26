@@ -44,7 +44,7 @@ private const val PROBE_PERIOD_S = 3L
 private const val LOCAL_NETWORK = "android.permission.ACCESS_LOCAL_NETWORK"
 private const val LOCAL_NETWORK_SDK = 37
 
-private val http = Http { _, url -> url.openConnection() }
+internal val http = Http { _, url -> url.openConnection() }
 
 /** One for the whole run, so turning the phone does not sign out. */
 private var sharedAccount: AccountController? = null
@@ -228,7 +228,10 @@ class NexuswaveActivity : ComponentActivity() {
     override fun onStop() {
         worker?.shutdownNow()
         worker = null
-        if (!isChangingConfigurations) sharedPolicy?.left()
+        if (!isChangingConfigurations) {
+            ListenPlayer.stop()
+            sharedPolicy?.left()
+        }
         super.onStop()
     }
 

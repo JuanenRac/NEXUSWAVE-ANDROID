@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of the measuring points of the audio path and of the listening. -->
+<resources>
+    <string name="points_title">測定点</string>
+    <string name="points_processor">オーディオプロセッサー</string>
+    <string name="points_coder">ステレオコーダー</string>
+    <string name="points_input">入力</string>
+    <string name="points_output">出力</string>
+    <string name="points_both">入力と出力</string>
+    <string name="points_composite">偏移 %1$s kHz・パイロット %2$s %%・RDS %3$s %%</string>
+    <string name="listen_title">試聴</string>
+    <string name="listen_allow">サーバーで試聴を許可</string>
+    <string name="listen_stream">ネットワークから届く音を聞く</string>
+    <string name="listen_processed">プロセッサー後の音を聞く</string>
+    <string name="listen_coded">ステレオコーダー後の音を聞く</string>
+    <string name="listen_stop">試聴を停止</string>
+    <string name="listen_off">サーバーの試聴は切です</string>
+    <string name="listen_no_audio">聞ける音声を送るものがありません</string>
+    <string name="listen_no_right">試聴には管理者、技術者、または操作者のアカウントが必要です</string>
+    <string name="listen_failed">音を再生できませんでした</string>
+    <string name="listen_pick">聞く音を選んでください</string>
+</resources>

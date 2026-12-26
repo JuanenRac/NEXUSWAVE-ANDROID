@@ -83,6 +83,7 @@ jobs:
           sleep 20
 
       - name: Install the release APK and start it
+        timeout-minutes: 10
         shell: bash
         run: |
           set -euo pipefail

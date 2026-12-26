@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of the measuring points of the audio path and of the listening. -->
+<resources>
+    <string name="points_title">Messpunkte</string>
+    <string name="points_processor">Audioprozessor</string>
+    <string name="points_coder">Stereocoder</string>
+    <string name="points_input">Eingang</string>
+    <string name="points_output">Ausgang</string>
+    <string name="points_both">Eingang und Ausgang</string>
+    <string name="points_composite">Hub %1$s kHz · Pilot %2$s %% · RDS %3$s %%</string>
+    <string name="listen_title">Mithören</string>
+    <string name="listen_allow">Mithören am Server erlauben</string>
+    <string name="listen_stream">Hören, was über das Netz ankommt</string>
+    <string name="listen_processed">Hinter dem Prozessor hören</string>
+    <string name="listen_coded">Hinter dem Stereocoder hören</string>
+    <string name="listen_stop">Mithören beenden</string>
+    <string name="listen_off">Das Mithören ist am Server ausgeschaltet</string>
+    <string name="listen_no_audio">Nichts sendet Audio zum Mithören</string>
+    <string name="listen_no_right">Zum Mithören ist ein Konto eines Administrators, Technikers oder Bedieners nötig</string>
+    <string name="listen_failed">Der Ton konnte nicht wiedergegeben werden</string>
+    <string name="listen_pick">Wähle, was zu hören ist</string>
+</resources>
