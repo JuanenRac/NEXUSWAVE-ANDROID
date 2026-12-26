@@ -16,6 +16,9 @@ keytool -genkeypair -keystore "$WORK/smoke.jks" -storepass smoke-only -keypass s
 "${tools}zipalign" -f -p 4 "$APK" "$WORK/smoke.apk"
 "${tools}apksigner" sign --ks "$WORK/smoke.jks" --ks-pass pass:smoke-only --key-pass pass:smoke-only "$WORK/smoke.apk"
 
+# A device that stops answering must fail the run, not hold it: every adb call has a limit.
+adb() { timeout 180 adb "$@"; }
+
 adb logcat -c
 # Every permission is granted at the install: a permission window left on top of the app would take the second launch.
 adb install -r -g "$WORK/smoke.apk"

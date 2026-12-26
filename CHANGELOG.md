@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- The check that starts the release APK in an emulator gives up after a limit of time when the device stops answering.
 - Signs in place of words on the everyday buttons (save, cancel, close, back, refresh, add, remove, edit and more). The words remain the name of each sign and show on a long press, in the eight languages. Orders that change or stop what goes on air, restart or replace something keep their words beside the sign and keep their confirmation.
 - Audio page, signed in: meters at the input and output of the audio processor and of the stereo coder, chosen with drawing buttons.
 - Listening on the phone, one point at a time (what arrives by the network, after the processor or after the stereo coder), with the switch of the server (off from the factory) and an account that is not an observer. It stops on leaving the page or the application. No node sends its audio yet: only the made up sound of the simulation is heard, marked as simulated. Not tried on a telephone.
