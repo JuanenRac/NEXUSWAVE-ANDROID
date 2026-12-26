@@ -37,8 +37,6 @@ private fun JSONObject.word(name: String): String? = if (isNull(name)) null else
 
 private fun strings(list: JSONArray?): List<String> = list?.let { (0 until it.length()).map { index -> it.optString(index) } }.orEmpty()
 
-fun JSONArray.objects(): List<JSONObject> = (0 until length()).mapNotNull { optJSONObject(it) }
-
 fun rdsLiveOf(body: String): RdsLiveState? = try {
     val all = JSONObject(body)
     val programme = all.optJSONObject("programme")

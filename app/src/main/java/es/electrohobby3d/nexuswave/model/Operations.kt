@@ -69,7 +69,7 @@ private fun parse(body: String): JSONObject? = try {
     null
 }
 
-private fun JSONArray.objects(): List<JSONObject> = (0 until length()).mapNotNull { optJSONObject(it) }
+internal fun JSONArray.objects(): List<JSONObject> = (0 until length()).mapNotNull { optJSONObject(it) }
 
 private fun JSONArray.words(): List<String> = (0 until length()).map { optString(it).take(64) }
 
