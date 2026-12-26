@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.0.6] - Audio page and listening, RDS editing, visual pages and one amber sign for simulated data
+
 - The picture of the README is the status page of the app as it is now, on an emulator with made-up readings.
 - The notice of simulated data is one amber S in the top bar, on every page and only with simulated data; holding it says the words.
 - Project manifest: maturity `functional` and evidence `simulator`, shown by the README files and the banner. Tried with automated tests and simulation, not on real hardware.
