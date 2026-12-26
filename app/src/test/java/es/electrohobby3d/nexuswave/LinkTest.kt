@@ -125,6 +125,14 @@ class LinkTest {
     }
 
     @Test
+    fun theAlarmsAreAskedForInTheLanguageOfTheApp() {
+        assertEquals("/api/v1/alarms?lang=es", alarmsRoute("es"))
+        assertEquals("/api/v1/alarms?lang=ja", alarmsRoute("ja"))
+        assertEquals("/api/v1/alarms", alarmsRoute("sv"))
+        assertEquals("/api/v1/alarms", alarmsRoute(""))
+    }
+
+    @Test
     fun aServerThatAsksForASignInShowsNoData() {
         serve { if ("/healthz" in it.line) 200 to """{"status":"ok"}""" else 401 to """{"error":"unauthorized"}""" }
         assertEquals(Attempt.Ok(Answer(null, null, true)), probe(http, target(), null))

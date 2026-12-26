@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- The app asks the server for the alarms in its own language (`?lang=`), so the messages the server knows come in it.
+- Shared project tool: `ctest` runs with `--no-tests=error`, and the changelog is no longer merged with `merge=union`.
 - Simulated data is now said once, by one discreet mark in the top corner that every page shows. The chips that repeated it on cards, lists, diagrams and dialogs are gone. Eight languages and tests. Not tried on a phone.
 
 ## [0.0.5] - Visual screens with meters, signal chain and icon menus
