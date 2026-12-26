@@ -6,6 +6,14 @@
 // The screen that waits behind the lock of the phone, and the page with the switches of the lock and of the sections of the app.
 package es.electrohobby3d.nexuswave
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Fingerprint
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Password
+import androidx.compose.material.icons.filled.VerifiedUser
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.Icon
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,10 +24,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -73,24 +79,29 @@ fun LockScreen(gate: LockGate, onUnlocked: () -> Unit, onPasswordInstead: () -> 
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         NexuswaveLogo(96)
+        IconBadge(Icons.Filled.Lock, size = 72.dp)
         Text(stringResource(R.string.lock_screen_title), style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
         Text(stringResource(R.string.lock_screen_text), textAlign = TextAlign.Center)
         if (failed) {
             Text(reason.ifBlank { stringResource(R.string.lock_failed) }, color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center)
         }
-        Button(onClick = { ask() }, enabled = !busy, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.lock_unlock)) }
-        OutlinedButton(onClick = onPasswordInstead, enabled = !busy, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.lock_password_instead)) }
+        Button(onClick = { ask() }, enabled = !busy, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+            Icon(Icons.Filled.Fingerprint, contentDescription = null)
+            Text("  " + stringResource(R.string.lock_unlock))
+        }
+        IconTextButton(Icons.Filled.Password, stringResource(R.string.lock_password_instead), Modifier.fillMaxWidth(), !busy, onClick = onPasswordInstead)
         Text(stringResource(R.string.lock_password_note), style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
     }
 }
 
 @Composable
-internal fun SwitchRow(title: String, help: String, checked: Boolean, enabled: Boolean, onChange: (Boolean) -> Unit) {
+internal fun SwitchRow(title: String, help: String, checked: Boolean, enabled: Boolean, icon: ImageVector? = null, onChange: (Boolean) -> Unit) {
     Row(
-        Modifier.fillMaxWidth().toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onChange),
+        Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onChange),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        if (icon != null) IconBadge(icon, size = 36.dp)
         Column(Modifier.weight(1f)) {
             Text(title)
             if (help.isNotEmpty()) Text(help, style = MaterialTheme.typography.bodySmall)
@@ -100,12 +111,10 @@ internal fun SwitchRow(title: String, help: String, checked: Boolean, enabled: B
 }
 
 @Composable
-internal fun SettingsCard(title: String, content: @Composable () -> Unit) {
-    Card(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
-            content()
-        }
+internal fun SettingsCard(title: String, icon: ImageVector? = null, content: @Composable () -> Unit) {
+    Panel(spacing = 10.dp) {
+        if (icon == null) Text(title, style = MaterialTheme.typography.titleMedium) else Heading(icon, title)
+        content()
     }
 }
 
@@ -140,7 +149,7 @@ fun LockCard(gate: LockGate) {
             }
         }
     }
-    SettingsCard(stringResource(R.string.lock_card_title)) {
+    SettingsCard(stringResource(R.string.lock_card_title), Icons.Filled.Lock) {
         Text(
             stringResource(
                 when (availability) {
@@ -151,8 +160,8 @@ fun LockCard(gate: LockGate) {
             ),
             style = MaterialTheme.typography.bodySmall,
         )
-        SwitchRow(stringResource(R.string.lock_open), stringResource(R.string.lock_open_help), open, usable) { on -> change { gate.settings.openApp = on } }
-        SwitchRow(stringResource(R.string.lock_sensitive), stringResource(R.string.lock_sensitive_help), sensitive, usable) { on -> change { gate.settings.sensitive = on } }
+        SwitchRow(stringResource(R.string.lock_open), stringResource(R.string.lock_open_help), open, usable, Icons.Filled.Fingerprint) { on -> change { gate.settings.openApp = on } }
+        SwitchRow(stringResource(R.string.lock_sensitive), stringResource(R.string.lock_sensitive_help), sensitive, usable, Icons.Filled.VerifiedUser) { on -> change { gate.settings.sensitive = on } }
         Text(stringResource(R.string.lock_grace))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             LockSettings.GRACE_CHOICES.forEach { seconds ->

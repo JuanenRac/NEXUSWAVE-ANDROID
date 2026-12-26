@@ -2,6 +2,13 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 package es.electrohobby3d.nexuswave
 
+import androidx.compose.material.icons.filled.Dns
+import androidx.compose.material.icons.filled.Key
+import androidx.compose.material.icons.filled.Password
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Pin
+import androidx.compose.material.icons.filled.VerifiedUser
+import androidx.compose.material.icons.automirrored.filled.Login
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
@@ -172,7 +179,7 @@ fun LoginScreen(view: LinkView, book: ProfileBook, account: AccountController, l
             if (codeStep && !browsing) {
                 Text(stringResource(R.string.two_factor_title), style = MaterialTheme.typography.titleMedium)
                 Text(stringResource(R.string.one_time_code), textAlign = TextAlign.Center)
-                PlainField(code, { code = it.take(64) }, stringResource(R.string.code))
+                PlainField(code, { code = it.take(64) }, stringResource(R.string.code), Icons.Filled.Pin)
                 Button(enabled = !account.busy && code.isNotBlank(), onClick = ::signIn, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                     Text(stringResource(R.string.sign_in))
                 }
@@ -194,8 +201,8 @@ fun LoginScreen(view: LinkView, book: ProfileBook, account: AccountController, l
                         }
                     }
                 }
-                Field(address, { address = it }, R.string.server_address, if (addressWrong) R.string.address_wrong else null)
-                Field(fingerprint, { fingerprint = it }, R.string.fingerprint, if (fingerprintWrong) R.string.fingerprint_wrong else null)
+                Field(address, { address = it }, R.string.server_address, if (addressWrong) R.string.address_wrong else null, Icons.Filled.Dns)
+                Field(fingerprint, { fingerprint = it }, R.string.fingerprint, if (fingerprintWrong) R.string.fingerprint_wrong else null, Icons.Filled.VerifiedUser)
 
                 PairingSection { found, print ->
                     address = found
@@ -204,7 +211,7 @@ fun LoginScreen(view: LinkView, book: ProfileBook, account: AccountController, l
                 }
 
                 if (browsing) {
-                    SecretField(token, { token = it }, stringResource(R.string.token), stringResource(if (tokenWrong) R.string.token_wrong else R.string.token_hint), tokenWrong)
+                    SecretField(token, { token = it }, stringResource(R.string.token), stringResource(if (tokenWrong) R.string.token_wrong else R.string.token_hint), tokenWrong, Icons.Filled.Key)
                     Button(
                         enabled = !wrong && !tokenWrong && target != null,
                         onClick = {
@@ -215,8 +222,8 @@ fun LoginScreen(view: LinkView, book: ProfileBook, account: AccountController, l
                         modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
                     ) { Text(stringResource(R.string.connect)) }
                 } else {
-                    PlainField(user, { user = it.take(64) }, stringResource(R.string.user_name))
-                    SecretField(password, { password = it.take(256) }, stringResource(R.string.password))
+                    PlainField(user, { user = it.take(64) }, stringResource(R.string.user_name), Icons.Filled.Person)
+                    SecretField(password, { password = it.take(256) }, stringResource(R.string.password), icon = Icons.Filled.Password)
                     Row(
                         modifier = Modifier.fillMaxWidth().toggleable(value = keep, role = Role.Checkbox) {
                             keep = it
@@ -233,7 +240,10 @@ fun LoginScreen(view: LinkView, book: ProfileBook, account: AccountController, l
                         modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
                     ) {
                         if (account.busy) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
-                        else Text(stringResource(R.string.sign_in), fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                        else {
+                            Icon(Icons.AutoMirrored.Filled.Login, contentDescription = null)
+                            Text("  " + stringResource(R.string.sign_in), fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                        }
                     }
                 }
             }
@@ -272,9 +282,9 @@ fun ProfileDialog(account: AccountController, onSignIn: () -> Unit, onDismiss: (
                     Text(stringResource(R.string.reading_only))
                     Button(onClick = onSignIn, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.sign_in)) }
                 } else {
-                    Text(stringResource(R.string.signed_in_as, session.name, stringResource(roleText(session.role))))
-                    Text(session.target.base)
-                    Text(stringResource(if (session.twoFactor) R.string.two_factor_on else R.string.two_factor_off))
+                    Heading(Icons.Filled.Person, stringResource(R.string.signed_in_as, session.name, stringResource(roleText(session.role))))
+                    Fact(Icons.Filled.Dns, session.target.base)
+                    Fact(Icons.Filled.VerifiedUser, stringResource(if (session.twoFactor) R.string.two_factor_on else R.string.two_factor_off), if (session.twoFactor) Tone.OK else Tone.WARN)
                     session.recoveryLeft?.let { Text(stringResource(R.string.recovery_codes_left, it)) }
                     account.watch?.let { WatchSection(it, session) }
                     Button(

@@ -12,6 +12,8 @@ android {
         targetSdk = 37
         versionCode = 4
         versionName = "0.0.4"
+        // The only instrumented test takes the pictures of the screens in an emulator of the CI; it is not part of any release.
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true }
 }
@@ -31,4 +33,9 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     // The unit tests run without Android, whose own org.json is only a stub there.
     testImplementation("org.json:json:20250517")
+    androidTestImplementation("androidx.test:runner:1.7.0")
+    androidTestImplementation("androidx.test.ext:junit:1.3.0")
+    androidTestImplementation(platform("androidx.compose:compose-bom:2026.12.00"))
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
 }

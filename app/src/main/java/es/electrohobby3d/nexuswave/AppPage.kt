@@ -3,6 +3,13 @@
 
 package es.electrohobby3d.nexuswave
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CellTower
+import androidx.compose.material.icons.filled.Dashboard
+import androidx.compose.material.icons.filled.GraphicEq
+import androidx.compose.material.icons.filled.QrCodeScanner
+import androidx.compose.material.icons.filled.TravelExplore
+import androidx.compose.material.icons.automirrored.filled.ShowChart
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,16 +36,24 @@ private fun featureName(feature: Feature): Int = when (feature) {
     Feature.DISCOVERY -> R.string.feature_discovery
 }
 
+private fun featureIcon(feature: Feature) = when (feature) {
+    Feature.METERS -> Icons.Filled.GraphicEq
+    Feature.HISTORY -> Icons.AutoMirrored.Filled.ShowChart
+    Feature.EMISSION -> Icons.Filled.CellTower
+    Feature.QR_PAIRING -> Icons.Filled.QrCodeScanner
+    Feature.DISCOVERY -> Icons.Filled.TravelExplore
+}
+
 @Composable
 fun AppPage() {
     LocalLockGate.current?.let { LockCard(it) }
     val features = LocalFeatures.current ?: return
     var version by remember { mutableIntStateOf(0) }
-    SettingsCard(stringResource(R.string.sections_title)) {
+    SettingsCard(stringResource(R.string.sections_title), Icons.Filled.Dashboard) {
         Text(stringResource(R.string.sections_note), style = MaterialTheme.typography.bodySmall)
         Feature.entries.forEach { feature ->
             val on = remember(version) { features.on(feature) }
-            SwitchRow(stringResource(featureName(feature)), "", on, true) {
+            SwitchRow(stringResource(featureName(feature)), "", on, true, featureIcon(feature)) {
                 features.set(feature, it)
                 version++
             }

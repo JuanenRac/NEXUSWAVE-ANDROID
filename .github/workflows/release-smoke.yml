@@ -5,7 +5,7 @@
 # =============================================================================
 # The unit tests and the debug build say nothing about the release build, which can be shrunk and obfuscated and then close as soon as it starts. This builds the
 # release APK, signs it with a throwaway key made in the run (no release key is here), installs it in an emulator (Android API 34) and fails when the app does not
-# stay open. It runs on a pull request or a push to main that changes the app or its build, by hand, and on a branch named smoke-run/<anything>. A green run says the app
+# stay open. It then draws the screens with made-up readings and keeps the pictures as the artifact "screens". It runs on a pull request or a push to main that changes the app or its build, by hand, and on a branch named smoke-run/<anything>. A green run says the app
 # starts in the emulator; it says nothing about a real phone or about its server.
 
 name: Release APK starts
@@ -90,3 +90,22 @@ jobs:
           apk="$(find app/build/outputs/apk/release -name '*.apk' | head -n 1)"
           test -n "$apk" || { echo "::error::Gradle left no release APK"; exit 1; }
           bash tools/release_smoke.sh "$apk" es.electrohobby3d.nexuswave
+
+      # The pictures of the screens, drawn from made-up readings that say "simulated". The release APK, signed with another key, is removed first.
+      - name: Take the pictures of the screens
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          adb uninstall es.electrohobby3d.nexuswave
+          ./gradlew --no-daemon :app:connectedDebugAndroidTest
+          mkdir -p "$RUNNER_TEMP/screens"
+          adb pull /data/local/tmp/shots/. "$RUNNER_TEMP/screens/"
+
+      - name: Keep the pictures
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: screens
+          path: ${{ runner.temp }}/screens
+          if-no-files-found: error
+          retention-days: 7

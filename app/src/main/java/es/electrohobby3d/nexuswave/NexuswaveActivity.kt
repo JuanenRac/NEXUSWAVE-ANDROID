@@ -9,39 +9,9 @@ import es.electrohobby3d.nexuswave.model.*
 import es.electrohobby3d.nexuswave.network.*
 import android.content.Context
 import android.content.SharedPreferences
-import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.GraphicEq
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Menu
-import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.SwapHoriz
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.SideEffect
-import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import android.content.pm.PackageManager
 import android.graphics.Color as SystemColor
 import android.os.Build
@@ -78,7 +48,6 @@ private val http = Http { _, url -> url.openConnection() }
 
 /** One for the whole run, so turning the phone does not sign out. */
 private var sharedAccount: AccountController? = null
-private const val ALERTS_EVERY_MS = 10_000L
 
 private var sharedRecords: RecordsController? = null
 
@@ -91,11 +60,6 @@ private fun recordsOf(): RecordsController = sharedRecords ?: RecordsController(
 
 /** The splash is shown once for each start of the application. */
 private var splashShown = false
-
-/** The pages on the bar at the bottom. */
-private val TABS = setOf(Page.STATUS, Page.ALARMS, Page.AUDIO, Page.REDUNDANCY, Page.ORDERS, Page.MORE)
-
-private class Section(val page: Page, val label: Int, val icon: ImageVector)
 
 private fun accountOf(context: Context): AccountController = sharedAccount ?: AccountController(
     NexuswaveApi(http),
@@ -156,7 +120,7 @@ class NexuswaveActivity : ComponentActivity() {
                 enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
             }
             MaterialTheme(colorScheme = colorScheme(theme)) {
-                CompositionLocalProvider(LocalLockGate provides gate, LocalFeatures provides features) {
+                CompositionLocalProvider(LocalLockGate provides gate, LocalFeatures provides features, LocalNexusTheme provides theme) {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     LaunchedEffect(Unit) {
                         while (true) {
@@ -206,88 +170,14 @@ class NexuswaveActivity : ComponentActivity() {
         if (savedInstanceState == null) askForLocalNetwork()
     }
 
-    /** The bar at the top, the page in the middle and the bar of the sections at the bottom. */
     @Composable
     private fun Shell(page: Page, onPage: (Page) -> Unit, view: LinkView, theme: String, onTheme: (String) -> Unit, onBook: (ProfileBook) -> Unit, onSignIn: () -> Unit) {
-        var profile by rememberSaveable { mutableStateOf(false) }
-        val sections = listOf(
-            Section(Page.STATUS, R.string.page_status, Icons.Filled.Home),
-            Section(Page.ALARMS, R.string.alarms, Icons.Filled.Notifications),
-            Section(Page.AUDIO, R.string.audio_rds, Icons.Filled.GraphicEq),
-            Section(Page.REDUNDANCY, R.string.redundancy, Icons.Filled.SwapHoriz),
-            Section(Page.ORDERS, R.string.orders, Icons.Filled.PlayArrow),
-            Section(Page.MORE, R.string.more, Icons.Filled.Menu),
-        ).filter { it.page != Page.ORDERS || Right.ORDER in account.rights }
-        val below = page !in TABS
-        BackHandler(enabled = below || page != Page.STATUS) { onPage(if (below) Page.MORE else Page.STATUS) }
-        if (profile) {
-            ProfileDialog(account, onSignIn = {
-                profile = false
-                onSignIn()
-            }, onDismiss = { profile = false })
-        }
-        Scaffold(
-            topBar = {
-                Row(
-                    modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 16.dp, vertical = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    NexuswaveLogo(32)
-                    Column(Modifier.weight(1f)) {
-                        Text("NEXUSWAVE", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
-                        Text(stringResource(stateText(view.connection)), style = MaterialTheme.typography.bodySmall)
-                    }
-                    IconButton(onClick = { profile = true }) { Icon(Icons.Filled.Person, contentDescription = stringResource(R.string.account)) }
-                }
-            },
-            bottomBar = {
-                NavigationBar {
-                    sections.forEach { section ->
-                        NavigationBarItem(
-                            selected = page == section.page || (section.page == Page.MORE && below),
-                            onClick = { onPage(section.page) },
-                            alwaysShowLabel = false,
-                            icon = { Icon(section.icon, contentDescription = stringResource(section.label)) },
-                            label = { Text(stringResource(section.label), maxLines = 1, style = MaterialTheme.typography.labelSmall) },
-                        )
-                    }
-                }
-            },
-        ) { padding ->
-            // Each page has its own place in its own scroll.
-            key(page) {
-                Column(
-                    modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    if (below) TextButton(onClick = { onPage(Page.MORE) }) { Text(stringResource(R.string.back)) }
-                    val records = recordsOf()
-                    val session = account.session
-                    val reader = session?.let { Reader(it.target, it.token) } ?: targetOf(book.current)?.let { Reader(it, ReadToken.value.takeIf(::isToken)) }
-                    SideEffect { records.use(reader) }
-                    LaunchedEffect(reader) {
-                        while (true) {
-                            // Nothing is asked while the application is not on the screen.
-                            if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) records.refreshAlerts()
-                            delay(ALERTS_EVERY_MS)
-                        }
-                    }
-                    WarningBanner(records, account)
-                    Text(stringResource(pageTitle(page)), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
-                    when (page) {
-                        Page.STATUS -> ConnectionCard(view, localNetworkDenied)
-                        Page.MORE -> MorePage(account, theme, onTheme, onOpen = onPage, onAccount = { profile = true })
-                        Page.SERVER -> ServerPage(book, onBook)
-                        Page.APP -> AppPage()
-                        Page.HISTORY -> HistoryPage(records)
-                        Page.EMISSION -> EmissionPage(records, account)
-                        else -> PageBody(page, view, account)
-                    }
-                }
-            }
-        }
+        AppShell(
+            ShellState(page, view, theme, book, localNetworkDenied), account, recordsOf(),
+            ShellActions(onPage, onTheme, onBook, onSignIn),
+            // Nothing is asked while the application is not on the screen.
+            onScreen = { lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) },
+        )
     }
 
     /** The person cannot give the phone's lock: everything that would sign in by itself is forgotten and the sign-in asks for the password. */

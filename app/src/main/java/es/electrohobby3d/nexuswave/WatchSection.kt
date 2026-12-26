@@ -3,10 +3,11 @@
 
 package es.electrohobby3d.nexuswave
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Watch
 import es.electrohobby3d.nexuswave.model.*
 import es.electrohobby3d.nexuswave.network.*
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -20,7 +21,7 @@ fun WatchSection(watch: HandoffController, session: Session) {
         return
     }
     val busy = watch.state == Handover.LOOKING || watch.state == Handover.SENDING
-    OutlinedButton(enabled = !busy, onClick = { watch.look(session) }) { Text(stringResource(R.string.watch_send)) }
+    IconTextButton(Icons.Filled.Watch, stringResource(R.string.watch_send), enabled = !busy) { watch.look(session) }
     val word = when (watch.state) {
         Handover.LOOKING -> R.string.watch_looking
         Handover.SENDING -> R.string.watch_sending

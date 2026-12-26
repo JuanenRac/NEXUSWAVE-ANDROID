@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+- A new look on every screen: cards with icons and coloured states (icon, word and colour), a status page with large figures that open their pages and large buttons for every section, and a menu of tiles.
+- Signal chain of each node (audio, RDS, MPX, transmitter) that can be touched to see its detail. The state of the transmitter is shown as not reported, because the server does not give it.
+- Audio page: segmented level meters with the peak held for a moment, dials for deviation, pilot and RDS, and the level read since the page was opened.
+- Diagrams of the main and backup chain and of network paths A and B; touching them shows the reasons and figures.
+- History: an area chart that says the reading where it is touched. Alarms, orders, emission log, warnings, updates, backup, help, sign-in and lock screens have icons and cards, and empty and error states of their own.
+- The bar at the bottom shows how many alarms are not acknowledged. Eight languages and tests. Not tried on a phone.
+- The CI draws every screen in an emulator, with made-up readings marked as simulated, and keeps the pictures.
+
 - Network paths on the audio page: which path brings packets, the packets each one missed, their difference and the playout time error, with a warning while a path is silent (from a server that offers them). Not tried with two real networks.
 - The alarms of the scheduled reports (`report_attention`, `report_failed`) and of one network path down have their title and action in the eight languages.
 - A test stops a password, PIN or token field without the eye that shows and hides it.

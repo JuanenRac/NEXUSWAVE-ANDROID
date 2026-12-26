@@ -3,12 +3,23 @@
 
 package es.electrohobby3d.nexuswave
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Palette
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 import es.electrohobby3d.nexuswave.model.*
 import es.electrohobby3d.nexuswave.network.*
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -39,13 +50,20 @@ private fun themeLabel(theme: NexusTheme): String {
 }
 
 @Composable
+private fun Swatch(theme: NexusTheme) {
+    Box(Modifier.size(24.dp).clip(CircleShape).background(Color(theme.bg)).border(1.dp, Color(theme.line), CircleShape), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(12.dp).clip(CircleShape).background(Color(theme.accent)))
+    }
+}
+
+@Composable
 fun ThemePicker(choice: String, onChoose: (String) -> Unit) {
     var open by remember { mutableStateOf(false) }
     val system = stringResource(R.string.theme_system)
     val chosen = Themes.all.firstOrNull { it.id == choice }
     val current = if (chosen == null) system else themeLabel(chosen)
     Box {
-        OutlinedButton(onClick = { open = true }) { Text(stringResource(R.string.theme) + ": " + current) }
+        IconTextButton(Icons.Filled.Palette, stringResource(R.string.theme) + ": " + current, Modifier.fillMaxWidth()) { open = true }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             val entries = listOf<NexusTheme?>(null) + Themes.all
             entries.forEach { theme ->
@@ -54,6 +72,8 @@ fun ThemePicker(choice: String, onChoose: (String) -> Unit) {
                 DropdownMenuItem(
                     // The chosen one carries a mark, so it is not told by colour alone.
                     text = { Text(if (id == choice) "\u2713 $label" else label) },
+                    // The colours of the theme: its ground with its accent in the middle.
+                    leadingIcon = theme?.let { { Swatch(it) } },
                     onClick = {
                         open = false
                         onChoose(id)

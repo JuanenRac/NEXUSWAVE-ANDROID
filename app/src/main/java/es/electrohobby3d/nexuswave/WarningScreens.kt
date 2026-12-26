@@ -3,6 +3,17 @@
 
 package es.electrohobby3d.nexuswave
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Campaign
+import androidx.compose.material.icons.filled.Engineering
+import androidx.compose.material.icons.filled.StopCircle
+import androidx.compose.material.icons.filled.Traffic
+import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.automirrored.filled.VolumeOff
+import androidx.compose.material3.Icon
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,7 +23,6 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -45,7 +55,7 @@ private fun Facts(warning: Warning) {
     val limit = if (warning.maxSeconds > 0) stringResource(R.string.warning_limit, ((warning.maxSeconds + 59) / 60).toInt()) else stringResource(R.string.warning_no_limit)
     Text(limit, style = MaterialTheme.typography.bodySmall)
     if (!warning.answered) Text(stringResource(R.string.warning_unanswered), style = MaterialTheme.typography.bodySmall)
-    if (warning.simulated) Text(stringResource(R.string.simulated_data), style = MaterialTheme.typography.bodySmall)
+    if (warning.simulated) SimulatedChip()
 }
 
 /** Shown on every page while a warning is on, so that nobody forgets one on the air. */
@@ -59,12 +69,15 @@ fun WarningBanner(records: RecordsController, account: AccountController) {
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer, contentColor = MaterialTheme.colorScheme.onErrorContainer),
     ) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(stringResource(R.string.warning_on_title), style = MaterialTheme.typography.titleMedium)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Icon(Icons.Filled.Campaign, contentDescription = null, modifier = Modifier.size(36.dp))
+                Text(stringResource(R.string.warning_on_title), style = MaterialTheme.typography.titleMedium)
+            }
             if (records.alertsOld) Text(stringResource(R.string.warning_old), style = MaterialTheme.typography.bodySmall)
             active.forEach { warning ->
                 Facts(warning)
                 if (Right.ORDER in account.rights) {
-                    OutlinedButton(enabled = !account.busy, onClick = { asking = warning }) { Text(stringResource(R.string.warning_end)) }
+                    IconTextButton(Icons.Filled.StopCircle, stringResource(R.string.warning_end), Modifier.fillMaxWidth(), !account.busy) { asking = warning }
                 }
             }
             Text(stringResource(R.string.warning_not_verified), style = MaterialTheme.typography.bodySmall)
@@ -80,12 +93,13 @@ fun WarningBanner(records: RecordsController, account: AccountController) {
 }
 
 @Composable
-private fun Choice(text: Int, on: Boolean, enabled: Boolean, onChange: (Boolean) -> Unit) {
+private fun Choice(icon: ImageVector, text: Int, on: Boolean, enabled: Boolean, onChange: (Boolean) -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().toggleable(value = on, enabled = enabled, role = Role.Switch, onValueChange = onChange),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(value = on, enabled = enabled, role = Role.Switch, onValueChange = onChange),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
+        IconBadge(icon, size = 36.dp)
         Text(stringResource(text), Modifier.weight(1f))
         Switch(checked = on, onCheckedChange = null, enabled = enabled)
     }
@@ -102,23 +116,23 @@ fun AlertSettings(records: RecordsController, account: AccountController) {
     val trafficText = stringResource(R.string.tmc_change_confirm)
     val silencesText = stringResource(R.string.silence_change_confirm)
     val operatorText = stringResource(R.string.operator_change_confirm)
-    SettingsCard(stringResource(R.string.alerts_title)) {
+    SettingsCard(stringResource(R.string.alerts_title), Icons.Filled.Campaign) {
         if (alerts != null) {
             val may = Right.ALERT_SWITCHES in account.rights && !account.busy && !records.alertsOld
-            Choice(R.string.ews_switch, alerts.ews, may) { on ->
+            Choice(Icons.Filled.Warning, R.string.ews_switch, alerts.ews, may) { on ->
                 asking = warningsText to { account.setAlertSwitches(alerts.tmc, on, null) { records.refreshAlerts() } }
             }
-            Choice(R.string.tmc_switch, alerts.tmc, may) { on ->
+            Choice(Icons.Filled.Traffic, R.string.tmc_switch, alerts.tmc, may) { on ->
                 asking = trafficText to { account.setAlertSwitches(on, alerts.ews, null) { records.refreshAlerts() } }
             }
             alerts.operatorStart?.let { current ->
-                Choice(R.string.operator_switch, current, may) { on ->
+                Choice(Icons.Filled.Engineering, R.string.operator_switch, current, may) { on ->
                     asking = operatorText to { account.setAlertSwitches(alerts.tmc, alerts.ews, on) { records.refreshAlerts() } }
                 }
             }
         }
         if (silences != null) {
-            Choice(R.string.silence_switch, silences, Right.SILENCE_LOG in account.rights && !account.busy) { on ->
+            Choice(Icons.AutoMirrored.Filled.VolumeOff, R.string.silence_switch, silences, Right.SILENCE_LOG in account.rights && !account.busy) { on ->
                 asking = silencesText to { account.setSilenceLog(on) { records.refreshEmission() } }
             }
         }
@@ -135,9 +149,9 @@ fun AlertSettings(records: RecordsController, account: AccountController) {
 @Composable
 fun WarningLog(warnings: List<Warning>) {
     if (warnings.isEmpty()) return
-    Text(stringResource(R.string.warnings_title), style = MaterialTheme.typography.titleMedium)
+    SectionTitle(Icons.Filled.Campaign, stringResource(R.string.warnings_title))
     warnings.forEach { warning ->
-        SettingsCard(warning.node) {
+        SettingsCard(warning.node, Icons.Filled.Campaign) {
             Facts(warning)
             val end = warning.endMs
             if (end == null) {

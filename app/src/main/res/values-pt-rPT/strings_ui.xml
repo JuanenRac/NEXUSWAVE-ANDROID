@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of the cards, tiles and diagrams. -->
+<resources>
+    <string name="state_ok">Normal</string>
+    <string name="state_warn">Verificar</string>
+    <string name="state_alarm">Alarme</string>
+    <string name="state_unknown">Sem dados</string>
+    <string name="node_up">em linha</string>
+    <string name="node_down">fora de linha</string>
+    <string name="tile_nodes">Nós em linha</string>
+    <string name="tile_alarms">Alarmes por confirmar</string>
+    <string name="tile_audio">Nós de áudio</string>
+    <string name="tile_chains">Cadeias</string>
+    <string name="signal_chain">Cadeia de sinal</string>
+    <string name="stage_audio">Áudio</string>
+    <string name="stage_tx">Emissor</string>
+    <string name="stage_unknown">Não comunicado</string>
+    <string name="stage_tx_note">O servidor não comunica o estado do emissor.</string>
+    <string name="details">Abrir a página</string>
+    <string name="output">Saída</string>
+    <string name="chain_selected">Selecionado</string>
+    <string name="trend_title">Nível desde que esta página foi aberta</string>
+    <string name="chart_touch">Toque no gráfico para ler um valor</string>
+    <string name="last_value">Último</string>
+    <string name="sections_menu">Todas as secções</string>
+</resources>
