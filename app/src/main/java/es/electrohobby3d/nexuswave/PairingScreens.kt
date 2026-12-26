@@ -114,7 +114,7 @@ internal fun PairingSection(onServer: (address: String, fingerprint: String) -> 
         }
     }
 
-    TextButton(onClick = { open = !open }) { Text(stringResource(R.string.pair_open)) }
+    TextButton(onClick = { open = !open }) { ActionText(R.string.pair_open) }
     if (!open) return
     val qr = remember(version) { features.on(Feature.QR_PAIRING) }
     val discovery = remember(version) { features.on(Feature.DISCOVERY) }
@@ -152,9 +152,9 @@ internal fun PairingSection(onServer: (address: String, fingerprint: String) -> 
                     onServer(server.address, server.fingerprint.orEmpty())
                     message = R.string.pair_done
                     chosen = null
-                }) { Text(stringResource(R.string.pair_use)) }
+                }) { ActionText(R.string.pair_use) }
             },
-            dismissButton = { TextButton(onClick = { chosen = null }) { Text(stringResource(R.string.back)) } },
+            dismissButton = { TextButton(onClick = { chosen = null }) { ActionText(R.string.back) } },
         )
     }
 }
