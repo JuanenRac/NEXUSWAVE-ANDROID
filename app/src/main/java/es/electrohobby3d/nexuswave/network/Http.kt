@@ -72,6 +72,9 @@ internal fun pin(connection: HttpsURLConnection, pin: String) {
 private const val CONNECT_MS = 4_000
 private const val JSON_TYPE = "application/json"
 
+/** A file that was received and the moment it starts at, when the server says it. */
+class Download(val status: Int, val bytes: ByteArray, val from: Long?)
+
 /** One request over HTTPS. No redirect is followed, so a secret never goes anywhere but to the address it was meant for. */
 class Http(private val open: Opener) {
     fun send(
@@ -116,6 +119,42 @@ class Http(private val open: Opener) {
         } catch (_: IllegalArgumentException) {
             // A value that cannot travel in a header.
             Reply.None(Lost.UNREACHABLE)
+        } finally {
+            connection?.disconnect()
+        }
+    }
+
+    /** A binary answer, as a piece of sound; null when there is none or it is longer than [limit]. No redirect is followed. */
+    fun download(target: Target, route: String, bearer: String, limit: Int, readMs: Int = 4_000): Download? {
+        var connection: HttpsURLConnection? = null
+        return try {
+            val https = open(target, URL(target.base + route)) as? HttpsURLConnection ?: return null
+            connection = https
+            https.connectTimeout = CONNECT_MS
+            https.readTimeout = readMs
+            https.instanceFollowRedirects = false
+            https.useCaches = false
+            target.pin?.let { pin(https, it) }
+            https.setRequestProperty("Authorization", "Bearer $bearer")
+            val status = https.responseCode
+            if (status != 200) return Download(status, ByteArray(0), null)
+            val out = ByteArrayOutputStream()
+            val buffer = ByteArray(8_192)
+            https.inputStream.use { input ->
+                while (true) {
+                    val read = input.read(buffer)
+                    if (read < 0) break
+                    if (out.size() + read > limit) return null
+                    out.write(buffer, 0, read)
+                }
+            }
+            Download(status, out.toByteArray(), https.getHeaderField("x-nexuswave-from")?.toLongOrNull())
+        } catch (_: IOException) {
+            null
+        } catch (_: SecurityException) {
+            null
+        } catch (_: IllegalArgumentException) {
+            null
         } finally {
             connection?.disconnect()
         }

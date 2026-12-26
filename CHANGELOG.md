@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 - Signs in place of words on the everyday buttons (save, cancel, close, back, refresh, add, remove, edit and more). The words remain the name of each sign and show on a long press, in the eight languages. Orders that change or stop what goes on air, restart or replace something keep their words beside the sign and keep their confirmation.
+- Audio page, signed in: meters at the input and output of the audio processor and of the stereo coder, chosen with drawing buttons.
+- Listening on the phone, one point at a time (what arrives by the network, after the processor or after the stereo coder), with the switch of the server (off from the factory) and an account that is not an observer. It stops on leaving the page or the application. No node sends its audio yet: only the made up sound of the simulation is heard, marked as simulated. Not tried on a telephone.
 
 - RDS page: the settings of a station edited on the phone with the same rules, routes, permissions and confirmations as NEXUSWAVE-STUDIO (name modes, character meters, a dial of alternative frequencies, programme type, RadioText, other networks, timetable, inputs, groups, traffic and warning messages, station files, saved stations and live texts), with a view profile (basic, intermediate, advanced, complete, rds2) that hides and grants nothing. A test or an alarm can now be started from it, after a ticked box and a confirmation. RDS2 is shown as off and simulated. A switch removes the page. Eight languages and tests. Not tried on a phone or against a receiver.
 - The application starts with the mark drawn and moving (letters, orbit, network, radio waves and the name in white, silver and blue). A touch ends it, and with the animations of the phone off it stands still.

@@ -46,7 +46,7 @@ private const val SEGMENTS = 36
 private const val HOLD_MS = 1_200L
 
 @Composable
-private fun Bar(name: String, level: ChannelLevel?) {
+internal fun Bar(name: String, level: ChannelLevel?) {
     val none = stringResource(R.string.no_data)
     fun words(value: Double?) = value?.let { String.format(Locale.getDefault(), "%.0f", it) } ?: "—"
     val text = if (level?.rms == null && level?.peak == null) none else "${words(level.rms)} / ${words(level.peak)}"
