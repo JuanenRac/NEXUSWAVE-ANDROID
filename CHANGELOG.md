@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Simulated data is now said once, by one discreet mark in the top corner that every page shows. The chips that repeated it on cards, lists, diagrams and dialogs are gone. Eight languages and tests. Not tried on a phone.
+
 ## [0.0.5] - Visual screens with meters, signal chain and icon menus
 
 - A new look on every screen: cards with icons and coloured states (icon, word and colour), a status page with large figures that open their pages and large buttons for every section, and a menu of tiles.

@@ -55,7 +55,6 @@ private fun Facts(warning: Warning) {
     val limit = if (warning.maxSeconds > 0) stringResource(R.string.warning_limit, ((warning.maxSeconds + 59) / 60).toInt()) else stringResource(R.string.warning_no_limit)
     Text(limit, style = MaterialTheme.typography.bodySmall)
     if (!warning.answered) Text(stringResource(R.string.warning_unanswered), style = MaterialTheme.typography.bodySmall)
-    if (warning.simulated) SimulatedChip()
 }
 
 /** Shown on every page while a warning is on, so that nobody forgets one on the air. */

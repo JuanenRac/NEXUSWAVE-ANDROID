@@ -3,6 +3,8 @@
 
 package es.electrohobby3d.nexuswave
 
+import androidx.compose.foundation.border
+import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -169,7 +171,16 @@ internal fun StateChip(tone: Tone, label: String = stringResource(toneWord(tone)
 
 /** What is not real is said wherever it is shown. */
 @Composable
-internal fun SimulatedChip() = StateChip(Tone.WARN, stringResource(R.string.simulated_data), Icons.Filled.Science)
+internal fun SimulatedMark() {
+    Row(
+        Modifier.testTag(SIMULATED_TAG).border(1.dp, toneColor(Tone.WARN), RoundedCornerShape(6.dp)).padding(horizontal = 6.dp, vertical = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Icon(Icons.Filled.Science, contentDescription = null, tint = toneColor(Tone.WARN), modifier = Modifier.size(12.dp))
+        Text(stringResource(R.string.simulated_data), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onBackground, maxLines = 1)
+    }
+}
 
 /** A line with a small icon, for the facts of a card. */
 @Composable

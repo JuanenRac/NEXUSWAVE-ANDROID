@@ -97,6 +97,8 @@ internal fun AppShell(state: ShellState, account: AccountController, records: Re
                         Text(stringResource(stateText(view.connection)), style = MaterialTheme.typography.bodySmall)
                     }
                 }
+                // The one mark of simulated data, in the corner of every page.
+                if (anySimulated(view, records.series, records.emission, records.alerts)) SimulatedMark()
                 IconButton(onClick = { profile = true }) { Icon(Icons.Filled.AccountCircle, contentDescription = stringResource(R.string.account)) }
             }
         },

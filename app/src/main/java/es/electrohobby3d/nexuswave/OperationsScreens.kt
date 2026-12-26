@@ -131,7 +131,6 @@ fun AlarmsPage(view: LinkView, account: AccountController) {
                 if (text.action.isNotEmpty()) Fact(Icons.Filled.Build, text.action)
                 val reading = readingOf(alarm.message)
                 if (reading.text.isNotEmpty()) Fact(Icons.Filled.Speed, stringResource(R.string.alarm_reading, reading.text))
-                if (reading.simulated) SimulatedChip()
                 if (alarm.sinceMs > 0) Fact(Icons.Filled.Schedule, stringResource(R.string.alarm_since, timeText(alarm.sinceMs)))
                 if (alarm.acknowledged) {
                     Fact(Icons.Filled.ThumbUp, stringResource(R.string.acknowledged_by, alarm.acknowledgedBy.ifEmpty { "-" }), Tone.OK)
@@ -193,11 +192,9 @@ private fun LevelTrend(node: AudioNode) {
 fun AudioPage(view: LinkView) {
     val meters = featureOn(Feature.METERS)
     Current(view, view.answer?.audio, R.string.not_offered) { chain ->
-        if (chain.simulated) SimulatedChip()
         if (chain.nodes.isEmpty()) EmptyState(Icons.Filled.GraphicEq, stringResource(R.string.no_audio))
         chain.nodes.forEach {
             SectionTitle(Icons.Filled.Memory, it.node)
-            if (it.simulated) SimulatedChip()
             SignalChain(it)
             Panel {
                 if (meters) NodeMeters(it.node, it.meters, it.updatedMs)
@@ -235,7 +232,6 @@ private fun NetworkPaths(view: LinkView) {
 fun RedundancyPage(view: LinkView, account: AccountController) {
     var asking by remember(account.session) { mutableStateOf<Pair<String, ChainOrder>?>(null) }
     Current(view, view.answer?.redundancy, R.string.not_offered) { redundancy ->
-        if (redundancy.simulated) SimulatedChip()
         if (redundancy.chains.isEmpty()) EmptyState(Icons.Filled.SwapHoriz, stringResource(R.string.no_chains))
         redundancy.chains.forEach { chain ->
             SectionTitle(Icons.Filled.SwapHoriz, chain.id)
