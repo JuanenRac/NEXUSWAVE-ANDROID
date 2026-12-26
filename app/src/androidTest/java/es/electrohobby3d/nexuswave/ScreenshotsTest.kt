@@ -89,7 +89,7 @@ private const val LIVE_PROGRAMME = """{"programme":{"enabled":true,"settings":""
 
 /** A made-up station for the pictures of the RDS editor. */
 private fun demoStation(): RdsForm = RdsForm()
-    .with("pi", "E201").with("ps", "DEMO FM").with("radiotext", "Simulated programme").with("pty", "10").with("tp", "1")
+    .with("pi", "E201").with("ps", "DEMO FM").with("radiotext", "Demo song by Demo band, simulated").with("pty", "10").with("tp", "1")
     .with("clock", "1").with("af", "93.8,101.5").with("long_ps", "Demo station").with("rtplus_title", "Demo song").with("rtplus_artist", "Demo band")
     .copy(networks = listOf(NETWORK_DEFAULTS + mapOf("pi" to "E202", "ps" to "DEMO 2", "af" to "95.0")))
 

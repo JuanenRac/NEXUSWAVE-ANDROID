@@ -54,7 +54,7 @@ private class Answering(url: URL, private val status: Int, private val body: Str
 }
 
 /** A server that answers every request the same and keeps what was asked. */
-private class Server(var status: Int = 200, var body: String = "{}", val role: String = "admin") {
+private class RdsServer(var status: Int = 200, var body: String = "{}", val role: String = "admin") {
     val asked = mutableListOf<Answering>()
     val api = NexuswaveApi(Http { _, url ->
         val login = """{"token":"t","name":"demo","role":"$role","totp":false}"""
@@ -186,7 +186,7 @@ class RdsTest {
 
     @Test
     fun theSettingsGoToTheRoutesOfTheStudio() {
-        val server = Server(body = """{"request_id":"r"}""")
+        val server = RdsServer(body = """{"request_id":"r"}""")
         val account = server.signedIn()
         var done = 0
         account.sendRds("rds-1", serializeRds(small())) { done++ }
@@ -210,7 +210,7 @@ class RdsTest {
 
     @Test
     fun aRefusalIsToldAndNothingIsSaidToBeSent() {
-        val server = Server(status = 409, body = """{"error":"warning_on"}""")
+        val server = RdsServer(status = 409, body = """{"error":"warning_on"}""")
         val account = server.signedIn()
         var done = false
         account.sendRds("rds-1", "nexuswave-rds=1\n") { done = true }
@@ -222,14 +222,14 @@ class RdsTest {
 
     @Test
     fun whoMaySendStartAndEditIsTheSameAsInTheStudio() {
-        val observer = Server(role = "observer")
+        val observer = RdsServer(role = "observer")
         val watching = observer.signedIn()
         watching.sendRds("rds-1", "x") {}
         watching.readRdsLive("rds-1") {}
         watching.startRdsWarning("rds-1", "x", test = true, operatorStart = true) {}
         assertTrue(observer.requests().isEmpty())
 
-        val operator = Server(role = "operator")
+        val operator = RdsServer(role = "operator")
         val working = operator.signedIn()
         working.readRdsLive("rds-1") {}
         working.startRdsWarning("rds-1", "x", test = false, operatorStart = false) {}
@@ -238,7 +238,7 @@ class RdsTest {
         working.startRdsWarning("rds-1", "x", test = false, operatorStart = true) {}
         assertEquals(2, operator.requests().size)
 
-        assertTrue(Server(role = "technician").signedIn().mayStartWarning(false))
+        assertTrue(RdsServer(role = "technician").signedIn().mayStartWarning(false))
     }
 
     @Test
