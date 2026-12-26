@@ -204,4 +204,15 @@
     <string name="more">More</string>
     <string name="server_page">Server connection</string>
     <string name="page_status">Status</string>
+    <string name="net_title">Network paths</string>
+    <string name="net_path_down">One network path is down</string>
+    <string name="net_path_a">Path A</string>
+    <string name="net_path_b">Path B</string>
+    <string name="net_up">receiving</string>
+    <string name="net_down">silent</string>
+    <string name="net_sync_error">Playout time error (µs)</string>
+    <string name="net_missed_a">Packets missed on A</string>
+    <string name="net_missed_b">Packets missed on B</string>
+    <string name="net_path_gap">Difference between paths (ms)</string>
+    <string name="net_line">%1$s: %2$s</string>
 </resources>

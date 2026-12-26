@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Network paths on the audio page: which path brings packets, the packets each one missed, their difference and the playout time error, with a warning while a path is silent (from a server that offers them). Not tried with two real networks.
+- The alarms of the scheduled reports (`report_attention`, `report_failed`) and of one network path down have their title and action in the eight languages.
 - A test stops a password, PIN or token field without the eye that shows and hides it.
 
 ## [0.0.4] - Set up by QR, emergency warning banner and node silences

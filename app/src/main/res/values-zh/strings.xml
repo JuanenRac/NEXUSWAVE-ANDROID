@@ -203,4 +203,15 @@
     <string name="more">更多</string>
     <string name="server_page">服务器连接</string>
     <string name="page_status">状态</string>
+    <string name="net_title">网络路径</string>
+    <string name="net_path_down">一条网络路径中断</string>
+    <string name="net_path_a">路径A</string>
+    <string name="net_path_b">路径B</string>
+    <string name="net_up">正在接收</string>
+    <string name="net_down">无数据</string>
+    <string name="net_sync_error">播放时间误差（µs）</string>
+    <string name="net_missed_a">路径A丢失的包</string>
+    <string name="net_missed_b">路径B丢失的包</string>
+    <string name="net_path_gap">路径间差值（ms）</string>
+    <string name="net_line">%1$s：%2$s</string>
 </resources>

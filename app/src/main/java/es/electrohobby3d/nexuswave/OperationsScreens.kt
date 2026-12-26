@@ -25,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import java.text.NumberFormat
 import java.text.DateFormat
 import java.util.Date
 
@@ -144,6 +145,39 @@ fun AudioPage(view: LinkView) {
                     else -> R.string.limiter_idle
                 }))
                 Text(stringResource(R.string.rds_line, it.pi, it.ps))
+            }
+        }
+    }
+    NetworkPaths(view)
+}
+
+private val NETWORK_LABELS = listOf(
+    "sync_error_us" to R.string.net_sync_error, "path_a_missed" to R.string.net_missed_a, "path_b_missed" to R.string.net_missed_b,
+    "path_differential_ms" to R.string.net_path_gap,
+)
+
+/** The two network paths of the nodes that report them; nothing when no node does. */
+@Composable
+private fun NetworkPaths(view: LinkView) {
+    val nodes = view.answer?.network
+    if (view.connection != Connection.CONNECTED || nodes.isNullOrEmpty()) return
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.net_title), style = MaterialTheme.typography.titleMedium)
+        if (nodes.any { it.pathDown }) Text(stringResource(R.string.net_path_down), color = MaterialTheme.colorScheme.error)
+        nodes.forEach { node ->
+            Block {
+                Text(node.node, style = MaterialTheme.typography.titleMedium)
+                if (node.simulated) Text(stringResource(R.string.simulated_data), color = MaterialTheme.colorScheme.tertiary)
+                listOf("path_a_up" to R.string.net_path_a, "path_b_up" to R.string.net_path_b).forEach { (name, label) ->
+                    node.metrics[name]?.let { up ->
+                        Text(stringResource(R.string.net_line, stringResource(label), stringResource(if (up != 0.0) R.string.net_up else R.string.net_down)))
+                    }
+                }
+                NETWORK_LABELS.forEach { (name, label) ->
+                    node.metrics[name]?.let { value ->
+                        Text(stringResource(R.string.net_line, stringResource(label), NumberFormat.getNumberInstance().format(value)))
+                    }
+                }
             }
         }
     }

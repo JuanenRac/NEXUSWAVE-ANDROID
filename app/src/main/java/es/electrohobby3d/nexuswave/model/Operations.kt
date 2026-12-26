@@ -94,6 +94,23 @@ fun alarmsOf(body: String): Alarms? {
     )
 }
 
+/** The network readings of one node; a metric that is not there does not apply and is never read as zero. */
+data class PathNode(val node: String, val simulated: Boolean, val pathDown: Boolean, val metrics: Map<String, Double>)
+
+val NETWORK_METRICS = listOf("sync_error_us", "path_a_up", "path_b_up", "path_a_missed", "path_b_missed", "path_differential_ms")
+
+/** Null when the answer is not one of the network readings. */
+fun networkOf(body: String): List<PathNode>? {
+    val nodes = parse(body)?.optJSONArray("nodes") ?: return null
+    return nodes.objects().mapNotNull {
+        val id = it.optString("node_id")
+        val metrics = it.optJSONObject("metrics") ?: return@mapNotNull null
+        if (!ID.matches(id)) return@mapNotNull null
+        val values = NETWORK_METRICS.mapNotNull { name -> metrics.optDouble(name).takeIf { v -> !v.isNaN() && !v.isInfinite() }?.let { v -> name to v } }
+        PathNode(id, it.optBoolean("simulated"), it.optBoolean("path_down"), values.toMap())
+    }
+}
+
 /** NEXUSWAVE-MONITORING ends the message of an alarm of simulated readings with this mark. */
 private const val SIMULATED_MARK = "[simulated]"
 

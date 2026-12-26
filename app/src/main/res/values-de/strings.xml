@@ -203,4 +203,15 @@
     <string name="more">Mehr</string>
     <string name="server_page">Serververbindung</string>
     <string name="page_status">Status</string>
+    <string name="net_title">Netzwerkpfade</string>
+    <string name="net_path_down">Ein Netzwerkpfad ist ausgefallen</string>
+    <string name="net_path_a">Pfad A</string>
+    <string name="net_path_b">Pfad B</string>
+    <string name="net_up">empfängt</string>
+    <string name="net_down">stumm</string>
+    <string name="net_sync_error">Abweichung der Wiedergabezeit (µs)</string>
+    <string name="net_missed_a">Fehlende Pakete auf A</string>
+    <string name="net_missed_b">Fehlende Pakete auf B</string>
+    <string name="net_path_gap">Differenz zwischen den Pfaden (ms)</string>
+    <string name="net_line">%1$s: %2$s</string>
 </resources>

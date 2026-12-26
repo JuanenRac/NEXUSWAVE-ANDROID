@@ -119,4 +119,14 @@ class OperationsTest {
             }
         }
     }
+
+    @Test
+    fun aPathMetricThatIsNotReportedIsNotZero() {
+        val nodes = networkOf("""{"path_alarm":true,"nodes":[{"node_id":"ip-mpx","simulated":true,"path_down":true,"metrics":{"path_a_up":1,"path_b_up":0}},{"node_id":"../x","metrics":{}}]}""")!!
+        assertEquals(1, nodes.size)
+        assertTrue(nodes[0].pathDown && nodes[0].simulated)
+        assertEquals(mapOf("path_a_up" to 1.0, "path_b_up" to 0.0), nodes[0].metrics)
+        assertNull(networkOf("[]"))
+        for (code in listOf("report_attention", "report_failed", "network_path_down")) assertTrue(AlarmCatalogue.codes.contains(code))
+    }
 }
