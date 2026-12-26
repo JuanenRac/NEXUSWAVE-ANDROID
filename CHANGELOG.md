@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.0.5] - Visual screens with meters, signal chain and icon menus
+
 - A new look on every screen: cards with icons and coloured states (icon, word and colour), a status page with large figures that open their pages and large buttons for every section, and a menu of tiles.
 - Signal chain of each node (audio, RDS, MPX, transmitter) that can be touched to see its detail. The state of the transmitter is shown as not reported, because the server does not give it.
 - Audio page: segmented level meters with the peak held for a moment, dials for deviation, pilot and RDS, and the level read since the page was opened.
