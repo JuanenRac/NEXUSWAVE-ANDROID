@@ -226,7 +226,11 @@ class ScreenshotsTest {
                 listOf("preview", "station", "frequencies", "send")
             }
             for ((index, card) in cards.withIndex()) {
+                // Scrolling is animated: the clock has to run for it.
+                rule.mainClock.autoAdvance = true
                 rule.onNodeWithTag(rdsCardTag(card)).performScrollTo()
+                rule.waitForIdle()
+                rule.mainClock.autoAdvance = false
                 shot("13-rds-$tone-" + (index + 2).toString().padStart(2, '0') + "-$card")
             }
         }
