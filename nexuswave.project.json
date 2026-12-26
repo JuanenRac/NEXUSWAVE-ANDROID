@@ -11,8 +11,8 @@
     "Gradle"
   ],
   "deployment_target": "Android 8.0 or newer",
-  "maturity": "scaffolding",
-  "evidence": "none",
+  "maturity": "functional",
+  "evidence": "simulator",
   "hardware_bound": false,
   "family": "Clients",
   "parent": null,
