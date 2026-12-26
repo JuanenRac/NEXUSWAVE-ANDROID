@@ -286,7 +286,10 @@ fun PageBody(page: Page, view: LinkView, account: AccountController) {
     }
     when (page) {
         Page.ALARMS -> AlarmsPage(view, account)
-        Page.AUDIO -> AudioPage(view)
+        Page.AUDIO -> {
+            AudioPage(view)
+            AudioPointsSection(account)
+        }
         Page.REDUNDANCY -> RedundancyPage(view, account)
         Page.ORDERS -> OrdersPage(view, account)
         Page.UPDATES -> UpdatesPage(account)
