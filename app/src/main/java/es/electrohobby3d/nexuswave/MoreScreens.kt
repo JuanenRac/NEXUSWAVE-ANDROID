@@ -30,6 +30,7 @@ import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Science
@@ -85,7 +86,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 
 /** The first five are on the bar at the bottom (orders only for who may give them); the rest open from the last of them. */
-enum class Page { STATUS, ALARMS, AUDIO, REDUNDANCY, ORDERS, MORE, SERVER, UPDATES, BACKUP, HELP, ABOUT, HISTORY, EMISSION, APP }
+enum class Page { STATUS, ALARMS, AUDIO, REDUNDANCY, ORDERS, MORE, SERVER, UPDATES, BACKUP, HELP, ABOUT, HISTORY, EMISSION, APP, RDS }
 
 internal fun noticeText(notice: Notice): Int = when (notice) {
     Notice.CODE_REQUIRED -> R.string.notice_code_required
@@ -206,6 +207,7 @@ internal fun pageTitle(page: Page): Int = when (page) {
     Page.HISTORY -> R.string.page_history
     Page.EMISSION -> R.string.page_emission
     Page.APP -> R.string.page_app
+    Page.RDS -> R.string.rds_x_title
 }
 
 internal fun pageIcon(page: Page): ImageVector = when (page) {
@@ -223,16 +225,19 @@ internal fun pageIcon(page: Page): ImageVector = when (page) {
     Page.HISTORY -> Icons.AutoMirrored.Filled.ShowChart
     Page.EMISSION -> Icons.Filled.CellTower
     Page.APP -> Icons.Filled.Security
+    Page.RDS -> Icons.Filled.Radio
 }
 
 /** The sections this account may open, in the order of the menu. */
-internal fun menuPages(rights: Set<Right>, history: Boolean, emission: Boolean, main: Boolean): List<Page> = buildList {
+internal fun menuPages(rights: Set<Right>, history: Boolean, emission: Boolean, main: Boolean, rds: Boolean = true): List<Page> = buildList {
     if (main) {
         add(Page.ALARMS)
         add(Page.AUDIO)
         add(Page.REDUNDANCY)
         if (Right.ORDER in rights) add(Page.ORDERS)
     }
+    // Anybody may edit and keep a file; sending needs the right of the account.
+    if (rds) add(Page.RDS)
     if (history) add(Page.HISTORY)
     if (emission) add(Page.EMISSION)
     add(Page.SERVER)
@@ -246,7 +251,7 @@ internal fun menuPages(rights: Set<Right>, history: Boolean, emission: Boolean, 
 /** The large buttons of the sections; [main] includes those of the bar at the bottom. */
 @Composable
 internal fun SectionMenu(account: AccountController, onOpen: (Page) -> Unit, main: Boolean = true) {
-    val pages = menuPages(account.rights, featureOn(Feature.HISTORY), featureOn(Feature.EMISSION), main)
+    val pages = menuPages(account.rights, featureOn(Feature.HISTORY), featureOn(Feature.EMISSION), main, featureOn(Feature.RDS_EDITOR))
     TileGrid(pages.map { page ->
         val tile: @Composable (Modifier) -> Unit = { MenuTile(pageIcon(page), stringResource(pageTitle(page)), it) { onOpen(page) } }
         tile

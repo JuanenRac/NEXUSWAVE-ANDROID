@@ -12,6 +12,14 @@ HTTPS only, port 18543 unless another is written. A certificate made by the inst
 - Operators, technicians and administrators acknowledge alarms, order the chains (select, release, unlock) and order nodes; observers and a read token only read. Restarting a node is offered to technicians and administrators only, not to operators. The server decides again.
 - Every order asks for confirmation and none is kept to be sent later. Chain orders only choose the selected path. `transmitter.start` is the one order that switches RF on: a box that is off on every visit has to be ticked first, and only that order carries `confirm`.
 
+## RDS settings
+
+- Editing sends nothing and needs no account. Station files and saved stations stay on the phone, as does the view profile of each user, which only chooses what is shown.
+- Operators, technicians and administrators send the settings to a node, with a ticked box and a confirmation. While a warning is on at the node nothing is sent.
+- A test or an alarm is started by administrators and technicians, and by operators only when the server allows it, with its own ticked box and a confirmation; only that request carries `confirm`.
+- The live texts are read and saved by administrators and technicians. Saving asks for confirmation.
+- RDS2 is shown as off and simulated; nothing about it is sent.
+
 ## Accounts, updates and backup
 
 - Sign-in with user name, password and, when asked, a one-time code; or an optional read token. The read token lives in memory only. The session is kept sealed with a key of the Android Keystore, tied to the address and certificate that gave it, and is only sent back to them.

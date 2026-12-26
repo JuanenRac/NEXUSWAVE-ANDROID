@@ -6,7 +6,7 @@ package es.electrohobby3d.nexuswave.model
 
 import es.electrohobby3d.nexuswave.KeyValueStore
 
-enum class Feature(val factory: Boolean = true) { METERS, HISTORY, EMISSION, QR_PAIRING(false), DISCOVERY(false) }
+enum class Feature(val factory: Boolean = true) { METERS, HISTORY, EMISSION, QR_PAIRING(false), DISCOVERY(false), RDS_EDITOR }
 
 class AppFeatures(private val store: KeyValueStore) {
     fun on(feature: Feature): Boolean = store.get(key(feature))?.let { it != "0" } ?: feature.factory

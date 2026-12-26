@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of the RDS editor, the same words as in NEXUSWAVE-STUDIO. -->
+<resources>
+    <string name="rds_e_title" formatted="false">RDS 编辑器</string>
+    <string name="rds_e_show" formatted="false">显示</string>
+    <string name="rds_e_hide" formatted="false">隐藏</string>
+    <string name="rds_e_note" formatted="false">编辑器检查设置并保存到文件；在你要求时，通过服务器发送给 RDS 节点。</string>
+    <string name="rds_e_node" formatted="false">RDS 节点</string>
+    <string name="rds_e_chooseNode" formatted="false">请选择节点</string>
+    <string name="rds_e_confirmSend" formatted="false">我确认将这些设置用于此节点</string>
+    <string name="rds_e_sendRds" formatted="false">发送到节点</string>
+    <string name="rds_e_sentRds" formatted="false">已发送。节点的应答显示在节点指令中。</string>
+    <string name="rds_e_signIn" formatted="false">请以操作员、技术员或管理员身份登录后发送到节点。</string>
+    <string name="rds_e_noNodes" formatted="false">还没有节点上报。</string>
+    <string name="rds_e_pi" formatted="false">节目识别码（PI，四位十六进制数）</string>
+    <string name="rds_e_ps" formatted="false">节目名称（PS，最多 8 个字符）</string>
+    <string name="rds_e_ps_mode" formatted="false">节目名称类型</string>
+    <string name="rds_e_static" formatted="false">固定</string>
+    <string name="rds_e_scroll" formatted="false">滚动</string>
+    <string name="rds_e_scrollNote" formatted="false">RDS 标准将节目名称定义为固定名称。接收机可能无法正确显示滚动名称，部分监管机构也不允许使用。</string>
+    <string name="rds_e_scroll_text" formatted="false">滚动文字（最多 64 个字符）</string>
+    <string name="rds_e_scroll_step" formatted="false">每步移动的字符数（1 到 8）</string>
+    <string name="rds_e_scroll_repeat" formatted="false">每步发送次数（2 到 16）</string>
+    <string name="rds_e_radiotext" formatted="false">广播文本（最多 64 个字符）</string>
+    <string name="rds_e_pty" formatted="false">节目类型（PTY）</string>
+    <string name="rds_e_tp" formatted="false">交通节目（TP）</string>
+    <string name="rds_e_ta" formatted="false">正在播报交通信息（TA）</string>
+    <string name="rds_e_music" formatted="false">音乐（关闭：语音）</string>
+    <string name="rds_e_stereo" formatted="false">立体声</string>
+    <string name="rds_e_artificial_head" formatted="false">仿真头</string>
+    <string name="rds_e_compressed" formatted="false">压缩</string>
+    <string name="rds_e_dynamic_pty" formatted="false">动态节目类型</string>
+    <string name="rds_e_af" formatted="false">备用频率（MHz，用逗号分隔）</string>
+    <string name="rds_e_clock" formatted="false">发送时钟时间（CT）</string>
+    <string name="rds_e_clock_offset" formatted="false">本地时间（相对 UTC 的小时数）</string>
+    <string name="rds_e_networks" formatted="false">其他网络（EON）</string>
+    <string name="rds_e_addNetwork" formatted="false">添加网络</string>
+    <string name="rds_e_remove" formatted="false">移除</string>
+    <string name="rds_e_network" formatted="false">网络</string>
+    <string name="rds_e_map" formatted="false">对应频率（本台&gt;他台，用逗号分隔）</string>
+    <string name="rds_e_frames" formatted="false">接收机收到的名称</string>
+    <string name="rds_e_valid" formatted="false">这些设置可以发送。</string>
+    <string name="rds_e_problems" formatted="false">这些设置尚不能使用：</string>
+    <string name="rds_e_save" formatted="false">保存文件</string>
+    <string name="rds_e_open" formatted="false">打开文件</string>
+    <string name="rds_e_refused" formatted="false">文件在以下行被拒绝：</string>
+    <string name="rds_e_format" formatted="false">有无法读取的值</string>
+    <string name="rds_e_pi_invalid" formatted="false">PI 必须是四位十六进制数且不能以 0 开头。</string>
+    <string name="rds_e_ps_invalid" formatted="false">节目名称过长或含有 RDS 没有的字符。</string>
+    <string name="rds_e_scroll_text_invalid" formatted="false">滚动文字为空、过长或含有 RDS 没有的字符。</string>
+    <string name="rds_e_scroll_step_invalid" formatted="false">步长必须为 1 到 8。</string>
+    <string name="rds_e_scroll_repeat_invalid" formatted="false">发送次数必须为 2 到 16。</string>
+    <string name="rds_e_radiotext_invalid" formatted="false">广播文本过长或含有 RDS 没有的字符。</string>
+    <string name="rds_e_pty_invalid" formatted="false">节目类型必须为 0 到 31。</string>
+    <string name="rds_e_af_invalid" formatted="false">备用频率：87.6 到 107.9，不可重复，最多 25 个。</string>
+    <string name="rds_e_clock_offset_invalid" formatted="false">本地时间必须在 -12 到 +14 小时之间。</string>
+    <string name="rds_e_ta_without_tp" formatted="false">没有 TP 的 TA 需要另一个带 TP 的网络。</string>
+    <string name="rds_e_eon_too_many" formatted="false">其他网络最多 8 个。</string>
+    <string name="rds_e_eon_pi_invalid" formatted="false">每个其他网络都需要自己的有效 PI，且不同于本台。</string>
+    <string name="rds_e_eon_ps_invalid" formatted="false">其他网络的名称过长或含有 RDS 没有的字符。</string>
+    <string name="rds_e_eon_pty_invalid" formatted="false">其他网络的节目类型必须为 0 到 31。</string>
+    <string name="rds_e_eon_ta_without_tp" formatted="false">其他网络不能在没有 TP 的情况下设置 TA。</string>
+    <string name="rds_e_eon_af_invalid" formatted="false">其他网络的频率：87.6 到 107.9，不可重复，最多 25 个。</string>
+    <string name="rds_e_eon_map_invalid" formatted="false">对应频率：87.6 到 107.9 之间最多 4 对。</string>
+    <string name="rds_e_cardStation" formatted="false">电台</string>
+    <string name="rds_e_cardText" formatted="false">广播文本</string>
+    <string name="rds_e_cardPlus" formatted="false">广播文本增强（RadioText Plus）</string>
+    <string name="rds_e_cardCodes" formatted="false">代码与长名称</string>
+    <string name="rds_e_cardOptions" formatted="false">标志与时钟</string>
+    <string name="rds_e_cardFrequencies" formatted="false">频率</string>
+    <string name="rds_e_cardSequence" formatted="false">组的顺序</string>
+    <string name="rds_e_ptyn" formatted="false">节目类型名称（PTYN，最多 8 个字符）</string>
+    <string name="rds_e_long_ps" formatted="false">长节目名称（最多 32 字节）</string>
+    <string name="rds_e_ecc" formatted="false">扩展国家代码（ECC）</string>
+    <string name="rds_e_lic" formatted="false">语言代码（LIC）</string>
+    <string name="rds_e_eccHint" formatted="false">两位十六进制数，例如西班牙为 E2。</string>
+    <string name="rds_e_licHint" formatted="false">ETSI TS 101 756 的代码，例如中文为 75。</string>
+    <string name="rds_e_longPsHint" formatted="false">带重音的字母和其他文字占用多于一个字节。</string>
+    <string name="rds_e_rtplus_title" formatted="false">正在播放的曲名</string>
+    <string name="rds_e_rtplus_artist" formatted="false">正在播放的艺人</string>
+    <string name="rds_e_plusHint" formatted="false">两者都必须是广播文本的一部分。</string>
+    <string name="rds_e_sequence" formatted="false">组类型顺序，用逗号分隔</string>
+    <string name="rds_e_sequenceHint" formatted="false">留空：由节点决定。例如：0A,2A,0A,11A,3A。每五个中至少两个必须是 0A。</string>
+    <string name="rds_e_optionalNote" formatted="false">使用旧版引擎的节点会拒绝包含节目类型名称、代码、长名称、RadioText Plus 或顺序的设置。</string>
+    <string name="rds_e_preview" formatted="false">预览</string>
+    <string name="rds_e_previewNote" formatted="false">根据此处输入的内容绘制。这不是接收机的读数，也不会发射任何信号。</string>
+    <string name="rds_e_previewName" formatted="false">节目名称</string>
+    <string name="rds_e_previewLongName" formatted="false">长名称</string>
+    <string name="rds_e_previewType" formatted="false">节目类型</string>
+    <string name="rds_e_previewRadiotext" formatted="false">广播文本</string>
+    <string name="rds_e_previewTitle" formatted="false">曲名</string>
+    <string name="rds_e_previewArtist" formatted="false">艺人</string>
+    <string name="rds_e_previewGroups" formatted="false">承载这些设置的组</string>
+    <string name="rds_e_previewAuto" formatted="false">顺序由节点决定</string>
+    <string name="rds_e_notInSequence" formatted="false">顺序中未包含以下组，因此不会发送：</string>
+    <string name="rds_e_ptyn_invalid" formatted="false">节目类型名称过长或含有 RDS 没有的字符。</string>
+    <string name="rds_e_ecc_invalid" formatted="false">扩展国家代码必须是两位大写十六进制数。</string>
+    <string name="rds_e_lic_invalid" formatted="false">语言代码必须是 00 到 7F 的两位十六进制数。</string>
+    <string name="rds_e_long_ps_invalid" formatted="false">长节目名称超过 32 字节或含有控制字符。</string>
+    <string name="rds_e_rtplus_title_invalid" formatted="false">曲名必须是广播文本的一部分。</string>
+    <string name="rds_e_rtplus_artist_invalid" formatted="false">艺人必须是广播文本的一部分；有曲名时最多 32 个字符。</string>
+    <string name="rds_e_sequence_invalid" formatted="false">顺序只接受 0A、1A、2A、3A、10A、11A、14A 和 15A，最多 32 个。有该类型的自由组时，还接受 5A–9A、12A 和 13A。</string>
+    <string name="rds_e_sequence_needs_0a" formatted="false">顺序中每五个组至少两个必须是 0A。</string>
+    <string name="rds_e_alarmWarning" formatted="false">类型 31 是紧急警报：接收机会作出反应。</string>
+    <string name="rds_i_noPassword" formatted="false">此输入没有密码：能访问该端口的任何人都可以更改播出内容。请填写唯一允许的地址，或将端口限制在可信网络内。</string>
+    <string name="rds_i_openOn" formatted="false">这些设置会在节点上开启无密码的输入：</string>
+    <string name="rds_i_anyAddress" formatted="false">任何地址都可连接</string>
+    <string name="rds_i_nowPlaying" formatted="false">正在播放输入</string>
+    <string name="rds_i_nowPlayingHint" formatted="false">每首一行文本，经 TCP 发送：歌手、制表符、曲名，“歌手 - 曲名”或仅曲名。它将成为 RadioText。</string>
+    <string name="rds_i_uecp" formatted="false">UECP 输入</string>
+    <string name="rds_i_uecpHint" formatted="false">经 TCP 的部分 UECP 协议（EBU SPB 490）。其内容优先于时段表和正在播放。尚未与其他 UECP 软件测试。</string>
+    <string name="rds_i_inputOn" formatted="false">启用输入</string>
+    <string name="rds_i_port" formatted="false">TCP 端口</string>
+    <string name="rds_i_allow" formatted="false">唯一允许的地址（IPv4；空为任意）</string>
+    <string name="rds_i_format" formatted="false">每首的 RadioText 格式</string>
+    <string name="rds_i_rtplus" formatted="false">标记曲名和歌手（RadioText Plus）</string>
+    <string name="rds_i_hold" formatted="false">每首保留秒数（0：直到下一首）</string>
+    <string name="rds_i_uecpPi" formatted="false">允许 UECP 修改 PI</string>
+    <string name="rds_i_site" formatted="false">站点地址（0：任意；最大 1023）</string>
+    <string name="rds_i_encoder" formatted="false">编码器地址（0：任意；最大 63）</string>
+    <string name="rds_i_psn" formatted="false">节目服务编号（0 之外）</string>
+    <string name="rds_i_groups" formatted="false">自由组与开放数据</string>
+    <string name="rds_i_groupsHint" formatted="false">仅完整 RDS 配置的节点会发送。数值为十六进制。使用自定义顺序时，只发送其中列出的 A 版类型。</string>
+    <string name="rds_i_freeGroup" formatted="false">自由组</string>
+    <string name="rds_i_application" formatted="false">开放数据应用</string>
+    <string name="rds_i_groupType" formatted="false">组类型</string>
+    <string name="rds_i_bits" formatted="false">B 块空闲位（00–1F）</string>
+    <string name="rds_i_blockC" formatted="false">C 块</string>
+    <string name="rds_i_blockD" formatted="false">D 块</string>
+    <string name="rds_i_aid" formatted="false">应用标识（AID）</string>
+    <string name="rds_i_messageBits" formatted="false">3A 组消息位</string>
+    <string name="rds_i_timetable" formatted="false">节点时段表</string>
+    <string name="rds_i_timetableHint" formatted="false">由节点自行执行。本地时间为 UTC 加时钟设置的偏移；夏令时不会自动应用。使用第一个启用且匹配的条目；空字段保持电台原值。</string>
+    <string name="rds_i_followTimetable" formatted="false">按时段表执行</string>
+    <string name="rds_i_entry" formatted="false">条目</string>
+    <string name="rds_i_entryOn" formatted="false">启用条目</string>
+    <string name="rds_i_days" formatted="false">星期</string>
+    <string name="rds_i_from" formatted="false">开始</string>
+    <string name="rds_i_to" formatted="false">结束</string>
+    <string name="rds_i_unchanged" formatted="false">不变</string>
+    <string name="rds_i_yes" formatted="false">是</string>
+    <string name="rds_i_no" formatted="false">否</string>
+    <string name="rds_i_add" formatted="false">添加</string>
+    <string name="rds_i_remove" formatted="false">删除</string>
+    <string name="rds_i_free_group_invalid" formatted="false">某个自由组无效：请检查类型和十六进制值。1A 要求不使用国家或语言代码；11A 要求不使用 RadioText Plus。</string>
+    <string name="rds_i_oda_invalid" formatted="false">某个开放数据应用无效：需允许的组类型、非 0000 的 AID、各四位十六进制；最多 4 个。</string>
+    <string name="rds_i_slot_invalid" formatted="false">某个时段无效：至少一天，时间格式如 07:30，文字须为 RDS 支持，类型 0–31；最多 16 个。</string>
+    <string name="rds_i_input_port_invalid" formatted="false">端口须为 1–65535，且两个输入必须不同。</string>
+    <string name="rds_i_input_allow_invalid" formatted="false">允许的地址须为 IPv4 或留空。</string>
+    <string name="rds_i_uecp_address_invalid" formatted="false">UECP 地址：站点 0–1023，编码器 0–63，节目服务 0–255。</string>
+    <string name="rds_i_now_playing_invalid" formatted="false">曲目格式须为 1–32 字节，秒数 0–86400。</string>
+    <string name="rds_i_file_too_long" formatted="false">设置超过节点可读取的 8192 字节：请删除条目或组。</string>
+    <string name="rds_a_unverified" formatted="false">未在任何 TMC 或预警接收机上验证。</string>
+    <string name="rds_a_tmcTitle" formatted="false">交通信息 (TMC)</string>
+    <string name="rds_a_tmcOn" formatted="false">发送交通信息</string>
+    <string name="rds_a_ltn" formatted="false">位置表编号 (1 至 63)</string>
+    <string name="rds_a_sid" formatted="false">服务标识 (0 至 63)</string>
+    <string name="rds_a_afi" formatted="false">备用频率承载同一服务</string>
+    <string name="rds_a_scope" formatted="false">范围 (INRU 中的字母)</string>
+    <string name="rds_a_gap" formatted="false">两个 TMC 组之间的其他组数</string>
+    <string name="rds_a_repeat" formatted="false">每条信息发送次数 (1 至 3)</string>
+    <string name="rds_a_provider" formatted="false">提供方名称 (最多 8 个字符)</string>
+    <string name="rds_a_tmcMessages" formatted="false">信息，每行一条：位置:事件:+范围:时长:绕行</string>
+    <string name="rds_a_ewsTitle" formatted="false">紧急预警 (EWS)</string>
+    <string name="rds_a_ewsOn" formatted="false">在此设置中允许预警</string>
+    <string name="rds_a_ewsId" formatted="false">预警频道标识 (3 位十六进制)</string>
+    <string name="rds_a_maxMin" formatted="false">警报或测试的最长时间（分钟，0 为不限）</string>
+    <string name="rds_a_ewsMessages" formatted="false">预警组 9A，每行一条：BB:CCCC:DDDD</string>
+    <string name="rds_a_server" formatted="false">服务器开关（出厂均关闭）</string>
+    <string name="rds_a_allowTmc" formatted="false">允许服务器发送交通信息</string>
+    <string name="rds_a_allowOperator" formatted="false">允许操作员启动警报或测试</string>
+    <string name="rds_a_allowEws" formatted="false">允许服务器发送紧急预警</string>
+    <string name="rds_a_confirm" formatted="false">我确认：接收机会对警报作出反应</string>
+    <string name="rds_a_startTest" formatted="false">开始测试</string>
+    <string name="rds_a_startAlarm" formatted="false">启动紧急警报</string>
+    <string name="rds_a_alarmOn" formatted="false">紧急警报进行中：</string>
+    <string name="rds_a_testOn" formatted="false">警报测试进行中：</string>
+    <string name="rds_a_since" formatted="false">开始于</string>
+    <string name="rds_a_by" formatted="false">操作人</string>
+    <string name="rds_a_endsAt" formatted="false">自动结束于</string>
+    <string name="rds_a_noLimit" formatted="false">无时间限制</string>
+    <string name="rds_a_noAnswer" formatted="false">节点尚未确认</string>
+    <string name="rds_a_end" formatted="false">立即结束</string>
+    <string name="rds_a_endAsk" formatted="false">结束此预警？</string>
+    <string name="rds_a_blocked" formatted="false">此节点上有预警进行中：请先结束再发送其他设置。</string>
+    <string name="rds_a_tmcDisabled" formatted="false">服务器已关闭交通信息。</string>
+    <string name="rds_a_ewsDisabled" formatted="false">服务器已关闭紧急预警。</string>
+    <string name="rds_a_invalid" formatted="false">服务器拒绝了交通信息或预警设置。</string>
+    <string name="rds_a_notSaved" formatted="false">服务器未接受更改。</string>
+    <string name="rds_a_tmc_invalid" formatted="false">交通信息设置有误：位置表 1–63、服务 0–63、范围、间隔、次数、提供方。</string>
+    <string name="rds_a_tmc_message_invalid" formatted="false">某条交通信息有误，或超过 16 条。</string>
+    <string name="rds_a_ews_invalid" formatted="false">预警设置有误：频道、最长时间 (0–1440) 或预警组。</string>
+    <string name="rds_a_logTitle" formatted="false">紧急预警记录</string>
+    <string name="rds_a_logEmpty" formatted="false">没有警报或测试记录。</string>
+    <string name="rds_a_logNone" formatted="false">此服务器不支持预警：请更新 NEXUSWAVE-SERVER。</string>
+    <string name="rds_a_kind" formatted="false">类型</string>
+    <string name="rds_a_alarm" formatted="false">警报</string>
+    <string name="rds_a_test" formatted="false">测试</string>
+    <string name="rds_a_start" formatted="false">开始</string>
+    <string name="rds_a_finish" formatted="false">结束</string>
+    <string name="rds_a_howEnded" formatted="false">结束方式</string>
+    <string name="rds_a_ended" formatted="false">人工结束</string>
+    <string name="rds_a_expired" formatted="false">达到最长时间</string>
+    <string name="rds_a_refused" formatted="false">节点拒绝</string>
+    <string name="rds_a_replaced" formatted="false">被另一类型取代</string>
+    <string name="rds_a_ongoing" formatted="false">进行中</string>
+    <string name="rds_a_node" formatted="false">节点</string>
+    <string name="rds_a_atNode" formatted="false">节点本身</string>
+    <string name="rds_l_profile" formatted="false">配置档</string>
+    <string name="rds_l_basic" formatted="false">基本</string>
+    <string name="rds_l_intermediate" formatted="false">中级</string>
+    <string name="rds_l_advanced" formatted="false">高级</string>
+    <string name="rds_l_complete" formatted="false">完整</string>
+    <string name="rds_l_profileHint" formatted="false">只决定显示哪些内容。隐藏的值会保留并发送；发送权限不变。</string>
+    <string name="rds_l_kept" formatted="false">项更高配置档的设置会保留并发送</string>
+    <string name="rds_l_presets" formatted="false">预设</string>
+    <string name="rds_l_presetsHint" formatted="false">按名称保存在本浏览器中的电台设置。</string>
+    <string name="rds_l_name" formatted="false">名称</string>
+    <string name="rds_l_savePreset" formatted="false">保存预设</string>
+    <string name="rds_l_load" formatted="false">载入</string>
+    <string name="rds_l_remove" formatted="false">删除</string>
+    <string name="rds_l_add" formatted="false">添加</string>
+    <string name="rds_l_up" formatted="false">上移</string>
+    <string name="rds_l_presentation" formatted="false">名称显示方式</string>
+    <string name="rds_l_dynamic" formatted="false">动态（轮换）</string>
+    <string name="rds_l_word" formatted="false">逐词</string>
+    <string name="rds_l_page" formatted="false">分块</string>
+    <string name="rds_l_message" formatted="false">消息</string>
+    <string name="rds_l_seconds" formatted="false">秒</string>
+    <string name="rds_l_align" formatted="false">对齐</string>
+    <string name="rds_l_left" formatted="false">左</string>
+    <string name="rds_l_center" formatted="false">居中</string>
+    <string name="rds_l_right" formatted="false">右</string>
+    <string name="rds_l_cut" formatted="false">超过 8 个字符会被截断。</string>
+    <string name="rds_l_iec" formatted="false">IEC 62106 不建议变化的节目名称；部分监管机构禁止。</string>
+    <string name="rds_l_newEngine" formatted="false">需要带新版 RDS 引擎的节点；旧节点会拒绝。</string>
+    <string name="rds_l_ps_frame_invalid" formatted="false">每个名称最多 8 个 RDS 字符、重复 2–99 次；共 1–40 个。</string>
+    <string name="rds_l_abKeep" formatted="false">RadioText 变化时保持 A/B 标志</string>
+    <string name="rds_l_unsupported" formatted="false">节点尚不支持</string>
+    <string name="rds_l_levels" formatted="false">RDS 注入电平与频偏</string>
+    <string name="rds_l_live" formatted="false">节点的实时文本</string>
+    <string name="rds_l_liveHint" formatted="false">服务器组合名称与 RadioText，变化时发送。启用前关闭。绝不会打开射频。</string>
+    <string name="rds_l_signInLive" formatted="false">请以管理员或技术员身份登录后编辑。</string>
+    <string name="rds_l_node" formatted="false">RDS 节点</string>
+    <string name="rds_l_choose" formatted="false">选择</string>
+    <string name="rds_l_enabled" formatted="false">启用</string>
+    <string name="rds_l_liveOn" formatted="false">为此节点启用实时文本</string>
+    <string name="rds_l_switches" formatted="false">启用的部分</string>
+    <string name="rds_l_ps" formatted="false">名称（PS）轮换</string>
+    <string name="rds_l_radiotext" formatted="false">RadioText 轮换</string>
+    <string name="rds_l_sources" formatted="false">数据源</string>
+    <string name="rds_l_interrupts" formatted="false">定时消息</string>
+    <string name="rds_l_slots" formatted="false">时段表</string>
+    <string name="rds_l_replace" formatted="false">文本替换</string>
+    <string name="rds_l_clock" formatted="false">时间和日期占位符</string>
+    <string name="rds_l_frequency" formatted="false">频率占位符</string>
+    <string name="rds_l_placeholders" formatted="false">占位符：{name} {hhmm} {weekday} {wd} {daymonth} {date} {freq} {freq_fm} {fm_freq} {freqfm} {freq_mhz} {artist} {title} {text} {now}</string>
+    <string name="rds_l_example" formatted="false">示例：名称、时间、星期</string>
+    <string name="rds_l_language" formatted="false">星期和月份的语言</string>
+    <string name="rds_l_freqMhz" formatted="false">播出频率 (MHz)，手动输入</string>
+    <string name="rds_l_text" formatted="false">文本</string>
+    <string name="rds_l_by" formatted="false">切换依据</string>
+    <string name="rds_l_time" formatted="false">时间（秒）</string>
+    <string name="rds_l_count" formatted="false">发送次数（时间为估算）</string>
+    <string name="rds_l_amount" formatted="false">秒数或次数</string>
+    <string name="rds_l_every" formatted="false">每 N 轮一次</string>
+    <string name="rds_l_from" formatted="false">开始</string>
+    <string name="rds_l_to" formatted="false">结束</string>
+    <string name="rds_l_date_from" formatted="false">起始日期</string>
+    <string name="rds_l_date_to" formatted="false">结束日期</string>
+    <string name="rds_l_days" formatted="false">星期（不选即每天）</string>
+    <string name="rds_l_id" formatted="false">标识</string>
+    <string name="rds_l_type" formatted="false">类型</string>
+    <string name="rds_l_priority" formatted="false">优先级（0 最先）</string>
+    <string name="rds_l_url" formatted="false">地址 (HTTPS)</string>
+    <string name="rds_l_topic" formatted="false">MQTT 主题</string>
+    <string name="rds_l_file" formatted="false">文件名</string>
+    <string name="rds_l_field" formatted="false">字段（JSON 或 XML 路径）</string>
+    <string name="rds_l_ps_template" formatted="false">名称模板</string>
+    <string name="rds_l_rt_template" formatted="false">RadioText 模板</string>
+    <string name="rds_l_refresh_s" formatted="false">读取间隔（秒）</string>
+    <string name="rds_l_max_age_s" formatted="false">有效期（秒）</string>
+    <string name="rds_l_fallback" formatted="false">备用文本</string>
+    <string name="rds_l_blocked" formatted="false">屏蔽词（逗号分隔）</string>
+    <string name="rds_l_sourceNote" formatted="false">外部文本只用于显示，绝不执行。不支持带密码的数据源；内网地址需管理员放行。数据源绝不更改 TA、TP 或 PTY。</string>
+    <string name="rds_l_test" formatted="false">测试数据源</string>
+    <string name="rds_l_slotName" formatted="false">时段</string>
+    <string name="rds_l_slotPriority" formatted="false">优先级（0 最先）</string>
+    <string name="rds_l_sourceIds" formatted="false">使用的数据源（标识，逗号分隔）</string>
+    <string name="rds_l_pty" formatted="false">节目类型（编号，空为不变）</string>
+    <string name="rds_l_tp" formatted="false">交通节目 (TP)</string>
+    <string name="rds_l_ta" formatted="false">交通公告 (TA)</string>
+    <string name="rds_l_keep" formatted="false">不变</string>
+    <string name="rds_l_yes" formatted="false">是</string>
+    <string name="rds_l_no" formatted="false">否</string>
+    <string name="rds_l_find" formatted="false">查找</string>
+    <string name="rds_l_with" formatted="false">替换为</string>
+    <string name="rds_l_text_case" formatted="false">大小写</string>
+    <string name="rds_l_asIs" formatted="false">保持原样</string>
+    <string name="rds_l_titleCase" formatted="false">首字母大写</string>
+    <string name="rds_l_upper" formatted="false">全部大写</string>
+    <string name="rds_l_delay_s" formatted="false">新数据延迟（秒）</string>
+    <string name="rds_l_override" formatted="false">立即指定时段，直到</string>
+    <string name="rds_l_none" formatted="false">不指定</string>
+    <string name="rds_l_defaultContent" formatted="false">默认内容</string>
+    <string name="rds_l_week" formatted="false">一周</string>
+    <string name="rds_l_conflict" formatted="false">优先级相同且重叠的时段（以前者为准）</string>
+    <string name="rds_l_preview" formatted="false">按日期时间预览</string>
+    <string name="rds_l_show" formatted="false">显示</string>
+    <string name="rds_l_save" formatted="false">保存到节点</string>
+    <string name="rds_l_saved" formatted="false">已保存。</string>
+    <string name="rds_l_refresh" formatted="false">刷新</string>
+    <string name="rds_l_onAir" formatted="false">当前</string>
+    <string name="rds_l_next" formatted="false">下次切换</string>
+    <string name="rds_l_remaining" formatted="false">RadioText 剩余时间</string>
+    <string name="rds_l_clockOff" formatted="false">服务器时钟未设置：时间占位符被省略。</string>
+    <string name="rds_l_usesEditor" formatted="false">基础设置取自上方编辑器。</string>
+    <string name="rds_l_failed" formatted="false">服务器未接受。</string>
+    <string name="rds_x_title" formatted="false">RDS 编辑器</string>
+    <string name="rds_x_feature" formatted="false">RDS 编辑器</string>
+    <string name="rds_x_rds2" formatted="false">RDS2</string>
+    <string name="rds_x_profile_hint" formatted="false">选择编辑器显示多少内容。不删除任何内容，也不改变权限。RDS2 显示“完整”的内容和 RDS2 部分；不会开启任何功能。</string>
+    <string name="rds_x_rds2_title" formatted="false">RDS2附加副载波</string>
+    <string name="rds_x_rds2_off" formatted="false">关闭。目前没有节点或服务器支持 RDS2，这里无法更改或发送任何内容。</string>
+    <string name="rds_x_presets_hint" formatted="false">按名称把电台设置按用户保存在本手机上。</string>
+    <string name="rds_x_new_settings" formatted="false">清空编辑器</string>
+    <string name="rds_x_file_failed" formatted="false">无法读取或写入文件。</string>
+    <string name="rds_x_send_question" formatted="false">将这些设置发送到 {node} 吗？</string>
+    <string name="rds_x_test_question" formatted="false">在 {node} 上启动测试警报吗？</string>
+    <string name="rds_x_alarm_question" formatted="false">在 {node} 上启动紧急警报吗？接收机会据此动作。</string>
+    <string name="rds_x_live_question" formatted="false">将这些实时文本保存到 {node} 吗？启用期间服务器会发送给节点。</string>
+    <string name="rds_x_minutes" formatted="false">从现在起的分钟数</string>
+    <string name="rds_x_until" formatted="false">截至</string>
+    <string name="rds_x_moment" formatted="false">日期和时间 (YYYY-MM-DD HH:MM)</string>
+    <string name="rds_x_dial_hint" formatted="false">触摸频段可添加频率；触摸下方标记可删除。</string>
+    <string name="rds_x_simulated_node" formatted="false">这些内容均未用接收机验证。</string>
+    <string name="rds_x_help_title" formatted="false">RDS 编辑器</string>
+    <string-array name="rds_pty">
+        <item>无</item>
+        <item>新闻</item>
+        <item>时事</item>
+        <item>资讯</item>
+        <item>体育</item>
+        <item>教育</item>
+        <item>广播剧</item>
+        <item>文化</item>
+        <item>科学</item>
+        <item>综合</item>
+        <item>流行音乐</item>
+        <item>摇滚音乐</item>
+        <item>轻音乐</item>
+        <item>轻古典</item>
+        <item>严肃古典</item>
+        <item>其他音乐</item>
+        <item>天气</item>
+        <item>财经</item>
+        <item>儿童节目</item>
+        <item>社会</item>
+        <item>宗教</item>
+        <item>听众热线</item>
+        <item>旅游</item>
+        <item>休闲</item>
+        <item>爵士乐</item>
+        <item>乡村音乐</item>
+        <item>民族音乐</item>
+        <item>怀旧金曲</item>
+        <item>民谣</item>
+        <item>纪实</item>
+        <item>警报测试</item>
+        <item>紧急警报</item>
+    </string-array>
+</resources>

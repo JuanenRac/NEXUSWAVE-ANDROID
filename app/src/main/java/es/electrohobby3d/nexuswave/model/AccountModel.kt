@@ -19,8 +19,11 @@ enum class Right {
     /** Switch the writing down of silences. */
     SILENCE_LOG,
 
-    /** Give orders to nodes and chains. */
+    /** Give orders to nodes and chains, and send RDS settings to a node. */
     ORDER,
+
+    /** Read and change the live texts of the RDS of a node. */
+    RDS_LIVE,
 }
 
 /** A signed in account. [recoveryLeft] is set when it signed in with a recovery code. Kept in memory only and tied to the server it was given by. */
@@ -120,10 +123,22 @@ interface ServerApi {
 
     fun orders(session: Session): Answered<List<Sent>>
 
-    /** Sends the node its settings again with the alarm off. A warning is never started from here. */
+    /** Sends the node its settings again with the alarm off. A warning is not started by this request. */
     fun endWarning(session: Session, node: String): Answered<Unit> = Answered.Refused("")
 
     fun setAlertSwitches(session: Session, tmc: Boolean, ews: Boolean, operatorStart: Boolean? = null): Answered<Unit> = Answered.Refused("")
 
     fun setSilenceLog(session: Session, on: Boolean): Answered<Unit> = Answered.Refused("")
+
+    /** The settings text for one RDS node. [confirm] goes only with an emergency alarm or test that the person has ticked. */
+    fun sendRds(session: Session, node: String, settings: String, confirm: Boolean = false): Answered<Unit> = Answered.Refused("")
+
+    /** The live texts of a node, as the server answers them. */
+    fun rdsLive(session: Session, node: String): Answered<String> = Answered.Refused("")
+
+    fun saveRdsLive(session: Session, node: String, programme: String): Answered<String> = Answered.Refused("")
+
+    fun previewRdsLive(session: Session, programme: String, atMs: Long): Answered<String> = Answered.Refused("")
+
+    fun testRdsSource(session: Session, source: String, settings: String): Answered<String> = Answered.Refused("")
 }

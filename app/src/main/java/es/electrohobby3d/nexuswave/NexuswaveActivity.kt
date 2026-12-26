@@ -94,6 +94,7 @@ class NexuswaveActivity : ComponentActivity() {
         account = accountOf(this)
         val choices = PreferencesStore(getSharedPreferences("app_choices", Context.MODE_PRIVATE))
         features = AppFeatures(choices)
+        val rdsChoices = RdsChoices(choices)
         val settingsOfLock = LockSettings(choices)
         val phone = PhoneLock(this)
         currentPhone = phone
@@ -120,7 +121,7 @@ class NexuswaveActivity : ComponentActivity() {
                 enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
             }
             MaterialTheme(colorScheme = colorScheme(theme)) {
-                CompositionLocalProvider(LocalLockGate provides gate, LocalFeatures provides features, LocalNexusTheme provides theme) {
+                CompositionLocalProvider(LocalLockGate provides gate, LocalFeatures provides features, LocalRdsChoices provides rdsChoices, LocalNexusTheme provides theme) {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     LaunchedEffect(Unit) {
                         while (true) {

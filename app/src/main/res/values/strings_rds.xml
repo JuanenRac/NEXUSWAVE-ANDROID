@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of the RDS editor, the same words as in NEXUSWAVE-STUDIO. -->
+<resources>
+    <string name="rds_e_title" formatted="false">RDS editor</string>
+    <string name="rds_e_show" formatted="false">Show</string>
+    <string name="rds_e_hide" formatted="false">Hide</string>
+    <string name="rds_e_note" formatted="false">The editor checks the settings, saves them to a file and, when you ask, sends them to an RDS node through the server.</string>
+    <string name="rds_e_node" formatted="false">RDS node</string>
+    <string name="rds_e_chooseNode" formatted="false">Choose a node</string>
+    <string name="rds_e_confirmSend" formatted="false">I confirm these settings for this node</string>
+    <string name="rds_e_sendRds" formatted="false">Send to the node</string>
+    <string name="rds_e_sentRds" formatted="false">Sent. The answer of the node is under Node orders.</string>
+    <string name="rds_e_signIn" formatted="false">Sign in as an operator, technician or administrator to send them to a node.</string>
+    <string name="rds_e_noNodes" formatted="false">No node has reported yet.</string>
+    <string name="rds_e_pi" formatted="false">Programme identification (PI, four hexadecimal digits)</string>
+    <string name="rds_e_ps" formatted="false">Programme name (PS, up to 8 characters)</string>
+    <string name="rds_e_ps_mode" formatted="false">Kind of programme name</string>
+    <string name="rds_e_static" formatted="false">Static</string>
+    <string name="rds_e_scroll" formatted="false">Scrolling</string>
+    <string name="rds_e_scrollNote" formatted="false">The RDS standard defines the programme name as a fixed name. Receivers may show a scrolling name badly and some regulators do not allow it.</string>
+    <string name="rds_e_scroll_text" formatted="false">Scrolling text (up to 64 characters)</string>
+    <string name="rds_e_scroll_step" formatted="false">Characters moved each step (1 to 8)</string>
+    <string name="rds_e_scroll_repeat" formatted="false">Transmissions of each step (2 to 16)</string>
+    <string name="rds_e_radiotext" formatted="false">RadioText (up to 64 characters)</string>
+    <string name="rds_e_pty" formatted="false">Programme type (PTY)</string>
+    <string name="rds_e_tp" formatted="false">Traffic programme (TP)</string>
+    <string name="rds_e_ta" formatted="false">Traffic announcement now (TA)</string>
+    <string name="rds_e_music" formatted="false">Music (off: speech)</string>
+    <string name="rds_e_stereo" formatted="false">Stereo</string>
+    <string name="rds_e_artificial_head" formatted="false">Artificial head</string>
+    <string name="rds_e_compressed" formatted="false">Compressed</string>
+    <string name="rds_e_dynamic_pty" formatted="false">Dynamic programme type</string>
+    <string name="rds_e_af" formatted="false">Alternative frequencies in MHz, separated by commas</string>
+    <string name="rds_e_clock" formatted="false">Send clock time (CT)</string>
+    <string name="rds_e_clock_offset" formatted="false">Local time, hours from UTC</string>
+    <string name="rds_e_networks" formatted="false">Other networks (EON)</string>
+    <string name="rds_e_addNetwork" formatted="false">Add a network</string>
+    <string name="rds_e_remove" formatted="false">Remove</string>
+    <string name="rds_e_network" formatted="false">Network</string>
+    <string name="rds_e_map" formatted="false">Mapped frequencies, this&gt;other, separated by commas</string>
+    <string name="rds_e_frames" formatted="false">Names a receiver is sent</string>
+    <string name="rds_e_valid" formatted="false">The settings can be sent.</string>
+    <string name="rds_e_problems" formatted="false">The settings cannot be used yet:</string>
+    <string name="rds_e_save" formatted="false">Save file</string>
+    <string name="rds_e_open" formatted="false">Open file</string>
+    <string name="rds_e_refused" formatted="false">The file was refused at line</string>
+    <string name="rds_e_format" formatted="false">A value cannot be read</string>
+    <string name="rds_e_pi_invalid" formatted="false">PI must be four hexadecimal digits and not begin with 0.</string>
+    <string name="rds_e_ps_invalid" formatted="false">The programme name is too long or has a character that RDS does not have.</string>
+    <string name="rds_e_scroll_text_invalid" formatted="false">The scrolling text is empty, too long or has a character that RDS does not have.</string>
+    <string name="rds_e_scroll_step_invalid" formatted="false">The step must be 1 to 8.</string>
+    <string name="rds_e_scroll_repeat_invalid" formatted="false">The transmissions must be 2 to 16.</string>
+    <string name="rds_e_radiotext_invalid" formatted="false">RadioText is too long or has a character that RDS does not have.</string>
+    <string name="rds_e_pty_invalid" formatted="false">The programme type must be 0 to 31.</string>
+    <string name="rds_e_af_invalid" formatted="false">Alternative frequencies: 87.6 to 107.9, none repeated, at most 25.</string>
+    <string name="rds_e_clock_offset_invalid" formatted="false">The local time must be between -12 and +14 hours.</string>
+    <string name="rds_e_ta_without_tp" formatted="false">TA without TP needs another network with TP.</string>
+    <string name="rds_e_eon_too_many" formatted="false">There can be at most 8 other networks.</string>
+    <string name="rds_e_eon_pi_invalid" formatted="false">Each other network needs its own valid PI, different from this station.</string>
+    <string name="rds_e_eon_ps_invalid" formatted="false">A name of another network is too long or has a character that RDS does not have.</string>
+    <string name="rds_e_eon_pty_invalid" formatted="false">A programme type of another network must be 0 to 31.</string>
+    <string name="rds_e_eon_ta_without_tp" formatted="false">Another network cannot have TA without TP.</string>
+    <string name="rds_e_eon_af_invalid" formatted="false">Frequencies of another network: 87.6 to 107.9, none repeated, at most 25.</string>
+    <string name="rds_e_eon_map_invalid" formatted="false">Mapped frequencies: at most 4 pairs between 87.6 and 107.9.</string>
+    <string name="rds_e_cardStation" formatted="false">Station</string>
+    <string name="rds_e_cardText" formatted="false">RadioText</string>
+    <string name="rds_e_cardPlus" formatted="false">RadioText Plus</string>
+    <string name="rds_e_cardCodes" formatted="false">Codes and long name</string>
+    <string name="rds_e_cardOptions" formatted="false">Marks and clock</string>
+    <string name="rds_e_cardFrequencies" formatted="false">Frequencies</string>
+    <string name="rds_e_cardSequence" formatted="false">Order of groups</string>
+    <string name="rds_e_ptyn" formatted="false">Programme type name (PTYN, up to 8 characters)</string>
+    <string name="rds_e_long_ps" formatted="false">Long programme name (up to 32 bytes)</string>
+    <string name="rds_e_ecc" formatted="false">Extended country code (ECC)</string>
+    <string name="rds_e_lic" formatted="false">Language code (LIC)</string>
+    <string name="rds_e_eccHint" formatted="false">Two hexadecimal digits, such as E2 for Spain.</string>
+    <string name="rds_e_licHint" formatted="false">The codes of ETSI TS 101 756, such as 0A for Spanish.</string>
+    <string name="rds_e_longPsHint" formatted="false">Accented letters and other alphabets take more than one byte.</string>
+    <string name="rds_e_rtplus_title" formatted="false">Title of what plays</string>
+    <string name="rds_e_rtplus_artist" formatted="false">Artist of what plays</string>
+    <string name="rds_e_plusHint" formatted="false">Each one has to be a part of the RadioText.</string>
+    <string name="rds_e_sequence" formatted="false">Sequence of group types, separated by commas</string>
+    <string name="rds_e_sequenceHint" formatted="false">Empty: the node chooses. Example: 0A,2A,0A,11A,3A. At least two in five must be 0A.</string>
+    <string name="rds_e_optionalNote" formatted="false">A node with an older engine refuses settings that use the programme type name, the codes, the long name, RadioText Plus or a sequence.</string>
+    <string name="rds_e_preview" formatted="false">Preview</string>
+    <string name="rds_e_previewNote" formatted="false">Drawn from what is typed here. It is not a reading of a receiver, and nothing is transmitted.</string>
+    <string name="rds_e_previewName" formatted="false">Programme name</string>
+    <string name="rds_e_previewLongName" formatted="false">Long name</string>
+    <string name="rds_e_previewType" formatted="false">Programme type</string>
+    <string name="rds_e_previewRadiotext" formatted="false">RadioText</string>
+    <string name="rds_e_previewTitle" formatted="false">Title</string>
+    <string name="rds_e_previewArtist" formatted="false">Artist</string>
+    <string name="rds_e_previewGroups" formatted="false">Groups that carry these settings</string>
+    <string name="rds_e_previewAuto" formatted="false">Order chosen by the node</string>
+    <string name="rds_e_notInSequence" formatted="false">The sequence leaves these out, so they are not sent:</string>
+    <string name="rds_e_ptyn_invalid" formatted="false">The programme type name is too long or has a character that RDS does not have.</string>
+    <string name="rds_e_ecc_invalid" formatted="false">The extended country code must be two hexadecimal digits in capitals.</string>
+    <string name="rds_e_lic_invalid" formatted="false">The language code must be two hexadecimal digits from 00 to 7F.</string>
+    <string name="rds_e_long_ps_invalid" formatted="false">The long programme name is longer than 32 bytes or has a control character.</string>
+    <string name="rds_e_rtplus_title_invalid" formatted="false">The title must be a part of the RadioText.</string>
+    <string name="rds_e_rtplus_artist_invalid" formatted="false">The artist must be a part of the RadioText, at most 32 characters when there is a title.</string>
+    <string name="rds_e_sequence_invalid" formatted="false">The sequence accepts 0A, 1A, 2A, 3A, 10A, 11A, 14A and 15A, at most 32. With a free group of that type also 5A to 9A, 12A and 13A.</string>
+    <string name="rds_e_sequence_needs_0a" formatted="false">At least two of every five groups of the sequence must be 0A.</string>
+    <string name="rds_e_alarmWarning" formatted="false">Type 31 is the emergency alarm: receivers act on it.</string>
+    <string name="rds_i_noPassword" formatted="false">This input has no password: whoever reaches its port can change what is on air. Give the one allowed address, or keep the port inside a trusted network.</string>
+    <string name="rds_i_openOn" formatted="false">These settings open an input without a password on the node:</string>
+    <string name="rds_i_anyAddress" formatted="false">any address may connect</string>
+    <string name="rds_i_nowPlaying" formatted="false">Now playing input</string>
+    <string name="rds_i_nowPlayingHint" formatted="false">One line of text for each item, over TCP: artist, a tab and title, \"artist - title\" or only a title. It becomes the RadioText.</string>
+    <string name="rds_i_uecp" formatted="false">UECP input</string>
+    <string name="rds_i_uecpHint" formatted="false">A part of the UECP protocol (EBU SPB 490) over TCP. What it gives rules over the timetable and \"now playing\". Not tried with other UECP software.</string>
+    <string name="rds_i_inputOn" formatted="false">Input on</string>
+    <string name="rds_i_port" formatted="false">TCP port</string>
+    <string name="rds_i_allow" formatted="false">Only address allowed (IPv4; empty: any)</string>
+    <string name="rds_i_format" formatted="false">RadioText of an item</string>
+    <string name="rds_i_rtplus" formatted="false">Tag title and artist (RadioText Plus)</string>
+    <string name="rds_i_hold" formatted="false">Seconds an item stays (0: until the next one)</string>
+    <string name="rds_i_uecpPi" formatted="false">Let UECP change the PI</string>
+    <string name="rds_i_site" formatted="false">Site address (0: any; to 1023)</string>
+    <string name="rds_i_encoder" formatted="false">Encoder address (0: any; to 63)</string>
+    <string name="rds_i_psn" formatted="false">Programme service number, besides 0</string>
+    <string name="rds_i_groups" formatted="false">Free groups and open data</string>
+    <string name="rds_i_groupsHint" formatted="false">Sent only by a node with the full RDS profile. Values in hexadecimal. With an order of groups of your own, only version A types you list are sent.</string>
+    <string name="rds_i_freeGroup" formatted="false">Free group</string>
+    <string name="rds_i_application" formatted="false">Open data application</string>
+    <string name="rds_i_groupType" formatted="false">Group type</string>
+    <string name="rds_i_bits" formatted="false">Free bits of block B (00 to 1F)</string>
+    <string name="rds_i_blockC" formatted="false">Block C</string>
+    <string name="rds_i_blockD" formatted="false">Block D</string>
+    <string name="rds_i_aid" formatted="false">Application identification (AID)</string>
+    <string name="rds_i_messageBits" formatted="false">Message bits of group 3A</string>
+    <string name="rds_i_timetable" formatted="false">Timetable of the node</string>
+    <string name="rds_i_timetableHint" formatted="false">The node itself follows it. The local time is UTC plus the offset of the clock settings; summer time is not applied by itself. The first entry that is on and holds is used; empty fields leave the value of the station.</string>
+    <string name="rds_i_followTimetable" formatted="false">Follow the timetable</string>
+    <string name="rds_i_entry" formatted="false">Entry</string>
+    <string name="rds_i_entryOn" formatted="false">Entry on</string>
+    <string name="rds_i_days" formatted="false">Days</string>
+    <string name="rds_i_from" formatted="false">From</string>
+    <string name="rds_i_to" formatted="false">To</string>
+    <string name="rds_i_unchanged" formatted="false">Unchanged</string>
+    <string name="rds_i_yes" formatted="false">Yes</string>
+    <string name="rds_i_no" formatted="false">No</string>
+    <string name="rds_i_add" formatted="false">Add</string>
+    <string name="rds_i_remove" formatted="false">Remove</string>
+    <string name="rds_i_free_group_invalid" formatted="false">A free group is not valid: check its type and hexadecimal values. 1A needs no country or language code; 11A no RadioText Plus.</string>
+    <string name="rds_i_oda_invalid" formatted="false">An open data application is not valid: an allowed group type, an AID other than 0000 and four hexadecimal digits each; at most 4.</string>
+    <string name="rds_i_slot_invalid" formatted="false">A timetable entry is not valid: at least one day, times as 07:30, texts that RDS has and a type from 0 to 31; at most 16.</string>
+    <string name="rds_i_input_port_invalid" formatted="false">Each port must be 1 to 65535, and the two inputs need different ones.</string>
+    <string name="rds_i_input_allow_invalid" formatted="false">The allowed address must be an IPv4 address or empty.</string>
+    <string name="rds_i_uecp_address_invalid" formatted="false">UECP addresses: site 0 to 1023, encoder 0 to 63, programme service 0 to 255.</string>
+    <string name="rds_i_now_playing_invalid" formatted="false">The RadioText of an item needs 1 to 32 bytes, and the seconds 0 to 86400.</string>
+    <string name="rds_i_file_too_long" formatted="false">The settings are longer than the 8192 bytes a node reads: remove entries or groups.</string>
+    <string name="rds_a_unverified" formatted="false">Not checked against any TMC or warning receiver.</string>
+    <string name="rds_a_tmcTitle" formatted="false">Traffic messages (TMC)</string>
+    <string name="rds_a_tmcOn" formatted="false">Send traffic messages</string>
+    <string name="rds_a_ltn" formatted="false">Location table number (1 to 63)</string>
+    <string name="rds_a_sid" formatted="false">Service identifier (0 to 63)</string>
+    <string name="rds_a_afi" formatted="false">The alternative frequencies carry the same service</string>
+    <string name="rds_a_scope" formatted="false">Scope (letters of INRU)</string>
+    <string name="rds_a_gap" formatted="false">Other groups between two TMC groups</string>
+    <string name="rds_a_repeat" formatted="false">Times each message is sent (1 to 3)</string>
+    <string name="rds_a_provider" formatted="false">Provider name (up to 8)</string>
+    <string name="rds_a_tmcMessages" formatted="false">Messages, one per line: LOCATION:EVENT:+EXTENT:DURATION:DIVERSION</string>
+    <string name="rds_a_ewsTitle" formatted="false">Emergency warnings (EWS)</string>
+    <string name="rds_a_ewsOn" formatted="false">Allow warnings in these settings</string>
+    <string name="rds_a_ewsId" formatted="false">Warning channel identification (3 hex digits)</string>
+    <string name="rds_a_maxMin" formatted="false">Longest time of an alarm or test, minutes (0: no limit)</string>
+    <string name="rds_a_ewsMessages" formatted="false">Warning groups 9A, one per line: BB:CCCC:DDDD</string>
+    <string name="rds_a_server" formatted="false">Server switches (both off from the factory)</string>
+    <string name="rds_a_allowTmc" formatted="false">The server may send traffic messages</string>
+    <string name="rds_a_allowOperator" formatted="false">Operators may start an alarm or a test</string>
+    <string name="rds_a_allowEws" formatted="false">The server may send emergency warnings</string>
+    <string name="rds_a_confirm" formatted="false">I confirm: receivers act on an alarm</string>
+    <string name="rds_a_startTest" formatted="false">Start a test</string>
+    <string name="rds_a_startAlarm" formatted="false">Start the EMERGENCY ALARM</string>
+    <string name="rds_a_alarmOn" formatted="false">EMERGENCY ALARM on</string>
+    <string name="rds_a_testOn" formatted="false">Alarm test on</string>
+    <string name="rds_a_since" formatted="false">since</string>
+    <string name="rds_a_by" formatted="false">by</string>
+    <string name="rds_a_endsAt" formatted="false">ends by itself at</string>
+    <string name="rds_a_noLimit" formatted="false">no time limit</string>
+    <string name="rds_a_noAnswer" formatted="false">the node has not acknowledged it</string>
+    <string name="rds_a_end" formatted="false">End it now</string>
+    <string name="rds_a_endAsk" formatted="false">End this warning?</string>
+    <string name="rds_a_blocked" formatted="false">A warning is on at this node: end it before sending other settings.</string>
+    <string name="rds_a_tmcDisabled" formatted="false">Traffic messages are switched off in the server.</string>
+    <string name="rds_a_ewsDisabled" formatted="false">Emergency warnings are switched off in the server.</string>
+    <string name="rds_a_invalid" formatted="false">The server refused the traffic message or warning settings.</string>
+    <string name="rds_a_notSaved" formatted="false">The server did not take the change.</string>
+    <string name="rds_a_tmc_invalid" formatted="false">Traffic message settings are wrong: table 1 to 63, service 0 to 63, scope, gap, repetitions, provider.</string>
+    <string name="rds_a_tmc_message_invalid" formatted="false">A traffic message is wrong, or there are more than 16.</string>
+    <string name="rds_a_ews_invalid" formatted="false">Warning settings are wrong: channel, time limit (0 to 1440) or warning groups.</string>
+    <string name="rds_a_logTitle" formatted="false">Emergency warning log</string>
+    <string name="rds_a_logEmpty" formatted="false">No alarm or test has been recorded.</string>
+    <string name="rds_a_logNone" formatted="false">This server does not offer warnings: update NEXUSWAVE-SERVER.</string>
+    <string name="rds_a_kind" formatted="false">Kind</string>
+    <string name="rds_a_alarm" formatted="false">Alarm</string>
+    <string name="rds_a_test" formatted="false">Test</string>
+    <string name="rds_a_start" formatted="false">Start</string>
+    <string name="rds_a_finish" formatted="false">End</string>
+    <string name="rds_a_howEnded" formatted="false">How it ended</string>
+    <string name="rds_a_ended" formatted="false">ended by a person</string>
+    <string name="rds_a_expired" formatted="false">time limit reached</string>
+    <string name="rds_a_refused" formatted="false">refused by the node</string>
+    <string name="rds_a_replaced" formatted="false">replaced by the other kind</string>
+    <string name="rds_a_ongoing" formatted="false">On</string>
+    <string name="rds_a_node" formatted="false">Node</string>
+    <string name="rds_a_atNode" formatted="false">the node itself</string>
+    <string name="rds_l_profile" formatted="false">Profile</string>
+    <string name="rds_l_basic" formatted="false">Basic</string>
+    <string name="rds_l_intermediate" formatted="false">Intermediate</string>
+    <string name="rds_l_advanced" formatted="false">Advanced</string>
+    <string name="rds_l_complete" formatted="false">Complete</string>
+    <string name="rds_l_profileHint" formatted="false">Chooses what is shown. Hidden values are kept and sent; it does not change who may send.</string>
+    <string name="rds_l_kept" formatted="false">settings of higher profiles are kept and will be sent</string>
+    <string name="rds_l_presets" formatted="false">Presets</string>
+    <string name="rds_l_presetsHint" formatted="false">Station settings saved by name in this browser.</string>
+    <string name="rds_l_name" formatted="false">Name</string>
+    <string name="rds_l_savePreset" formatted="false">Save preset</string>
+    <string name="rds_l_load" formatted="false">Load</string>
+    <string name="rds_l_remove" formatted="false">Remove</string>
+    <string name="rds_l_add" formatted="false">Add</string>
+    <string name="rds_l_up" formatted="false">Move up</string>
+    <string name="rds_l_presentation" formatted="false">How the name is shown</string>
+    <string name="rds_l_dynamic" formatted="false">Dynamic (names in turn)</string>
+    <string name="rds_l_word" formatted="false">Word by word</string>
+    <string name="rds_l_page" formatted="false">In blocks</string>
+    <string name="rds_l_message" formatted="false">Message</string>
+    <string name="rds_l_seconds" formatted="false">Seconds</string>
+    <string name="rds_l_align" formatted="false">Alignment</string>
+    <string name="rds_l_left" formatted="false">Left</string>
+    <string name="rds_l_center" formatted="false">Centre</string>
+    <string name="rds_l_right" formatted="false">Right</string>
+    <string name="rds_l_cut" formatted="false">Longer than 8 characters: it is cut.</string>
+    <string name="rds_l_iec" formatted="false">IEC 62106 advises against a changing programme name; some regulators forbid it.</string>
+    <string name="rds_l_newEngine" formatted="false">Needs a node with a recent RDS engine; an older one refuses it.</string>
+    <string name="rds_l_ps_frame_invalid" formatted="false">Each name needs up to 8 characters of the RDS set and 2 to 99 repetitions; 1 to 40 names.</string>
+    <string name="rds_l_abKeep" formatted="false">Keep the A/B flag when the RadioText changes</string>
+    <string name="rds_l_unsupported" formatted="false">Not supported by the node yet</string>
+    <string name="rds_l_levels" formatted="false">RDS injection and deviation levels</string>
+    <string name="rds_l_live" formatted="false">Live texts of a node</string>
+    <string name="rds_l_liveHint" formatted="false">The server composes the name and the RadioText and sends them when they change. Off until you turn it on. It never switches RF on.</string>
+    <string name="rds_l_signInLive" formatted="false">Sign in as an administrator or technician to edit the live texts.</string>
+    <string name="rds_l_node" formatted="false">RDS node</string>
+    <string name="rds_l_choose" formatted="false">Choose</string>
+    <string name="rds_l_enabled" formatted="false">On</string>
+    <string name="rds_l_liveOn" formatted="false">Live texts on for this node</string>
+    <string name="rds_l_switches" formatted="false">Parts in use</string>
+    <string name="rds_l_ps" formatted="false">Names (PS) in turn</string>
+    <string name="rds_l_radiotext" formatted="false">RadioTexts in turn</string>
+    <string name="rds_l_sources" formatted="false">Data sources</string>
+    <string name="rds_l_interrupts" formatted="false">Messages by the clock</string>
+    <string name="rds_l_slots" formatted="false">Timetable</string>
+    <string name="rds_l_replace" formatted="false">Text replacements</string>
+    <string name="rds_l_clock" formatted="false">Time and date placeholders</string>
+    <string name="rds_l_frequency" formatted="false">Frequency placeholders</string>
+    <string name="rds_l_placeholders" formatted="false">Placeholders: {name} {hhmm} {weekday} {wd} {daymonth} {date} {freq} {freq_fm} {fm_freq} {freqfm} {freq_mhz} {artist} {title} {text} {now}.</string>
+    <string name="rds_l_example" formatted="false">Example: name, time, day</string>
+    <string name="rds_l_language" formatted="false">Language of days and months</string>
+    <string name="rds_l_freqMhz" formatted="false">Frequency on air (MHz), typed by you</string>
+    <string name="rds_l_text" formatted="false">Text</string>
+    <string name="rds_l_by" formatted="false">Changes by</string>
+    <string name="rds_l_time" formatted="false">Time (seconds)</string>
+    <string name="rds_l_count" formatted="false">Transmissions (estimated time)</string>
+    <string name="rds_l_amount" formatted="false">Seconds or transmissions</string>
+    <string name="rds_l_every" formatted="false">Every N rounds</string>
+    <string name="rds_l_from" formatted="false">From</string>
+    <string name="rds_l_to" formatted="false">To</string>
+    <string name="rds_l_date_from" formatted="false">First date</string>
+    <string name="rds_l_date_to" formatted="false">Last date</string>
+    <string name="rds_l_days" formatted="false">Days (none: every day)</string>
+    <string name="rds_l_id" formatted="false">Identifier</string>
+    <string name="rds_l_type" formatted="false">Kind</string>
+    <string name="rds_l_priority" formatted="false">Priority (0 first)</string>
+    <string name="rds_l_url" formatted="false">Address (HTTPS)</string>
+    <string name="rds_l_topic" formatted="false">MQTT topic</string>
+    <string name="rds_l_file" formatted="false">File name</string>
+    <string name="rds_l_field" formatted="false">Field (JSON or XML path)</string>
+    <string name="rds_l_ps_template" formatted="false">Name template</string>
+    <string name="rds_l_rt_template" formatted="false">RadioText template</string>
+    <string name="rds_l_refresh_s" formatted="false">Read every (s)</string>
+    <string name="rds_l_max_age_s" formatted="false">Valid for (s)</string>
+    <string name="rds_l_fallback" formatted="false">Fallback text</string>
+    <string name="rds_l_blocked" formatted="false">Blocked words (comma separated)</string>
+    <string name="rds_l_sourceNote" formatted="false">Text from outside is only shown, never run. Sources with a password are not supported; addresses inside the network need the administrator to allow the host. A source never changes TA, TP or PTY.</string>
+    <string name="rds_l_test" formatted="false">Test source</string>
+    <string name="rds_l_slotName" formatted="false">Slot</string>
+    <string name="rds_l_slotPriority" formatted="false">Priority (0 first)</string>
+    <string name="rds_l_sourceIds" formatted="false">Sources in use (identifiers, comma separated)</string>
+    <string name="rds_l_pty" formatted="false">Programme type (number, empty: unchanged)</string>
+    <string name="rds_l_tp" formatted="false">Traffic programme (TP)</string>
+    <string name="rds_l_ta" formatted="false">Traffic announcement (TA)</string>
+    <string name="rds_l_keep" formatted="false">Unchanged</string>
+    <string name="rds_l_yes" formatted="false">Yes</string>
+    <string name="rds_l_no" formatted="false">No</string>
+    <string name="rds_l_find" formatted="false">Find</string>
+    <string name="rds_l_with" formatted="false">Replace with</string>
+    <string name="rds_l_text_case" formatted="false">Capitals</string>
+    <string name="rds_l_asIs" formatted="false">As received</string>
+    <string name="rds_l_titleCase" formatted="false">Title case</string>
+    <string name="rds_l_upper" formatted="false">All capitals</string>
+    <string name="rds_l_delay_s" formatted="false">Delay of new data (s)</string>
+    <string name="rds_l_override" formatted="false">Choose a slot now, until</string>
+    <string name="rds_l_none" formatted="false">No override</string>
+    <string name="rds_l_defaultContent" formatted="false">Default content</string>
+    <string name="rds_l_week" formatted="false">Week</string>
+    <string name="rds_l_conflict" formatted="false">Slots that meet with the same priority (the first wins)</string>
+    <string name="rds_l_preview" formatted="false">Preview at date and time</string>
+    <string name="rds_l_show" formatted="false">Show</string>
+    <string name="rds_l_save" formatted="false">Save on the node</string>
+    <string name="rds_l_saved" formatted="false">Saved.</string>
+    <string name="rds_l_refresh" formatted="false">Refresh</string>
+    <string name="rds_l_onAir" formatted="false">Now</string>
+    <string name="rds_l_next" formatted="false">Next change</string>
+    <string name="rds_l_remaining" formatted="false">Time left of the RadioText</string>
+    <string name="rds_l_clockOff" formatted="false">The clock of the server is not set: time placeholders are left out.</string>
+    <string name="rds_l_usesEditor" formatted="false">The base settings are those of the editor above.</string>
+    <string name="rds_l_failed" formatted="false">The server did not accept it.</string>
+    <string name="rds_x_title" formatted="false">RDS editor</string>
+    <string name="rds_x_feature" formatted="false">RDS editor</string>
+    <string name="rds_x_rds2" formatted="false">RDS2</string>
+    <string name="rds_x_profile_hint" formatted="false">Chooses how much of the editor is shown. Nothing is deleted and no permission changes. RDS2 shows what Complete shows and the RDS2 part; it switches nothing on.</string>
+    <string name="rds_x_rds2_title" formatted="false">RDS2 additional carriers</string>
+    <string name="rds_x_rds2_off" formatted="false">Off. No node or server takes RDS2 yet, so nothing here can be changed or sent.</string>
+    <string name="rds_x_presets_hint" formatted="false">Station settings saved by name on this phone, for each user.</string>
+    <string name="rds_x_new_settings" formatted="false">Clear the editor</string>
+    <string name="rds_x_file_failed" formatted="false">The file could not be read or written.</string>
+    <string name="rds_x_send_question" formatted="false">Send these settings to {node}?</string>
+    <string name="rds_x_test_question" formatted="false">Start a test warning on {node}?</string>
+    <string name="rds_x_alarm_question" formatted="false">Start an emergency ALARM on {node}? Receivers act on it.</string>
+    <string name="rds_x_live_question" formatted="false">Save these live texts on {node}? While they are on, the server sends them to the node.</string>
+    <string name="rds_x_minutes" formatted="false">Minutes from now</string>
+    <string name="rds_x_until" formatted="false">Until</string>
+    <string name="rds_x_moment" formatted="false">Date and time (YYYY-MM-DD HH:MM)</string>
+    <string name="rds_x_dial_hint" formatted="false">Touch the band to add a frequency; touch a mark below to remove it.</string>
+    <string name="rds_x_simulated_node" formatted="false">Nothing here has been checked against a receiver.</string>
+    <string name="rds_x_help_title" formatted="false">RDS editor</string>
+    <string-array name="rds_pty">
+        <item>None</item>
+        <item>News</item>
+        <item>Current affairs</item>
+        <item>Information</item>
+        <item>Sport</item>
+        <item>Education</item>
+        <item>Drama</item>
+        <item>Culture</item>
+        <item>Science</item>
+        <item>Varied</item>
+        <item>Pop music</item>
+        <item>Rock music</item>
+        <item>Easy listening</item>
+        <item>Light classical</item>
+        <item>Serious classical</item>
+        <item>Other music</item>
+        <item>Weather</item>
+        <item>Finance</item>
+        <item>Children\'s programmes</item>
+        <item>Social affairs</item>
+        <item>Religion</item>
+        <item>Phone-in</item>
+        <item>Travel</item>
+        <item>Leisure</item>
+        <item>Jazz music</item>
+        <item>Country music</item>
+        <item>National music</item>
+        <item>Oldies music</item>
+        <item>Folk music</item>
+        <item>Documentary</item>
+        <item>Alarm test</item>
+        <item>Alarm</item>
+    </string-array>
+</resources>

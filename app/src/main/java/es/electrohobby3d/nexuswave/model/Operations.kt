@@ -10,6 +10,9 @@ import org.json.JSONException
 import org.json.JSONObject
 
 private val ID = Regex("^[a-z0-9][a-z0-9-]{0,62}$")
+
+/** A node name that may be written into the path of a request. */
+fun isNodeId(text: String): Boolean = ID.matches(text)
 private val CODE = Regex("^[a-z0-9_]{1,64}$")
 
 enum class Severity { INFO, WARNING, CRITICAL }

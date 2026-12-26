@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of the RDS editor, the same words as in NEXUSWAVE-STUDIO. -->
+<resources>
+    <string name="rds_e_title" formatted="false">Editor de RDS</string>
+    <string name="rds_e_show" formatted="false">Mostrar</string>
+    <string name="rds_e_hide" formatted="false">Ocultar</string>
+    <string name="rds_e_note" formatted="false">O editor verifica as definições, guarda-as num ficheiro e, quando o pedir, envia-as a um nó RDS através do servidor.</string>
+    <string name="rds_e_node" formatted="false">Nó RDS</string>
+    <string name="rds_e_chooseNode" formatted="false">Escolha um nó</string>
+    <string name="rds_e_confirmSend" formatted="false">Confirmo estas definições para este nó</string>
+    <string name="rds_e_sendRds" formatted="false">Enviar ao nó</string>
+    <string name="rds_e_sentRds" formatted="false">Enviado. A resposta do nó aparece nas ordens aos nós.</string>
+    <string name="rds_e_signIn" formatted="false">Inicie sessão como operador, técnico ou administrador para as enviar a um nó.</string>
+    <string name="rds_e_noNodes" formatted="false">Ainda nenhum nó se apresentou.</string>
+    <string name="rds_e_pi" formatted="false">Identificação do programa (PI, quatro dígitos hexadecimais)</string>
+    <string name="rds_e_ps" formatted="false">Nome do programa (PS, até 8 caracteres)</string>
+    <string name="rds_e_ps_mode" formatted="false">Tipo de nome do programa</string>
+    <string name="rds_e_static" formatted="false">Fixo</string>
+    <string name="rds_e_scroll" formatted="false">Deslizante</string>
+    <string name="rds_e_scrollNote" formatted="false">A norma RDS define o nome do programa como um nome fixo. Os recetores podem mostrar mal um nome deslizante e alguns reguladores não o permitem.</string>
+    <string name="rds_e_scroll_text" formatted="false">Texto deslizante (até 64 caracteres)</string>
+    <string name="rds_e_scroll_step" formatted="false">Caracteres que avança em cada passo (1 a 8)</string>
+    <string name="rds_e_scroll_repeat" formatted="false">Emissões de cada passo (2 a 16)</string>
+    <string name="rds_e_radiotext" formatted="false">RadioText (até 64 caracteres)</string>
+    <string name="rds_e_pty" formatted="false">Tipo de programa (PTY)</string>
+    <string name="rds_e_tp" formatted="false">Programa de trânsito (TP)</string>
+    <string name="rds_e_ta" formatted="false">Aviso de trânsito agora (TA)</string>
+    <string name="rds_e_music" formatted="false">Música (desligado: voz)</string>
+    <string name="rds_e_stereo" formatted="false">Estéreo</string>
+    <string name="rds_e_artificial_head" formatted="false">Cabeça artificial</string>
+    <string name="rds_e_compressed" formatted="false">Comprimido</string>
+    <string name="rds_e_dynamic_pty" formatted="false">Tipo de programa dinâmico</string>
+    <string name="rds_e_af" formatted="false">Frequências alternativas em MHz, separadas por vírgulas</string>
+    <string name="rds_e_clock" formatted="false">Enviar a hora (CT)</string>
+    <string name="rds_e_clock_offset" formatted="false">Hora local, horas em relação a UTC</string>
+    <string name="rds_e_networks" formatted="false">Outras redes (EON)</string>
+    <string name="rds_e_addNetwork" formatted="false">Adicionar uma rede</string>
+    <string name="rds_e_remove" formatted="false">Remover</string>
+    <string name="rds_e_network" formatted="false">Rede</string>
+    <string name="rds_e_map" formatted="false">Frequências associadas, esta&gt;outra, separadas por vírgulas</string>
+    <string name="rds_e_frames" formatted="false">Nomes que um recetor recebe</string>
+    <string name="rds_e_valid" formatted="false">As definições podem ser emitidas.</string>
+    <string name="rds_e_problems" formatted="false">As definições ainda não podem ser usadas:</string>
+    <string name="rds_e_save" formatted="false">Guardar ficheiro</string>
+    <string name="rds_e_open" formatted="false">Abrir ficheiro</string>
+    <string name="rds_e_refused" formatted="false">O ficheiro foi recusado na linha</string>
+    <string name="rds_e_format" formatted="false">Não é possível ler um valor</string>
+    <string name="rds_e_pi_invalid" formatted="false">PI deve ter quatro dígitos hexadecimais e não começar por 0.</string>
+    <string name="rds_e_ps_invalid" formatted="false">O nome do programa é demasiado longo ou tem um carácter que o RDS não tem.</string>
+    <string name="rds_e_scroll_text_invalid" formatted="false">O texto deslizante está vazio, é demasiado longo ou tem um carácter que o RDS não tem.</string>
+    <string name="rds_e_scroll_step_invalid" formatted="false">O passo deve ser de 1 a 8.</string>
+    <string name="rds_e_scroll_repeat_invalid" formatted="false">As emissões devem ser de 2 a 16.</string>
+    <string name="rds_e_radiotext_invalid" formatted="false">O RadioText é demasiado longo ou tem um carácter que o RDS não tem.</string>
+    <string name="rds_e_pty_invalid" formatted="false">O tipo de programa deve ser de 0 a 31.</string>
+    <string name="rds_e_af_invalid" formatted="false">Frequências alternativas: de 87.6 a 107.9, sem repetições, no máximo 25.</string>
+    <string name="rds_e_clock_offset_invalid" formatted="false">A hora local deve estar entre -12 e +14 horas.</string>
+    <string name="rds_e_ta_without_tp" formatted="false">TA sem TP precisa de outra rede com TP.</string>
+    <string name="rds_e_eon_too_many" formatted="false">Pode haver no máximo mais 8 redes.</string>
+    <string name="rds_e_eon_pi_invalid" formatted="false">Cada outra rede precisa do seu próprio PI válido, diferente do desta estação.</string>
+    <string name="rds_e_eon_ps_invalid" formatted="false">Um nome de outra rede é demasiado longo ou tem um carácter que o RDS não tem.</string>
+    <string name="rds_e_eon_pty_invalid" formatted="false">O tipo de programa de outra rede deve ser de 0 a 31.</string>
+    <string name="rds_e_eon_ta_without_tp" formatted="false">Outra rede não pode ter TA sem TP.</string>
+    <string name="rds_e_eon_af_invalid" formatted="false">Frequências de outra rede: de 87.6 a 107.9, sem repetições, no máximo 25.</string>
+    <string name="rds_e_eon_map_invalid" formatted="false">Frequências associadas: no máximo 4 pares entre 87.6 e 107.9.</string>
+    <string name="rds_e_cardStation" formatted="false">Emissora</string>
+    <string name="rds_e_cardText" formatted="false">RadioText</string>
+    <string name="rds_e_cardPlus" formatted="false">RadioText Plus</string>
+    <string name="rds_e_cardCodes" formatted="false">Códigos e nome longo</string>
+    <string name="rds_e_cardOptions" formatted="false">Indicadores e hora</string>
+    <string name="rds_e_cardFrequencies" formatted="false">Frequências</string>
+    <string name="rds_e_cardSequence" formatted="false">Ordem dos grupos</string>
+    <string name="rds_e_ptyn" formatted="false">Nome do tipo de programa (PTYN, até 8 caracteres)</string>
+    <string name="rds_e_long_ps" formatted="false">Nome longo do programa (até 32 bytes)</string>
+    <string name="rds_e_ecc" formatted="false">Código de país alargado (ECC)</string>
+    <string name="rds_e_lic" formatted="false">Código de língua (LIC)</string>
+    <string name="rds_e_eccHint" formatted="false">Dois dígitos hexadecimais, por exemplo E4 para Portugal.</string>
+    <string name="rds_e_licHint" formatted="false">Os códigos da ETSI TS 101 756, por exemplo 21 para o português.</string>
+    <string name="rds_e_longPsHint" formatted="false">As letras acentuadas e outros alfabetos ocupam mais de um byte.</string>
+    <string name="rds_e_rtplus_title" formatted="false">Título do que está a tocar</string>
+    <string name="rds_e_rtplus_artist" formatted="false">Artista do que está a tocar</string>
+    <string name="rds_e_plusHint" formatted="false">Cada um tem de ser uma parte do RadioText.</string>
+    <string name="rds_e_sequence" formatted="false">Sequência de tipos de grupo, separados por vírgulas</string>
+    <string name="rds_e_sequenceHint" formatted="false">Vazia: o nó escolhe. Exemplo: 0A,2A,0A,11A,3A. Pelo menos dois em cada cinco têm de ser 0A.</string>
+    <string name="rds_e_optionalNote" formatted="false">Um nó com um motor anterior recusa as definições que usam o nome do tipo, os códigos, o nome longo, o RadioText Plus ou uma sequência.</string>
+    <string name="rds_e_preview" formatted="false">Pré-visualização</string>
+    <string name="rds_e_previewNote" formatted="false">Desenhada a partir do que se escreve aqui. Não é a leitura de um recetor e nada é emitido.</string>
+    <string name="rds_e_previewName" formatted="false">Nome do programa</string>
+    <string name="rds_e_previewLongName" formatted="false">Nome longo</string>
+    <string name="rds_e_previewType" formatted="false">Tipo de programa</string>
+    <string name="rds_e_previewRadiotext" formatted="false">RadioText</string>
+    <string name="rds_e_previewTitle" formatted="false">Título</string>
+    <string name="rds_e_previewArtist" formatted="false">Artista</string>
+    <string name="rds_e_previewGroups" formatted="false">Grupos que levam estas definições</string>
+    <string name="rds_e_previewAuto" formatted="false">O nó escolhe a ordem</string>
+    <string name="rds_e_notInSequence" formatted="false">A sequência deixa estes de fora, por isso não são emitidos:</string>
+    <string name="rds_e_ptyn_invalid" formatted="false">O nome do tipo de programa é demasiado longo ou tem um carácter que o RDS não tem.</string>
+    <string name="rds_e_ecc_invalid" formatted="false">O código de país alargado tem de ter dois dígitos hexadecimais em maiúsculas.</string>
+    <string name="rds_e_lic_invalid" formatted="false">O código de língua tem de ter dois dígitos hexadecimais de 00 a 7F.</string>
+    <string name="rds_e_long_ps_invalid" formatted="false">O nome longo passa dos 32 bytes ou tem um carácter de controlo.</string>
+    <string name="rds_e_rtplus_title_invalid" formatted="false">O título tem de ser uma parte do RadioText.</string>
+    <string name="rds_e_rtplus_artist_invalid" formatted="false">O artista tem de ser uma parte do RadioText, com 32 caracteres no máximo quando há título.</string>
+    <string name="rds_e_sequence_invalid" formatted="false">A sequência aceita 0A, 1A, 2A, 3A, 10A, 11A, 14A e 15A, no máximo 32. Com um grupo livre desse tipo, também 5A a 9A, 12A e 13A.</string>
+    <string name="rds_e_sequence_needs_0a" formatted="false">Pelo menos dois em cada cinco grupos da sequência têm de ser 0A.</string>
+    <string name="rds_e_alarmWarning" formatted="false">O tipo 31 é o alarme de emergência: os recetores reagem.</string>
+    <string name="rds_i_noPassword" formatted="false">Esta entrada não tem palavra-passe: quem chegar ao porto pode mudar o que está no ar. Indique o único endereço permitido ou mantenha o porto numa rede de confiança.</string>
+    <string name="rds_i_openOn" formatted="false">Estas definições abrem no nó uma entrada sem palavra-passe:</string>
+    <string name="rds_i_anyAddress" formatted="false">qualquer endereço pode ligar</string>
+    <string name="rds_i_nowPlaying" formatted="false">Entrada «a tocar»</string>
+    <string name="rds_i_nowPlayingHint" formatted="false">Uma linha de texto por música, por TCP: artista, tabulação e título, «artista - título» ou só um título. Passa a ser o RadioText.</string>
+    <string name="rds_i_uecp" formatted="false">Entrada UECP</string>
+    <string name="rds_i_uecpHint" formatted="false">Uma parte do protocolo UECP (EBU SPB 490) por TCP. O que entrega prevalece sobre o horário e sobre «a tocar». Não experimentado com outro software UECP.</string>
+    <string name="rds_i_inputOn" formatted="false">Entrada ligada</string>
+    <string name="rds_i_port" formatted="false">Porto TCP</string>
+    <string name="rds_i_allow" formatted="false">Único endereço permitido (IPv4; vazio: qualquer)</string>
+    <string name="rds_i_format" formatted="false">RadioText de cada música</string>
+    <string name="rds_i_rtplus" formatted="false">Marcar título e artista (RadioText Plus)</string>
+    <string name="rds_i_hold" formatted="false">Segundos que dura uma música (0: até à seguinte)</string>
+    <string name="rds_i_uecpPi" formatted="false">Permitir que o UECP mude o PI</string>
+    <string name="rds_i_site" formatted="false">Endereço do local (0: qualquer; até 1023)</string>
+    <string name="rds_i_encoder" formatted="false">Endereço do codificador (0: qualquer; até 63)</string>
+    <string name="rds_i_psn" formatted="false">Número do serviço de programa, além do 0</string>
+    <string name="rds_i_groups" formatted="false">Grupos livres e dados abertos</string>
+    <string name="rds_i_groupsHint" formatted="false">Só um nó com o perfil RDS completo os envia. Valores em hexadecimal. Com uma ordem de grupos própria, só saem os tipos de versão A que lá puser.</string>
+    <string name="rds_i_freeGroup" formatted="false">Grupo livre</string>
+    <string name="rds_i_application" formatted="false">Aplicação de dados abertos</string>
+    <string name="rds_i_groupType" formatted="false">Tipo de grupo</string>
+    <string name="rds_i_bits" formatted="false">Bits livres do bloco B (00 a 1F)</string>
+    <string name="rds_i_blockC" formatted="false">Bloco C</string>
+    <string name="rds_i_blockD" formatted="false">Bloco D</string>
+    <string name="rds_i_aid" formatted="false">Identificação da aplicação (AID)</string>
+    <string name="rds_i_messageBits" formatted="false">Bits de mensagem do grupo 3A</string>
+    <string name="rds_i_timetable" formatted="false">Horário do nó</string>
+    <string name="rds_i_timetableHint" formatted="false">É o próprio nó que o segue. A hora local é UTC mais o desvio das definições do relógio; a hora de verão não é aplicada sozinha. Usa-se a primeira entrada ligada que valha; os campos vazios mantêm o valor da estação.</string>
+    <string name="rds_i_followTimetable" formatted="false">Seguir o horário</string>
+    <string name="rds_i_entry" formatted="false">Entrada</string>
+    <string name="rds_i_entryOn" formatted="false">Entrada ligada</string>
+    <string name="rds_i_days" formatted="false">Dias</string>
+    <string name="rds_i_from" formatted="false">Das</string>
+    <string name="rds_i_to" formatted="false">Às</string>
+    <string name="rds_i_unchanged" formatted="false">Sem alteração</string>
+    <string name="rds_i_yes" formatted="false">Sim</string>
+    <string name="rds_i_no" formatted="false">Não</string>
+    <string name="rds_i_add" formatted="false">Adicionar</string>
+    <string name="rds_i_remove" formatted="false">Remover</string>
+    <string name="rds_i_free_group_invalid" formatted="false">Um grupo livre não é válido: verifique o tipo e os valores hexadecimais. 1A exige não usar código de país nem de idioma; 11A, não usar RadioText Plus.</string>
+    <string name="rds_i_oda_invalid" formatted="false">Uma aplicação de dados abertos não é válida: tipo de grupo permitido, AID diferente de 0000 e quatro algarismos hexadecimais; no máximo 4.</string>
+    <string name="rds_i_slot_invalid" formatted="false">Uma faixa não é válida: pelo menos um dia, horas como 07:30, textos que o RDS tenha e tipo de 0 a 31; no máximo 16.</string>
+    <string name="rds_i_input_port_invalid" formatted="false">Cada porto deve ser de 1 a 65535 e as duas entradas precisam de portos diferentes.</string>
+    <string name="rds_i_input_allow_invalid" formatted="false">O endereço permitido deve ser um IPv4 ou ficar vazio.</string>
+    <string name="rds_i_uecp_address_invalid" formatted="false">Endereços UECP: local de 0 a 1023, codificador de 0 a 63, serviço de programa de 0 a 255.</string>
+    <string name="rds_i_now_playing_invalid" formatted="false">O formato de cada música precisa de 1 a 32 bytes e os segundos de 0 a 86400.</string>
+    <string name="rds_i_file_too_long" formatted="false">As definições excedem os 8192 bytes que um nó lê: retire faixas ou grupos.</string>
+    <string name="rds_a_unverified" formatted="false">Não verificado com nenhum recetor TMC ou de alertas.</string>
+    <string name="rds_a_tmcTitle" formatted="false">Mensagens de trânsito (TMC)</string>
+    <string name="rds_a_tmcOn" formatted="false">Emitir mensagens de trânsito</string>
+    <string name="rds_a_ltn" formatted="false">Número da tabela de localizações (1 a 63)</string>
+    <string name="rds_a_sid" formatted="false">Identificador do serviço (0 a 63)</string>
+    <string name="rds_a_afi" formatted="false">As frequências alternativas levam o mesmo serviço</string>
+    <string name="rds_a_scope" formatted="false">Âmbito (letras de INRU)</string>
+    <string name="rds_a_gap" formatted="false">Outros grupos entre dois grupos TMC</string>
+    <string name="rds_a_repeat" formatted="false">Vezes que cada mensagem é enviada (1 a 3)</string>
+    <string name="rds_a_provider" formatted="false">Nome do fornecedor (até 8)</string>
+    <string name="rds_a_tmcMessages" formatted="false">Mensagens, uma por linha: LOCAL:EVENTO:+EXTENSÃO:DURAÇÃO:DESVIO</string>
+    <string name="rds_a_ewsTitle" formatted="false">Alertas de emergência (EWS)</string>
+    <string name="rds_a_ewsOn" formatted="false">Permitir alertas nestas definições</string>
+    <string name="rds_a_ewsId" formatted="false">Identificação do canal de alertas (3 algarismos hex)</string>
+    <string name="rds_a_maxMin" formatted="false">Duração máxima de um alarme ou teste, em minutos (0: sem limite)</string>
+    <string name="rds_a_ewsMessages" formatted="false">Grupos de aviso 9A, um por linha: BB:CCCC:DDDD</string>
+    <string name="rds_a_server" formatted="false">Interruptores do servidor (ambos desligados de fábrica)</string>
+    <string name="rds_a_allowTmc" formatted="false">O servidor pode enviar mensagens de trânsito</string>
+    <string name="rds_a_allowOperator" formatted="false">Os operadores podem iniciar um alarme ou teste</string>
+    <string name="rds_a_allowEws" formatted="false">O servidor pode enviar alertas de emergência</string>
+    <string name="rds_a_confirm" formatted="false">Confirmo: os recetores reagem a um alarme</string>
+    <string name="rds_a_startTest" formatted="false">Iniciar um teste</string>
+    <string name="rds_a_startAlarm" formatted="false">Iniciar o ALARME DE EMERGÊNCIA</string>
+    <string name="rds_a_alarmOn" formatted="false">ALARME DE EMERGÊNCIA ativo em</string>
+    <string name="rds_a_testOn" formatted="false">Teste de alarme ativo em</string>
+    <string name="rds_a_since" formatted="false">desde</string>
+    <string name="rds_a_by" formatted="false">por</string>
+    <string name="rds_a_endsAt" formatted="false">termina sozinho às</string>
+    <string name="rds_a_noLimit" formatted="false">sem limite de tempo</string>
+    <string name="rds_a_noAnswer" formatted="false">o nó não confirmou</string>
+    <string name="rds_a_end" formatted="false">Terminar agora</string>
+    <string name="rds_a_endAsk" formatted="false">Terminar este alerta?</string>
+    <string name="rds_a_blocked" formatted="false">Há um alerta ativo neste nó: termine-o antes de enviar outras definições.</string>
+    <string name="rds_a_tmcDisabled" formatted="false">As mensagens de trânsito estão desligadas no servidor.</string>
+    <string name="rds_a_ewsDisabled" formatted="false">Os alertas de emergência estão desligados no servidor.</string>
+    <string name="rds_a_invalid" formatted="false">O servidor recusou as definições de trânsito ou de alertas.</string>
+    <string name="rds_a_notSaved" formatted="false">O servidor não aceitou a alteração.</string>
+    <string name="rds_a_tmc_invalid" formatted="false">Definições de trânsito erradas: tabela 1 a 63, serviço 0 a 63, âmbito, intervalo, repetições, fornecedor.</string>
+    <string name="rds_a_tmc_message_invalid" formatted="false">Há uma mensagem de trânsito errada, ou são mais de 16.</string>
+    <string name="rds_a_ews_invalid" formatted="false">Definições de alerta erradas: canal, duração máxima (0 a 1440) ou grupos de aviso.</string>
+    <string name="rds_a_logTitle" formatted="false">Registo de alertas de emergência</string>
+    <string name="rds_a_logEmpty" formatted="false">Nenhum alarme ou teste registado.</string>
+    <string name="rds_a_logNone" formatted="false">Este servidor não tem alertas: atualize o NEXUSWAVE-SERVER.</string>
+    <string name="rds_a_kind" formatted="false">Tipo</string>
+    <string name="rds_a_alarm" formatted="false">Alarme</string>
+    <string name="rds_a_test" formatted="false">Teste</string>
+    <string name="rds_a_start" formatted="false">Início</string>
+    <string name="rds_a_finish" formatted="false">Fim</string>
+    <string name="rds_a_howEnded" formatted="false">Como terminou</string>
+    <string name="rds_a_ended" formatted="false">terminado por uma pessoa</string>
+    <string name="rds_a_expired" formatted="false">atingiu a duração máxima</string>
+    <string name="rds_a_refused" formatted="false">recusado pelo nó</string>
+    <string name="rds_a_replaced" formatted="false">substituído pelo outro tipo</string>
+    <string name="rds_a_ongoing" formatted="false">Ativo</string>
+    <string name="rds_a_node" formatted="false">Nó</string>
+    <string name="rds_a_atNode" formatted="false">o próprio nó</string>
+    <string name="rds_l_profile" formatted="false">Perfil</string>
+    <string name="rds_l_basic" formatted="false">Básico</string>
+    <string name="rds_l_intermediate" formatted="false">Intermédio</string>
+    <string name="rds_l_advanced" formatted="false">Avançado</string>
+    <string name="rds_l_complete" formatted="false">Completo</string>
+    <string name="rds_l_profileHint" formatted="false">Escolhe o que é mostrado. Os valores ocultos são mantidos e enviados; não muda quem pode enviar.</string>
+    <string name="rds_l_kept" formatted="false">definições de perfis superiores são mantidas e serão enviadas</string>
+    <string name="rds_l_presets" formatted="false">Predefinições</string>
+    <string name="rds_l_presetsHint" formatted="false">Definições da estação guardadas com nome neste navegador.</string>
+    <string name="rds_l_name" formatted="false">Nome</string>
+    <string name="rds_l_savePreset" formatted="false">Guardar predefinição</string>
+    <string name="rds_l_load" formatted="false">Carregar</string>
+    <string name="rds_l_remove" formatted="false">Remover</string>
+    <string name="rds_l_add" formatted="false">Adicionar</string>
+    <string name="rds_l_up" formatted="false">Subir</string>
+    <string name="rds_l_presentation" formatted="false">Como o nome é mostrado</string>
+    <string name="rds_l_dynamic" formatted="false">Dinâmico (nomes à vez)</string>
+    <string name="rds_l_word" formatted="false">Palavra a palavra</string>
+    <string name="rds_l_page" formatted="false">Por blocos</string>
+    <string name="rds_l_message" formatted="false">Mensagem</string>
+    <string name="rds_l_seconds" formatted="false">Segundos</string>
+    <string name="rds_l_align" formatted="false">Alinhamento</string>
+    <string name="rds_l_left" formatted="false">Esquerda</string>
+    <string name="rds_l_center" formatted="false">Centro</string>
+    <string name="rds_l_right" formatted="false">Direita</string>
+    <string name="rds_l_cut" formatted="false">Mais de 8 caracteres: é cortado.</string>
+    <string name="rds_l_iec" formatted="false">A IEC 62106 desaconselha um nome de programa variável; alguns reguladores proíbem-no.</string>
+    <string name="rds_l_newEngine" formatted="false">Requer um nó com motor RDS recente; um mais antigo recusa.</string>
+    <string name="rds_l_ps_frame_invalid" formatted="false">Cada nome: até 8 caracteres RDS e 2 a 99 repetições; 1 a 40 nomes.</string>
+    <string name="rds_l_abKeep" formatted="false">Manter a marca A/B quando o RadioText muda</string>
+    <string name="rds_l_unsupported" formatted="false">Ainda não suportado pelo nó</string>
+    <string name="rds_l_levels" formatted="false">Níveis de injeção e desvio de RDS</string>
+    <string name="rds_l_live" formatted="false">Textos em direto de um nó</string>
+    <string name="rds_l_liveHint" formatted="false">O servidor compõe o nome e o RadioText e envia-os quando mudam. Desligado até o ligar. Nunca liga a RF.</string>
+    <string name="rds_l_signInLive" formatted="false">Inicie sessão como administrador ou técnico para editar os textos em direto.</string>
+    <string name="rds_l_node" formatted="false">Nó RDS</string>
+    <string name="rds_l_choose" formatted="false">Escolher</string>
+    <string name="rds_l_enabled" formatted="false">Ligado</string>
+    <string name="rds_l_liveOn" formatted="false">Textos em direto ligados neste nó</string>
+    <string name="rds_l_switches" formatted="false">Partes em uso</string>
+    <string name="rds_l_ps" formatted="false">Nomes (PS) à vez</string>
+    <string name="rds_l_radiotext" formatted="false">RadioText à vez</string>
+    <string name="rds_l_sources" formatted="false">Fontes de dados</string>
+    <string name="rds_l_interrupts" formatted="false">Mensagens por horário</string>
+    <string name="rds_l_slots" formatted="false">Horário por faixas</string>
+    <string name="rds_l_replace" formatted="false">Substituições de texto</string>
+    <string name="rds_l_clock" formatted="false">Marcadores de hora e data</string>
+    <string name="rds_l_frequency" formatted="false">Marcadores de frequência</string>
+    <string name="rds_l_placeholders" formatted="false">Marcadores: {name} {hhmm} {weekday} {wd} {daymonth} {date} {freq} {freq_fm} {fm_freq} {freqfm} {freq_mhz} {artist} {title} {text} {now}.</string>
+    <string name="rds_l_example" formatted="false">Exemplo: nome, hora, dia</string>
+    <string name="rds_l_language" formatted="false">Idioma dos dias e meses</string>
+    <string name="rds_l_freqMhz" formatted="false">Frequência emitida (MHz), escrita por si</string>
+    <string name="rds_l_text" formatted="false">Texto</string>
+    <string name="rds_l_by" formatted="false">Muda por</string>
+    <string name="rds_l_time" formatted="false">Tempo (segundos)</string>
+    <string name="rds_l_count" formatted="false">Emissões (tempo estimado)</string>
+    <string name="rds_l_amount" formatted="false">Segundos ou emissões</string>
+    <string name="rds_l_every" formatted="false">A cada N voltas</string>
+    <string name="rds_l_from" formatted="false">Das</string>
+    <string name="rds_l_to" formatted="false">Às</string>
+    <string name="rds_l_date_from" formatted="false">Data inicial</string>
+    <string name="rds_l_date_to" formatted="false">Data final</string>
+    <string name="rds_l_days" formatted="false">Dias (nenhum: todos)</string>
+    <string name="rds_l_id" formatted="false">Identificador</string>
+    <string name="rds_l_type" formatted="false">Tipo</string>
+    <string name="rds_l_priority" formatted="false">Prioridade (0 primeiro)</string>
+    <string name="rds_l_url" formatted="false">Endereço (HTTPS)</string>
+    <string name="rds_l_topic" formatted="false">Tópico MQTT</string>
+    <string name="rds_l_file" formatted="false">Nome do ficheiro</string>
+    <string name="rds_l_field" formatted="false">Campo (caminho JSON ou XML)</string>
+    <string name="rds_l_ps_template" formatted="false">Modelo do nome</string>
+    <string name="rds_l_rt_template" formatted="false">Modelo do RadioText</string>
+    <string name="rds_l_refresh_s" formatted="false">Ler a cada (s)</string>
+    <string name="rds_l_max_age_s" formatted="false">Válido durante (s)</string>
+    <string name="rds_l_fallback" formatted="false">Texto de reserva</string>
+    <string name="rds_l_blocked" formatted="false">Palavras bloqueadas (separadas por vírgulas)</string>
+    <string name="rds_l_sourceNote" formatted="false">O texto externo é só mostrado, nunca executado. Fontes com palavra-passe não são suportadas; endereços internos exigem autorização do administrador. Uma fonte nunca altera TA, TP ou PTY.</string>
+    <string name="rds_l_test" formatted="false">Testar fonte</string>
+    <string name="rds_l_slotName" formatted="false">Faixa</string>
+    <string name="rds_l_slotPriority" formatted="false">Prioridade (0 primeiro)</string>
+    <string name="rds_l_sourceIds" formatted="false">Fontes em uso (identificadores, separados por vírgulas)</string>
+    <string name="rds_l_pty" formatted="false">Tipo de programa (número, vazio: sem alteração)</string>
+    <string name="rds_l_tp" formatted="false">Programa de trânsito (TP)</string>
+    <string name="rds_l_ta" formatted="false">Anúncio de trânsito (TA)</string>
+    <string name="rds_l_keep" formatted="false">Sem alteração</string>
+    <string name="rds_l_yes" formatted="false">Sim</string>
+    <string name="rds_l_no" formatted="false">Não</string>
+    <string name="rds_l_find" formatted="false">Procurar</string>
+    <string name="rds_l_with" formatted="false">Substituir por</string>
+    <string name="rds_l_text_case" formatted="false">Maiúsculas</string>
+    <string name="rds_l_asIs" formatted="false">Como chega</string>
+    <string name="rds_l_titleCase" formatted="false">Iniciais maiúsculas</string>
+    <string name="rds_l_upper" formatted="false">Tudo maiúsculas</string>
+    <string name="rds_l_delay_s" formatted="false">Atraso de dados novos (s)</string>
+    <string name="rds_l_override" formatted="false">Forçar uma faixa agora, até</string>
+    <string name="rds_l_none" formatted="false">Sem forçar</string>
+    <string name="rds_l_defaultContent" formatted="false">Conteúdo predefinido</string>
+    <string name="rds_l_week" formatted="false">Semana</string>
+    <string name="rds_l_conflict" formatted="false">Faixas sobrepostas com a mesma prioridade (vence a primeira)</string>
+    <string name="rds_l_preview" formatted="false">Pré-visualizar em data e hora</string>
+    <string name="rds_l_show" formatted="false">Ver</string>
+    <string name="rds_l_save" formatted="false">Guardar no nó</string>
+    <string name="rds_l_saved" formatted="false">Guardado.</string>
+    <string name="rds_l_refresh" formatted="false">Atualizar</string>
+    <string name="rds_l_onAir" formatted="false">Agora</string>
+    <string name="rds_l_next" formatted="false">Próxima mudança</string>
+    <string name="rds_l_remaining" formatted="false">Falta ao RadioText</string>
+    <string name="rds_l_clockOff" formatted="false">O relógio do servidor não está certo: os marcadores de hora são omitidos.</string>
+    <string name="rds_l_usesEditor" formatted="false">As definições de base são as do editor acima.</string>
+    <string name="rds_l_failed" formatted="false">O servidor não o aceitou.</string>
+    <string name="rds_x_title" formatted="false">Editor de RDS</string>
+    <string name="rds_x_feature" formatted="false">Editor de RDS</string>
+    <string name="rds_x_rds2" formatted="false">RDS2</string>
+    <string name="rds_x_profile_hint" formatted="false">Escolhe quanto do editor é mostrado. Nada é apagado e nenhuma permissão muda. RDS2 mostra o que o Completo mostra e a parte RDS2; não liga nada.</string>
+    <string name="rds_x_rds2_title" formatted="false">Portadoras adicionais RDS2</string>
+    <string name="rds_x_rds2_off" formatted="false">Desligado. Ainda nenhum nó ou servidor aceita RDS2: aqui não se pode alterar nem enviar nada.</string>
+    <string name="rds_x_presets_hint" formatted="false">Definições da estação guardadas por nome neste telemóvel, por utilizador.</string>
+    <string name="rds_x_new_settings" formatted="false">Limpar o editor</string>
+    <string name="rds_x_file_failed" formatted="false">Não foi possível ler ou escrever o ficheiro.</string>
+    <string name="rds_x_send_question" formatted="false">Enviar estas definições para {node}?</string>
+    <string name="rds_x_test_question" formatted="false">Iniciar um aviso de teste em {node}?</string>
+    <string name="rds_x_alarm_question" formatted="false">Iniciar um ALARME de emergência em {node}? Os recetores atuam.</string>
+    <string name="rds_x_live_question" formatted="false">Guardar estes textos ao vivo em {node}? Enquanto estiverem ligados, o servidor envia-os para o nó.</string>
+    <string name="rds_x_minutes" formatted="false">Minutos a partir de agora</string>
+    <string name="rds_x_until" formatted="false">Até</string>
+    <string name="rds_x_moment" formatted="false">Data e hora (AAAA-MM-DD HH:MM)</string>
+    <string name="rds_x_dial_hint" formatted="false">Toque na banda para adicionar uma frequência; toque numa etiqueta abaixo para a remover.</string>
+    <string name="rds_x_simulated_node" formatted="false">Nada disto foi verificado num recetor.</string>
+    <string name="rds_x_help_title" formatted="false">Editor de RDS</string>
+    <string-array name="rds_pty">
+        <item>Nenhum</item>
+        <item>Notícias</item>
+        <item>Atualidade</item>
+        <item>Informação</item>
+        <item>Desporto</item>
+        <item>Educação</item>
+        <item>Teatro</item>
+        <item>Cultura</item>
+        <item>Ciência</item>
+        <item>Variedades</item>
+        <item>Música pop</item>
+        <item>Música rock</item>
+        <item>Música ligeira</item>
+        <item>Clássica ligeira</item>
+        <item>Música clássica</item>
+        <item>Outra música</item>
+        <item>Meteorologia</item>
+        <item>Economia</item>
+        <item>Programas infantis</item>
+        <item>Sociedade</item>
+        <item>Religião</item>
+        <item>Participação de ouvintes</item>
+        <item>Viagens</item>
+        <item>Lazer</item>
+        <item>Jazz</item>
+        <item>Música country</item>
+        <item>Música nacional</item>
+        <item>Êxitos de sempre</item>
+        <item>Música folk</item>
+        <item>Documentário</item>
+        <item>Teste de alarme</item>
+        <item>Alarme</item>
+    </string-array>
+</resources>

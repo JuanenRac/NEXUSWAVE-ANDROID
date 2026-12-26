@@ -1,0 +1,71 @@
+field pi basic
+field ps basic
+field ps_mode basic static
+field scroll_text intermediate
+field scroll_step intermediate 1
+field scroll_repeat intermediate 2
+field radiotext basic
+field pty basic 0
+field tp basic 0
+field ta basic 0
+field music intermediate 1
+field stereo advanced 1
+field artificial_head advanced 0
+field compressed advanced 0
+field dynamic_pty advanced 0
+field af intermediate
+field clock intermediate 0
+field clock_offset intermediate 0
+field ptyn advanced
+field ecc advanced
+field lic advanced
+field long_ps advanced
+field rtplus_title advanced
+field rtplus_artist advanced
+field sequence advanced
+field rt_ab advanced
+field schedule advanced 0
+field uecp complete 0
+field uecp_port complete 5401
+field uecp_allow complete
+field uecp_pi complete 0
+field uecp_site complete 0
+field uecp_encoder complete 0
+field uecp_psn complete 0
+field now_playing advanced 0
+field now_playing_port advanced 5402
+field now_playing_allow advanced
+field now_playing_format advanced {artist} - {title}
+field now_playing_rtplus advanced 0
+field now_playing_hold advanced 600
+field tmc advanced 0
+field tmc_ltn advanced
+field tmc_sid advanced 0
+field tmc_afi advanced 0
+field tmc_scope advanced N
+field tmc_gap advanced 5
+field tmc_repeat advanced 2
+field tmc_provider advanced
+field ews advanced 0
+field ews_id advanced
+field ews_max_min advanced 30
+network pi
+network ps
+network tp 0
+network ta 0
+network pty 0
+network af
+network map
+slot from
+slot to
+slot on
+slot ps
+slot radiotext
+slot ptyn
+slot long_ps
+slot pty
+slot tp
+slot ta
+slot music
+free_types 1A,1B,5A,5B,6A,6B,7A,7B,8A,8B,9A,9B,11A,11B,12A,12B,13A,13B
+profiles basic,intermediate,advanced,complete,rds2

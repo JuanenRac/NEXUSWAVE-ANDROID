@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of the RDS editor, the same words as in NEXUSWAVE-STUDIO. -->
+<resources>
+    <string name="rds_e_title" formatted="false">RDSエディター</string>
+    <string name="rds_e_show" formatted="false">表示</string>
+    <string name="rds_e_hide" formatted="false">隠す</string>
+    <string name="rds_e_note" formatted="false">エディターは設定を確認してファイルに保存し、指示があればサーバー経由でRDSノードへ送ります。</string>
+    <string name="rds_e_node" formatted="false">RDSノード</string>
+    <string name="rds_e_chooseNode" formatted="false">ノードを選んでください</string>
+    <string name="rds_e_confirmSend" formatted="false">このノードへのこの設定を確認しました</string>
+    <string name="rds_e_sendRds" formatted="false">ノードへ送る</string>
+    <string name="rds_e_sentRds" formatted="false">送りました。ノードの応答は「ノードへの指示」に表示されます。</string>
+    <string name="rds_e_signIn" formatted="false">ノードへ送るには、オペレーター、技術者、管理者のいずれかでサインインしてください。</string>
+    <string name="rds_e_noNodes" formatted="false">まだどのノードも報告していません。</string>
+    <string name="rds_e_pi" formatted="false">番組識別コード（PI、16進数4桁）</string>
+    <string name="rds_e_ps" formatted="false">番組名（PS、8文字まで）</string>
+    <string name="rds_e_ps_mode" formatted="false">番組名の種類</string>
+    <string name="rds_e_static" formatted="false">固定</string>
+    <string name="rds_e_scroll" formatted="false">スクロール</string>
+    <string name="rds_e_scrollNote" formatted="false">RDS規格では番組名は固定の名前とされています。受信機はスクロールする名前を正しく表示できないことがあり、認めていない規制当局もあります。</string>
+    <string name="rds_e_scroll_text" formatted="false">スクロール文字列（64文字まで）</string>
+    <string name="rds_e_scroll_step" formatted="false">1回に進む文字数（1から8）</string>
+    <string name="rds_e_scroll_repeat" formatted="false">各段階の送信回数（2から16）</string>
+    <string name="rds_e_radiotext" formatted="false">ラジオテキスト（64文字まで）</string>
+    <string name="rds_e_pty" formatted="false">番組種別（PTY）</string>
+    <string name="rds_e_tp" formatted="false">交通情報番組（TP）</string>
+    <string name="rds_e_ta" formatted="false">交通情報を放送中（TA）</string>
+    <string name="rds_e_music" formatted="false">音楽（オフ：話）</string>
+    <string name="rds_e_stereo" formatted="false">ステレオ</string>
+    <string name="rds_e_artificial_head" formatted="false">ダミーヘッド</string>
+    <string name="rds_e_compressed" formatted="false">圧縮</string>
+    <string name="rds_e_dynamic_pty" formatted="false">動的な番組種別</string>
+    <string name="rds_e_af" formatted="false">代替周波数（MHz、コンマ区切り）</string>
+    <string name="rds_e_clock" formatted="false">時刻を送る（CT）</string>
+    <string name="rds_e_clock_offset" formatted="false">地方時（UTCからの時間）</string>
+    <string name="rds_e_networks" formatted="false">他のネットワーク（EON）</string>
+    <string name="rds_e_addNetwork" formatted="false">ネットワークを追加</string>
+    <string name="rds_e_remove" formatted="false">削除</string>
+    <string name="rds_e_network" formatted="false">ネットワーク</string>
+    <string name="rds_e_map" formatted="false">対応周波数（自局&gt;他局、コンマ区切り）</string>
+    <string name="rds_e_frames" formatted="false">受信機に送られる名前</string>
+    <string name="rds_e_valid" formatted="false">この設定は送信できます。</string>
+    <string name="rds_e_problems" formatted="false">この設定はまだ使えません:</string>
+    <string name="rds_e_save" formatted="false">ファイルを保存</string>
+    <string name="rds_e_open" formatted="false">ファイルを開く</string>
+    <string name="rds_e_refused" formatted="false">ファイルは次の行で拒否されました:</string>
+    <string name="rds_e_format" formatted="false">読み取れない値があります</string>
+    <string name="rds_e_pi_invalid" formatted="false">PIは16進数4桁で、0で始まらないようにしてください。</string>
+    <string name="rds_e_ps_invalid" formatted="false">番組名が長すぎるか、RDSにない文字があります。</string>
+    <string name="rds_e_scroll_text_invalid" formatted="false">スクロール文字列が空か、長すぎるか、RDSにない文字があります。</string>
+    <string name="rds_e_scroll_step_invalid" formatted="false">進む文字数は1から8にしてください。</string>
+    <string name="rds_e_scroll_repeat_invalid" formatted="false">送信回数は2から16にしてください。</string>
+    <string name="rds_e_radiotext_invalid" formatted="false">ラジオテキストが長すぎるか、RDSにない文字があります。</string>
+    <string name="rds_e_pty_invalid" formatted="false">番組種別は0から31にしてください。</string>
+    <string name="rds_e_af_invalid" formatted="false">代替周波数は87.6から107.9、重複なし、25個までです。</string>
+    <string name="rds_e_clock_offset_invalid" formatted="false">地方時は-12時間から+14時間の範囲にしてください。</string>
+    <string name="rds_e_ta_without_tp" formatted="false">TPなしのTAには、TPを持つ他のネットワークが必要です。</string>
+    <string name="rds_e_eon_too_many" formatted="false">他のネットワークは8個までです。</string>
+    <string name="rds_e_eon_pi_invalid" formatted="false">他のネットワークには、自局と異なる固有の正しいPIが必要です。</string>
+    <string name="rds_e_eon_ps_invalid" formatted="false">他のネットワークの名前が長すぎるか、RDSにない文字があります。</string>
+    <string name="rds_e_eon_pty_invalid" formatted="false">他のネットワークの番組種別は0から31にしてください。</string>
+    <string name="rds_e_eon_ta_without_tp" formatted="false">他のネットワークはTPなしでTAにできません。</string>
+    <string name="rds_e_eon_af_invalid" formatted="false">他のネットワークの周波数は87.6から107.9、重複なし、25個までです。</string>
+    <string name="rds_e_eon_map_invalid" formatted="false">対応周波数は87.6から107.9の4組までです。</string>
+    <string name="rds_e_cardStation" formatted="false">放送局</string>
+    <string name="rds_e_cardText" formatted="false">ラジオテキスト</string>
+    <string name="rds_e_cardPlus" formatted="false">ラジオテキスト・プラス</string>
+    <string name="rds_e_cardCodes" formatted="false">コードと長い名前</string>
+    <string name="rds_e_cardOptions" formatted="false">属性と時刻</string>
+    <string name="rds_e_cardFrequencies" formatted="false">周波数</string>
+    <string name="rds_e_cardSequence" formatted="false">グループの順序</string>
+    <string name="rds_e_ptyn" formatted="false">番組種別名（PTYN、8文字まで）</string>
+    <string name="rds_e_long_ps" formatted="false">長い番組名（32バイトまで）</string>
+    <string name="rds_e_ecc" formatted="false">拡張国コード（ECC）</string>
+    <string name="rds_e_lic" formatted="false">言語コード（LIC）</string>
+    <string name="rds_e_eccHint" formatted="false">16進数2桁。例：スペインはE2。</string>
+    <string name="rds_e_licHint" formatted="false">ETSI TS 101 756 のコード。例：日本語は69。</string>
+    <string name="rds_e_longPsHint" formatted="false">アクセント付き文字や他の文字体系は1バイトを超えます。</string>
+    <string name="rds_e_rtplus_title" formatted="false">放送中の曲名</string>
+    <string name="rds_e_rtplus_artist" formatted="false">放送中のアーティスト</string>
+    <string name="rds_e_plusHint" formatted="false">それぞれラジオテキストの一部である必要があります。</string>
+    <string name="rds_e_sequence" formatted="false">グループ種別の順序（コンマ区切り）</string>
+    <string name="rds_e_sequenceHint" formatted="false">空欄：ノードが決めます。例：0A,2A,0A,11A,3A。5つのうち2つ以上は0Aにしてください。</string>
+    <string name="rds_e_optionalNote" formatted="false">古いエンジンのノードは、番組種別名、コード、長い名前、ラジオテキスト・プラス、順序を使う設定を拒否します。</string>
+    <string name="rds_e_preview" formatted="false">プレビュー</string>
+    <string name="rds_e_previewNote" formatted="false">ここに入力した内容から描いています。受信機の読み取りではなく、何も送信されません。</string>
+    <string name="rds_e_previewName" formatted="false">番組名</string>
+    <string name="rds_e_previewLongName" formatted="false">長い名前</string>
+    <string name="rds_e_previewType" formatted="false">番組種別</string>
+    <string name="rds_e_previewRadiotext" formatted="false">ラジオテキスト</string>
+    <string name="rds_e_previewTitle" formatted="false">曲名</string>
+    <string name="rds_e_previewArtist" formatted="false">アーティスト</string>
+    <string name="rds_e_previewGroups" formatted="false">この設定を運ぶグループ</string>
+    <string name="rds_e_previewAuto" formatted="false">順序はノードが決めます</string>
+    <string name="rds_e_notInSequence" formatted="false">順序に含まれないため、次は送信されません:</string>
+    <string name="rds_e_ptyn_invalid" formatted="false">番組種別名が長すぎるか、RDSにない文字があります。</string>
+    <string name="rds_e_ecc_invalid" formatted="false">拡張国コードは大文字の16進数2桁にしてください。</string>
+    <string name="rds_e_lic_invalid" formatted="false">言語コードは00から7Fの16進数2桁にしてください。</string>
+    <string name="rds_e_long_ps_invalid" formatted="false">長い番組名が32バイトを超えるか、制御文字があります。</string>
+    <string name="rds_e_rtplus_title_invalid" formatted="false">曲名はラジオテキストの一部にしてください。</string>
+    <string name="rds_e_rtplus_artist_invalid" formatted="false">アーティストはラジオテキストの一部で、曲名がある場合は32文字までにしてください。</string>
+    <string name="rds_e_sequence_invalid" formatted="false">順序に使えるのは0A、1A、2A、3A、10A、11A、14A、15Aで、32個までです。 その種類のフリーグループがあれば、5A〜9A、12A、13A も使えます。</string>
+    <string name="rds_e_sequence_needs_0a" formatted="false">順序のグループは5つのうち2つ以上を0Aにしてください。</string>
+    <string name="rds_e_alarmWarning" formatted="false">種別31は緊急警報です。受信機が反応します。</string>
+    <string name="rds_i_noPassword" formatted="false">この入力にはパスワードがありません。ポートに届く人は誰でも放送内容を変えられます。許可するアドレスを一つ指定するか、ポートを信頼できるネットワーク内に置いてください。</string>
+    <string name="rds_i_openOn" formatted="false">この設定はノードにパスワードなしの入力を開きます：</string>
+    <string name="rds_i_anyAddress" formatted="false">どのアドレスからでも接続できます</string>
+    <string name="rds_i_nowPlaying" formatted="false">再生中の曲の入力</string>
+    <string name="rds_i_nowPlayingHint" formatted="false">曲ごとに 1 行を TCP で送ります：アーティスト・タブ・曲名、「アーティスト - 曲名」、または曲名のみ。RadioText になります。</string>
+    <string name="rds_i_uecp" formatted="false">UECP 入力</string>
+    <string name="rds_i_uecpHint" formatted="false">UECP プロトコル（EBU SPB 490）の一部を TCP で使います。時間表と再生中の曲より優先されます。他の UECP ソフトとは未確認です。</string>
+    <string name="rds_i_inputOn" formatted="false">入力を有効にする</string>
+    <string name="rds_i_port" formatted="false">TCP ポート</string>
+    <string name="rds_i_allow" formatted="false">許可するアドレス（IPv4、空欄はすべて）</string>
+    <string name="rds_i_format" formatted="false">曲の RadioText の形式</string>
+    <string name="rds_i_rtplus" formatted="false">曲名とアーティストにタグを付ける（RadioText Plus）</string>
+    <string name="rds_i_hold" formatted="false">曲を表示する秒数（0 は次の曲まで）</string>
+    <string name="rds_i_uecpPi" formatted="false">UECP による PI の変更を許可</string>
+    <string name="rds_i_site" formatted="false">サイトアドレス（0 はすべて、最大 1023）</string>
+    <string name="rds_i_encoder" formatted="false">エンコーダーアドレス（0 はすべて、最大 63）</string>
+    <string name="rds_i_psn" formatted="false">プログラムサービス番号（0 以外）</string>
+    <string name="rds_i_groups" formatted="false">フリーグループとオープンデータ</string>
+    <string name="rds_i_groupsHint" formatted="false">完全な RDS プロファイルのノードだけが送信します。値は 16 進です。独自の順序を指定すると、その中の A 版タイプだけが送られます。</string>
+    <string name="rds_i_freeGroup" formatted="false">フリーグループ</string>
+    <string name="rds_i_application" formatted="false">オープンデータアプリ</string>
+    <string name="rds_i_groupType" formatted="false">グループタイプ</string>
+    <string name="rds_i_bits" formatted="false">ブロック B の空きビット（00〜1F）</string>
+    <string name="rds_i_blockC" formatted="false">ブロック C</string>
+    <string name="rds_i_blockD" formatted="false">ブロック D</string>
+    <string name="rds_i_aid" formatted="false">アプリ識別子（AID）</string>
+    <string name="rds_i_messageBits" formatted="false">グループ 3A のメッセージビット</string>
+    <string name="rds_i_timetable" formatted="false">ノードの時間表</string>
+    <string name="rds_i_timetableHint" formatted="false">ノード自身が実行します。現地時刻は UTC に時計設定の時差を加えたもので、夏時間は自動適用されません。有効で条件に合う最初の項目が使われ、空欄は局の値のままです。</string>
+    <string name="rds_i_followTimetable" formatted="false">時間表に従う</string>
+    <string name="rds_i_entry" formatted="false">項目</string>
+    <string name="rds_i_entryOn" formatted="false">項目を有効にする</string>
+    <string name="rds_i_days" formatted="false">曜日</string>
+    <string name="rds_i_from" formatted="false">開始</string>
+    <string name="rds_i_to" formatted="false">終了</string>
+    <string name="rds_i_unchanged" formatted="false">変更なし</string>
+    <string name="rds_i_yes" formatted="false">はい</string>
+    <string name="rds_i_no" formatted="false">いいえ</string>
+    <string name="rds_i_add" formatted="false">追加</string>
+    <string name="rds_i_remove" formatted="false">削除</string>
+    <string name="rds_i_free_group_invalid" formatted="false">フリーグループが無効です。タイプと 16 進値を確認してください。1A は国・言語コードなし、11A は RadioText Plus なしの場合のみです。</string>
+    <string name="rds_i_oda_invalid" formatted="false">オープンデータアプリが無効です。使用可能なグループ、0000 以外の AID、各 4 桁の 16 進数、最大 4 件です。</string>
+    <string name="rds_i_slot_invalid" formatted="false">時間表の項目が無効です。曜日を 1 つ以上、時刻は 07:30 形式、RDS で使える文字、タイプは 0〜31、最大 16 件です。</string>
+    <string name="rds_i_input_port_invalid" formatted="false">ポートは 1〜65535 で、2 つの入力は別の番号にしてください。</string>
+    <string name="rds_i_input_allow_invalid" formatted="false">許可するアドレスは IPv4 か空欄にしてください。</string>
+    <string name="rds_i_uecp_address_invalid" formatted="false">UECP アドレス：サイト 0〜1023、エンコーダー 0〜63、番組サービス 0〜255。</string>
+    <string name="rds_i_now_playing_invalid" formatted="false">曲の形式は 1〜32 バイト、秒数は 0〜86400 です。</string>
+    <string name="rds_i_file_too_long" formatted="false">設定がノードが読める 8192 バイトを超えています。項目やグループを削除してください。</string>
+    <string name="rds_a_unverified" formatted="false">TMC や警報の受信機では検証していません。</string>
+    <string name="rds_a_tmcTitle" formatted="false">交通情報 (TMC)</string>
+    <string name="rds_a_tmcOn" formatted="false">交通情報を送信する</string>
+    <string name="rds_a_ltn" formatted="false">位置テーブル番号 (1～63)</string>
+    <string name="rds_a_sid" formatted="false">サービス識別子 (0～63)</string>
+    <string name="rds_a_afi" formatted="false">代替周波数でも同じサービスを送信</string>
+    <string name="rds_a_scope" formatted="false">範囲 (INRU の文字)</string>
+    <string name="rds_a_gap" formatted="false">TMC グループ間の他グループ数</string>
+    <string name="rds_a_repeat" formatted="false">各メッセージの送信回数 (1～3)</string>
+    <string name="rds_a_provider" formatted="false">事業者名 (8 文字まで)</string>
+    <string name="rds_a_tmcMessages" formatted="false">メッセージ (1 行に 1 件): 地点:事象:+範囲:継続:迂回</string>
+    <string name="rds_a_ewsTitle" formatted="false">緊急警報 (EWS)</string>
+    <string name="rds_a_ewsOn" formatted="false">この設定で警報を許可する</string>
+    <string name="rds_a_ewsId" formatted="false">警報チャンネル識別 (16 進 3 桁)</string>
+    <string name="rds_a_maxMin" formatted="false">警報・テストの最長時間 (分、0 は無制限)</string>
+    <string name="rds_a_ewsMessages" formatted="false">警報グループ 9A (1 行に 1 件): BB:CCCC:DDDD</string>
+    <string name="rds_a_server" formatted="false">サーバーのスイッチ (出荷時はどちらもオフ)</string>
+    <string name="rds_a_allowTmc" formatted="false">サーバーによる交通情報の送信を許可</string>
+    <string name="rds_a_allowOperator" formatted="false">オペレーターによる警報・試験の開始を許可</string>
+    <string name="rds_a_allowEws" formatted="false">サーバーによる緊急警報の送信を許可</string>
+    <string name="rds_a_confirm" formatted="false">確認します：受信機は警報に反応します</string>
+    <string name="rds_a_startTest" formatted="false">テストを開始</string>
+    <string name="rds_a_startAlarm" formatted="false">緊急警報を開始</string>
+    <string name="rds_a_alarmOn" formatted="false">緊急警報発令中：</string>
+    <string name="rds_a_testOn" formatted="false">警報テスト中：</string>
+    <string name="rds_a_since" formatted="false">開始</string>
+    <string name="rds_a_by" formatted="false">実行者</string>
+    <string name="rds_a_endsAt" formatted="false">自動終了</string>
+    <string name="rds_a_noLimit" formatted="false">時間制限なし</string>
+    <string name="rds_a_noAnswer" formatted="false">ノードは未確認です</string>
+    <string name="rds_a_end" formatted="false">今すぐ終了</string>
+    <string name="rds_a_endAsk" formatted="false">この警報を終了しますか？</string>
+    <string name="rds_a_blocked" formatted="false">このノードで警報中です。終了してから他の設定を送信してください。</string>
+    <string name="rds_a_tmcDisabled" formatted="false">サーバーで交通情報が無効です。</string>
+    <string name="rds_a_ewsDisabled" formatted="false">サーバーで緊急警報が無効です。</string>
+    <string name="rds_a_invalid" formatted="false">サーバーが交通情報または警報の設定を拒否しました。</string>
+    <string name="rds_a_notSaved" formatted="false">サーバーが変更を受け付けませんでした。</string>
+    <string name="rds_a_tmc_invalid" formatted="false">交通情報の設定が不正です：テーブル 1～63、サービス 0～63、範囲、間隔、回数、事業者名。</string>
+    <string name="rds_a_tmc_message_invalid" formatted="false">交通情報メッセージが不正か、16 件を超えています。</string>
+    <string name="rds_a_ews_invalid" formatted="false">警報設定が不正です：チャンネル、最長時間 (0～1440)、警報グループ。</string>
+    <string name="rds_a_logTitle" formatted="false">緊急警報ログ</string>
+    <string name="rds_a_logEmpty" formatted="false">警報やテストの記録はありません。</string>
+    <string name="rds_a_logNone" formatted="false">このサーバーは警報に対応していません。NEXUSWAVE-SERVER を更新してください。</string>
+    <string name="rds_a_kind" formatted="false">種類</string>
+    <string name="rds_a_alarm" formatted="false">警報</string>
+    <string name="rds_a_test" formatted="false">テスト</string>
+    <string name="rds_a_start" formatted="false">開始</string>
+    <string name="rds_a_finish" formatted="false">終了</string>
+    <string name="rds_a_howEnded" formatted="false">終了理由</string>
+    <string name="rds_a_ended" formatted="false">手動で終了</string>
+    <string name="rds_a_expired" formatted="false">時間切れ</string>
+    <string name="rds_a_refused" formatted="false">ノードが拒否</string>
+    <string name="rds_a_replaced" formatted="false">別の種類に置換</string>
+    <string name="rds_a_ongoing" formatted="false">実行中</string>
+    <string name="rds_a_node" formatted="false">ノード</string>
+    <string name="rds_a_atNode" formatted="false">ノード自体</string>
+    <string name="rds_l_profile" formatted="false">プロファイル</string>
+    <string name="rds_l_basic" formatted="false">基本</string>
+    <string name="rds_l_intermediate" formatted="false">中級</string>
+    <string name="rds_l_advanced" formatted="false">上級</string>
+    <string name="rds_l_complete" formatted="false">完全</string>
+    <string name="rds_l_profileHint" formatted="false">表示する項目を選びます。隠れた値は保持され送信されます。送信権限は変わりません。</string>
+    <string name="rds_l_kept" formatted="false">件の上位プロファイルの設定は保持され、送信されます</string>
+    <string name="rds_l_presets" formatted="false">プリセット</string>
+    <string name="rds_l_presetsHint" formatted="false">このブラウザーに名前を付けて保存する局の設定。</string>
+    <string name="rds_l_name" formatted="false">名前</string>
+    <string name="rds_l_savePreset" formatted="false">プリセットを保存</string>
+    <string name="rds_l_load" formatted="false">読み込む</string>
+    <string name="rds_l_remove" formatted="false">削除</string>
+    <string name="rds_l_add" formatted="false">追加</string>
+    <string name="rds_l_up" formatted="false">上へ</string>
+    <string name="rds_l_presentation" formatted="false">名称の表示方法</string>
+    <string name="rds_l_dynamic" formatted="false">ダイナミック（順番に表示）</string>
+    <string name="rds_l_word" formatted="false">単語ごと</string>
+    <string name="rds_l_page" formatted="false">ブロック</string>
+    <string name="rds_l_message" formatted="false">メッセージ</string>
+    <string name="rds_l_seconds" formatted="false">秒</string>
+    <string name="rds_l_align" formatted="false">配置</string>
+    <string name="rds_l_left" formatted="false">左</string>
+    <string name="rds_l_center" formatted="false">中央</string>
+    <string name="rds_l_right" formatted="false">右</string>
+    <string name="rds_l_cut" formatted="false">8 文字を超える分は切り捨てられます。</string>
+    <string name="rds_l_iec" formatted="false">IEC 62106 は番組名の変化を推奨していません。禁止する地域もあります。</string>
+    <string name="rds_l_newEngine" formatted="false">新しい RDS エンジンのノードが必要です。古いノードは拒否します。</string>
+    <string name="rds_l_ps_frame_invalid" formatted="false">各名称は RDS 文字で 8 文字以内、繰り返し 2〜99、名称は 1〜40 個です。</string>
+    <string name="rds_l_abKeep" formatted="false">RadioText 変更時に A/B フラグを保持</string>
+    <string name="rds_l_unsupported" formatted="false">ノードは未対応です</string>
+    <string name="rds_l_levels" formatted="false">RDS の注入レベルと偏移</string>
+    <string name="rds_l_live" formatted="false">ノードのライブテキスト</string>
+    <string name="rds_l_liveHint" formatted="false">サーバーが名称と RadioText を組み立て、変化時に送信します。有効にするまで停止。RF を入れることはありません。</string>
+    <string name="rds_l_signInLive" formatted="false">編集には管理者または技術者でサインインしてください。</string>
+    <string name="rds_l_node" formatted="false">RDS ノード</string>
+    <string name="rds_l_choose" formatted="false">選択</string>
+    <string name="rds_l_enabled" formatted="false">有効</string>
+    <string name="rds_l_liveOn" formatted="false">このノードでライブテキストを有効にする</string>
+    <string name="rds_l_switches" formatted="false">使用する機能</string>
+    <string name="rds_l_ps" formatted="false">名称（PS）の順次表示</string>
+    <string name="rds_l_radiotext" formatted="false">RadioText の順次表示</string>
+    <string name="rds_l_sources" formatted="false">データソース</string>
+    <string name="rds_l_interrupts" formatted="false">時刻指定メッセージ</string>
+    <string name="rds_l_slots" formatted="false">時間帯スケジュール</string>
+    <string name="rds_l_replace" formatted="false">文字の置換</string>
+    <string name="rds_l_clock" formatted="false">時刻と日付の差し込み</string>
+    <string name="rds_l_frequency" formatted="false">周波数の差し込み</string>
+    <string name="rds_l_placeholders" formatted="false">差し込み: {name} {hhmm} {weekday} {wd} {daymonth} {date} {freq} {freq_fm} {fm_freq} {freqfm} {freq_mhz} {artist} {title} {text} {now}</string>
+    <string name="rds_l_example" formatted="false">例: 名称・時刻・曜日</string>
+    <string name="rds_l_language" formatted="false">曜日と月の言語</string>
+    <string name="rds_l_freqMhz" formatted="false">送信周波数 (MHz)、手入力</string>
+    <string name="rds_l_text" formatted="false">テキスト</string>
+    <string name="rds_l_by" formatted="false">切替基準</string>
+    <string name="rds_l_time" formatted="false">時間（秒）</string>
+    <string name="rds_l_count" formatted="false">送信回数（時間は推定）</string>
+    <string name="rds_l_amount" formatted="false">秒数または回数</string>
+    <string name="rds_l_every" formatted="false">N 周に 1 回</string>
+    <string name="rds_l_from" formatted="false">開始</string>
+    <string name="rds_l_to" formatted="false">終了</string>
+    <string name="rds_l_date_from" formatted="false">開始日</string>
+    <string name="rds_l_date_to" formatted="false">終了日</string>
+    <string name="rds_l_days" formatted="false">曜日（未選択は毎日）</string>
+    <string name="rds_l_id" formatted="false">識別子</string>
+    <string name="rds_l_type" formatted="false">種類</string>
+    <string name="rds_l_priority" formatted="false">優先度（0 が最優先）</string>
+    <string name="rds_l_url" formatted="false">アドレス (HTTPS)</string>
+    <string name="rds_l_topic" formatted="false">MQTT トピック</string>
+    <string name="rds_l_file" formatted="false">ファイル名</string>
+    <string name="rds_l_field" formatted="false">フィールド（JSON/XML パス）</string>
+    <string name="rds_l_ps_template" formatted="false">名称テンプレート</string>
+    <string name="rds_l_rt_template" formatted="false">RadioText テンプレート</string>
+    <string name="rds_l_refresh_s" formatted="false">読込間隔（秒）</string>
+    <string name="rds_l_max_age_s" formatted="false">有効時間（秒）</string>
+    <string name="rds_l_fallback" formatted="false">代替テキスト</string>
+    <string name="rds_l_blocked" formatted="false">禁止語（カンマ区切り）</string>
+    <string name="rds_l_sourceNote" formatted="false">外部の文字は表示するだけで実行しません。パスワードが必要なソースは未対応です。内部ネットワークのアドレスは管理者の許可が必要です。ソースが TA・TP・PTY を変えることはありません。</string>
+    <string name="rds_l_test" formatted="false">ソースをテスト</string>
+    <string name="rds_l_slotName" formatted="false">時間帯</string>
+    <string name="rds_l_slotPriority" formatted="false">優先度（0 が最優先）</string>
+    <string name="rds_l_sourceIds" formatted="false">使用するソース（識別子、カンマ区切り）</string>
+    <string name="rds_l_pty" formatted="false">番組タイプ（番号、空欄は変更なし）</string>
+    <string name="rds_l_tp" formatted="false">交通番組 (TP)</string>
+    <string name="rds_l_ta" formatted="false">交通情報放送中 (TA)</string>
+    <string name="rds_l_keep" formatted="false">変更なし</string>
+    <string name="rds_l_yes" formatted="false">はい</string>
+    <string name="rds_l_no" formatted="false">いいえ</string>
+    <string name="rds_l_find" formatted="false">検索</string>
+    <string name="rds_l_with" formatted="false">置換後</string>
+    <string name="rds_l_text_case" formatted="false">大文字小文字</string>
+    <string name="rds_l_asIs" formatted="false">受信のまま</string>
+    <string name="rds_l_titleCase" formatted="false">単語の先頭を大文字</string>
+    <string name="rds_l_upper" formatted="false">すべて大文字</string>
+    <string name="rds_l_delay_s" formatted="false">新データの遅延（秒）</string>
+    <string name="rds_l_override" formatted="false">今すぐ時間帯を指定（終了時刻まで）</string>
+    <string name="rds_l_none" formatted="false">指定なし</string>
+    <string name="rds_l_defaultContent" formatted="false">既定の内容</string>
+    <string name="rds_l_week" formatted="false">週間</string>
+    <string name="rds_l_conflict" formatted="false">同じ優先度で重なる時間帯（先のものが優先）</string>
+    <string name="rds_l_preview" formatted="false">日時を指定してプレビュー</string>
+    <string name="rds_l_show" formatted="false">表示</string>
+    <string name="rds_l_save" formatted="false">ノードに保存</string>
+    <string name="rds_l_saved" formatted="false">保存しました。</string>
+    <string name="rds_l_refresh" formatted="false">更新</string>
+    <string name="rds_l_onAir" formatted="false">現在</string>
+    <string name="rds_l_next" formatted="false">次の切替</string>
+    <string name="rds_l_remaining" formatted="false">RadioText の残り時間</string>
+    <string name="rds_l_clockOff" formatted="false">サーバーの時計が未設定のため、時刻の差し込みは省略されます。</string>
+    <string name="rds_l_usesEditor" formatted="false">基本設定は上のエディターの内容です。</string>
+    <string name="rds_l_failed" formatted="false">サーバーが受け付けませんでした。</string>
+    <string name="rds_x_title" formatted="false">RDS エディター</string>
+    <string name="rds_x_feature" formatted="false">RDS エディター</string>
+    <string name="rds_x_rds2" formatted="false">RDS2</string>
+    <string name="rds_x_profile_hint" formatted="false">エディターの表示範囲を選びます。何も削除せず、権限も変わりません。RDS2は「完全」の内容とRDS2の部分を表示します。何も有効にはなりません。</string>
+    <string name="rds_x_rds2_title" formatted="false">RDS2追加キャリア</string>
+    <string name="rds_x_rds2_off" formatted="false">オフです。RDS2 に対応するノードやサーバーはまだないため、ここでは何も変更も送信もできません。</string>
+    <string name="rds_x_presets_hint" formatted="false">局の設定を名前を付けてこの電話にユーザーごとに保存します。</string>
+    <string name="rds_x_new_settings" formatted="false">エディターを消去</string>
+    <string name="rds_x_file_failed" formatted="false">ファイルを読み書きできませんでした。</string>
+    <string name="rds_x_send_question" formatted="false">これらの設定を {node} に送信しますか？</string>
+    <string name="rds_x_test_question" formatted="false">{node} でテスト警報を開始しますか？</string>
+    <string name="rds_x_alarm_question" formatted="false">{node} で緊急警報を開始しますか？受信機が反応します。</string>
+    <string name="rds_x_live_question" formatted="false">このライブテキストを {node} に保存しますか？有効な間はサーバーがノードに送信します。</string>
+    <string name="rds_x_minutes" formatted="false">今からの分数</string>
+    <string name="rds_x_until" formatted="false">終了時刻</string>
+    <string name="rds_x_moment" formatted="false">日時 (YYYY-MM-DD HH:MM)</string>
+    <string name="rds_x_dial_hint" formatted="false">帯域に触れると周波数を追加し、下の印に触れると削除します。</string>
+    <string name="rds_x_simulated_node" formatted="false">受信機では一切確認していません。</string>
+    <string name="rds_x_help_title" formatted="false">RDS エディター</string>
+    <string-array name="rds_pty">
+        <item>指定なし</item>
+        <item>ニュース</item>
+        <item>時事</item>
+        <item>情報</item>
+        <item>スポーツ</item>
+        <item>教育</item>
+        <item>ドラマ</item>
+        <item>文化</item>
+        <item>科学</item>
+        <item>バラエティ</item>
+        <item>ポップス</item>
+        <item>ロック</item>
+        <item>イージーリスニング</item>
+        <item>軽クラシック</item>
+        <item>クラシック</item>
+        <item>その他の音楽</item>
+        <item>天気</item>
+        <item>経済</item>
+        <item>子ども向け</item>
+        <item>社会</item>
+        <item>宗教</item>
+        <item>聴取者参加</item>
+        <item>旅行</item>
+        <item>レジャー</item>
+        <item>ジャズ</item>
+        <item>カントリー</item>
+        <item>国民音楽</item>
+        <item>懐かしの音楽</item>
+        <item>フォーク</item>
+        <item>ドキュメンタリー</item>
+        <item>警報テスト</item>
+        <item>緊急警報</item>
+    </string-array>
+</resources>
