@@ -42,10 +42,10 @@ L'application pour téléphone et tablette pour superviser et exploiter le syst�
 ## Captures d'écran
 
 <p align="center">
-  <img src="docs/screenshots/android-app.png" alt="L'application dans un émulateur, pas sur un appareil réel. C'est un premier écran sans données." width="35%">
+  <img src="docs/screenshots/android-app.png" alt="La page d'état de l'application dans un émulateur, avec des mesures inventées ; ni un vrai téléphone ni un serveur." width="35%">
 </p>
 
-<p align="center"><em>L'application dans un émulateur, pas sur un appareil réel. C'est un premier écran sans données.</em></p>
+<p align="center"><em>La page d'état de l'application dans un émulateur, avec des mesures inventées ; ni un vrai téléphone ni un serveur.</em></p>
 
 ## État du projet
 
@@ -117,6 +117,7 @@ python tools/nexuswave_project_tool.py build-test .
 * **[NEXUSWAVE-UI](https://github.com/JuanenRac/NEXUSWAVE-UI)** - Composants web partagés et règles de design
 * **[NEXUSWAVE-STUDIO](https://github.com/JuanenRac/NEXUSWAVE-STUDIO)** - Console web de NEXUSWAVE
 * **[NEXUSWAVE-HMI-LOCAL](https://github.com/JuanenRac/NEXUSWAVE-HMI-LOCAL)** - Écran tactile local d'exploitation
+* **[NEXUSWAVE-HMI-NETWORK](https://github.com/JuanenRac/NEXUSWAVE-HMI-NETWORK)** - Un panneau autonome pour l'établi ou le mur : un écran tactile ESP32-P4 de 10,1 pouces qui fonctionne seul et joint le serveur par Ethernet ou Wi-Fi
 * **[NEXUSWAVE-HARDWARE](https://github.com/JuanenRac/NEXUSWAVE-HARDWARE)** - Électronique, mécanique et chaîne MPX analogique
 * **[NEXUSWAVE-TOOLS](https://github.com/JuanenRac/NEXUSWAVE-TOOLS)** - Utilitaires de test, de diagnostic et de maintenance
 * **[NEXUSWAVE-UPDATER](https://github.com/JuanenRac/NEXUSWAVE-UPDATER)** - Installe et met à jour NEXUSWAVE sur un ordinateur

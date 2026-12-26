@@ -42,10 +42,10 @@ The phone and tablet app to watch and operate the system through the server, wit
 ## Screenshots
 
 <p align="center">
-  <img src="docs/screenshots/android-app.png" alt="The app running on an emulator, not on a real device. It is a first screen with no data." width="35%">
+  <img src="docs/screenshots/android-app.png" alt="The status page of the app on an emulator, with made-up readings; not a real phone and not a server." width="35%">
 </p>
 
-<p align="center"><em>The app running on an emulator, not on a real device. It is a first screen with no data.</em></p>
+<p align="center"><em>The status page of the app on an emulator, with made-up readings; not a real phone and not a server.</em></p>
 
 ## Project status
 
@@ -117,6 +117,7 @@ python tools/nexuswave_project_tool.py build-test .
 * **[NEXUSWAVE-UI](https://github.com/JuanenRac/NEXUSWAVE-UI)** - Shared web components and design rules
 * **[NEXUSWAVE-STUDIO](https://github.com/JuanenRac/NEXUSWAVE-STUDIO)** - Web console of NEXUSWAVE
 * **[NEXUSWAVE-HMI-LOCAL](https://github.com/JuanenRac/NEXUSWAVE-HMI-LOCAL)** - Local touch screen of operation
+* **[NEXUSWAVE-HMI-NETWORK](https://github.com/JuanenRac/NEXUSWAVE-HMI-NETWORK)** - A panel of its own for the bench or the wall: a 10.1 inch ESP32-P4 touch screen that works on its own and reaches the server over Ethernet or Wi-Fi
 * **[NEXUSWAVE-HARDWARE](https://github.com/JuanenRac/NEXUSWAVE-HARDWARE)** - Electronics, mechanics and analog MPX chain
 * **[NEXUSWAVE-TOOLS](https://github.com/JuanenRac/NEXUSWAVE-TOOLS)** - Test, diagnosis and maintenance utilities
 * **[NEXUSWAVE-UPDATER](https://github.com/JuanenRac/NEXUSWAVE-UPDATER)** - Installs and updates NEXUSWAVE on a computer

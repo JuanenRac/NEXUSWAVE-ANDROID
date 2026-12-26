@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- The picture of the README is the status page of the app as it is now, on an emulator with made-up readings.
 - The notice of simulated data is one amber S in the top bar, on every page and only with simulated data; holding it says the words.
 - Project manifest: maturity `functional` and evidence `simulator`, shown by the README files and the banner. Tried with automated tests and simulation, not on real hardware.
 - The check that starts the release APK in an emulator gives up after a limit of time when the device stops answering.
