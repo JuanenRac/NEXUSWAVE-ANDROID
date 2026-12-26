@@ -136,7 +136,9 @@ class RdsTest {
         editor.present(Presentation.WORD, "HOLA MUNDO", 3, Alignment8.CENTER)
         assertEquals(listOf("  HOLA", " MUNDO"), editor.form.frames.map { it.text })
         assertEquals("frames", editor.form["ps_mode"])
-        assertEquals(Presentation.WORD, presentationOf(editor.form))
+        assertEquals(Presentation.WORD, editor.presentation)
+        // Read back from a file, two words that do not fit in one name are taken as a page, as the Studio does.
+        assertEquals(Presentation.PAGE, presentationOf(editor.form))
         editor.node = "tx-1"
         editor.leaveServer()
         assertEquals("", editor.node)
