@@ -52,6 +52,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import es.electrohobby3d.nexuswave.model.SIMULATED_TAG
 import es.electrohobby3d.nexuswave.model.Tone
 
 /** The theme that is painted, for the colours of "normal", "check" and "alarm". */
