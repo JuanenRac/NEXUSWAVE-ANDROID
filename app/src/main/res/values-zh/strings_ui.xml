@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of the cards, tiles and diagrams. -->
+<resources>
+    <string name="state_ok">正常</string>
+    <string name="state_warn">需检查</string>
+    <string name="state_alarm">告警</string>
+    <string name="state_unknown">无数据</string>
+    <string name="node_up">在线</string>
+    <string name="node_down">离线</string>
+    <string name="tile_nodes">在线节点</string>
+    <string name="tile_alarms">待确认告警</string>
+    <string name="tile_audio">音频节点</string>
+    <string name="tile_chains">链路</string>
+    <string name="signal_chain">信号链</string>
+    <string name="stage_audio">音频</string>
+    <string name="stage_tx">发射机</string>
+    <string name="stage_unknown">未上报</string>
+    <string name="stage_tx_note">服务器不上报发射机状态。</string>
+    <string name="details">打开页面</string>
+    <string name="output">输出</string>
+    <string name="chain_selected">已选择</string>
+    <string name="trend_title">打开本页以来的电平</string>
+    <string name="chart_touch">触摸图表读取数值</string>
+    <string name="last_value">最新</string>
+    <string name="sections_menu">全部功能</string>
+    <string name="bar_audio">音频</string>
+    <string name="bar_chains">链路</string>
+</resources>

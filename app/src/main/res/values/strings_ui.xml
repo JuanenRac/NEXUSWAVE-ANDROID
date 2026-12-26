@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of the cards, tiles and diagrams. -->
+<resources>
+    <string name="state_ok">Normal</string>
+    <string name="state_warn">Check</string>
+    <string name="state_alarm">Alarm</string>
+    <string name="state_unknown">No data</string>
+    <string name="node_up">online</string>
+    <string name="node_down">offline</string>
+    <string name="tile_nodes">Nodes online</string>
+    <string name="tile_alarms">Alarms to acknowledge</string>
+    <string name="tile_audio">Audio nodes</string>
+    <string name="tile_chains">Chains</string>
+    <string name="signal_chain">Signal chain</string>
+    <string name="stage_audio">Audio</string>
+    <string name="stage_rds" translatable="false">RDS</string>
+    <string name="stage_mpx" translatable="false">MPX</string>
+    <string name="stage_tx">Transmitter</string>
+    <string name="stage_unknown">Not reported</string>
+    <string name="stage_tx_note">The server does not report the state of the transmitter.</string>
+    <string name="details">Open the page</string>
+    <string name="output">Output</string>
+    <string name="chain_selected">Selected</string>
+    <string name="trend_title">Level since this page was opened</string>
+    <string name="chart_touch">Touch the chart to read a value</string>
+    <string name="chart_at" translatable="false">%1$s: %2$s</string>
+    <string name="last_value">Latest</string>
+    <string name="sections_menu">All sections</string>
+    <string name="bar_audio">Audio</string>
+    <string name="bar_chains">Chains</string>
+</resources>

@@ -1,0 +1,31 @@
+# Screens
+
+What each screen of the app shows and how it behaves. Nothing here has been tried on a phone or against real equipment.
+
+## Common rules
+
+- A state is told by an icon, a word and a colour, never by colour alone: normal, check, alarm or no data.
+- Readings are drawn only while the answer of the server is current. Old readings, a locked server or a missing route give an empty state that says why.
+- Simulated readings carry the "Simulated data" mark wherever they appear.
+- Nothing is computed to fill a gap: what a node does not report is shown as not reported or left out.
+
+## Screens
+
+| Screen | What it shows | What can be touched |
+|---|---|---|
+| Status | The link, figures of nodes, alarms, audio nodes and chains, the signal chain of a node, the nodes and a button for every section | The figures open their pages; each stage of the chain opens its detail |
+| Alarms | One card for each active alarm with its severity, action, reading and time; the latest changes | Acknowledge, for the roles that may |
+| Audio and RDS | For each node the signal chain, segmented level meters with the held peak, dials for deviation, pilot and RDS, the level read since the page was opened, and network paths A and B | Each stage and each network node opens its detail |
+| Main and backup chain | The two legs, which one is selected and reaches the output, reasons and latest events | Each leg opens its reasons; select, return to automatic and unlock, for the roles that may |
+| Orders | A card for each node with a button for each order | Every order asks to be confirmed; starting a transmitter needs its own box |
+| History | An area chart for each reading with the lowest and highest of each span | Touching or dragging over a chart says the reading of that moment |
+| Emission log | What was on air, warnings and silences; server switches | Switches, for the roles that may |
+| More | The account, a tile for each remaining section and the colour theme | The tiles |
+
+## Signal chain
+
+Audio input, RDS, MPX and transmitter. Audio is in alarm with silence and to be checked with clipping. MPX is to be checked when the peak deviation passes 75 kHz. The server gives no state of the transmitter, so that stage is always "Not reported".
+
+## Pictures
+
+The workflow `release-smoke.yml` draws the screens in an emulator with made-up readings marked as simulated (`app/src/androidTest`) and keeps them as the artifact `screens`.

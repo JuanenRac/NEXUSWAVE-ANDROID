@@ -3,6 +3,9 @@
 
 package es.electrohobby3d.nexuswave
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.QrCodeScanner
+import androidx.compose.material.icons.filled.TravelExplore
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -10,7 +13,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -116,19 +118,19 @@ internal fun PairingSection(onServer: (address: String, fingerprint: String) -> 
     if (!open) return
     val qr = remember(version) { features.on(Feature.QR_PAIRING) }
     val discovery = remember(version) { features.on(Feature.DISCOVERY) }
-    SwitchRow(stringResource(R.string.feature_qr), stringResource(R.string.feature_qr_help), qr, true) {
+    SwitchRow(stringResource(R.string.feature_qr), stringResource(R.string.feature_qr_help), qr, true, Icons.Filled.QrCodeScanner) {
         features.set(Feature.QR_PAIRING, it)
         version++
     }
-    SwitchRow(stringResource(R.string.feature_discovery), stringResource(R.string.feature_discovery_help), discovery, true) {
+    SwitchRow(stringResource(R.string.feature_discovery), stringResource(R.string.feature_discovery_help), discovery, true, Icons.Filled.TravelExplore) {
         features.set(Feature.DISCOVERY, it)
         found = emptyList()
         version++
     }
-    if (qr) OutlinedButton(enabled = !busy, onClick = ::scan, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.pair_scan)) }
+    if (qr) IconTextButton(Icons.Filled.QrCodeScanner, stringResource(R.string.pair_scan), Modifier.fillMaxWidth(), !busy, onClick = ::scan)
     if (discovery) {
-        OutlinedButton(enabled = !busy, onClick = { withLocalNetwork(::search) }, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(if (busy) R.string.pair_searching else R.string.pair_search))
+        IconTextButton(Icons.Filled.TravelExplore, stringResource(if (busy) R.string.pair_searching else R.string.pair_search), Modifier.fillMaxWidth(), !busy) {
+            withLocalNetwork(::search)
         }
         found.forEach { server ->
             Button(onClick = { chosen = server }, modifier = Modifier.fillMaxWidth()) { Text("${server.name} · ${server.address} · ${server.version}") }

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of the cards, tiles and diagrams. -->
+<resources>
+    <string name="state_ok">正常</string>
+    <string name="state_warn">要確認</string>
+    <string name="state_alarm">アラーム</string>
+    <string name="state_unknown">データなし</string>
+    <string name="node_up">オンライン</string>
+    <string name="node_down">オフライン</string>
+    <string name="tile_nodes">オンラインのノード</string>
+    <string name="tile_alarms">未確認のアラーム</string>
+    <string name="tile_audio">音声ノード</string>
+    <string name="tile_chains">系統</string>
+    <string name="signal_chain">信号チェーン</string>
+    <string name="stage_audio">音声</string>
+    <string name="stage_tx">送信機</string>
+    <string name="stage_unknown">報告なし</string>
+    <string name="stage_tx_note">サーバーは送信機の状態を報告しません。</string>
+    <string name="details">ページを開く</string>
+    <string name="output">出力</string>
+    <string name="chain_selected">選択中</string>
+    <string name="trend_title">このページを開いてからのレベル</string>
+    <string name="chart_touch">グラフに触れると値を表示します</string>
+    <string name="last_value">最新</string>
+    <string name="sections_menu">すべての項目</string>
+    <string name="bar_audio">音声</string>
+    <string name="bar_chains">系統</string>
+</resources>
