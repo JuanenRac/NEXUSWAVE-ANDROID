@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of the transmitter dial, the emission timeline and the help cards. -->
+<resources>
+    <string name="tx_power">Potenza diretta</string>
+    <string name="tx_setpoint">Potenza impostata: %1$s W</string>
+    <string name="tx_maximum">Massimo: %1$s W</string>
+    <string name="tx_fault">Guasto</string>
+    <string name="tx_interlock">Interblocco aperto</string>
+    <string name="tx_muted">Silenziato</string>
+    <string name="tx_clear">Nessun guasto segnalato</string>
+    <string name="tx_stale">Il nodo ha smesso di inviare dati.</string>
+    <string name="tx_no_frequency">Frequenza non comunicata</string>
+    <string name="lane_on_air">In onda</string>
+    <string name="timeline_title">Ultime 24 ore</string>
+    <string name="timeline_touch">Tocca una barra</string>
+    <string name="help_title_roles">Ruoli</string>
+</resources>

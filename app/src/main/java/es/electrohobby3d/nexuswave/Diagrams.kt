@@ -98,11 +98,11 @@ private fun stageIcon(kind: StageKind): ImageVector = when (kind) {
     StageKind.TRANSMITTER -> Icons.Filled.CellTower
 }
 
-private fun decimal(value: Double): String = String.format(Locale.getDefault(), "%.1f", value)
+internal fun decimal(value: Double): String = String.format(Locale.getDefault(), "%.1f", value)
 
 /** What a stage says in one or a few lines; only what the node reported. */
 @Composable
-private fun stageLines(kind: StageKind, node: AudioNode): List<String> = when (kind) {
+private fun stageLines(kind: StageKind, node: AudioNode, transmitter: Transmitter?): List<String> = when (kind) {
     StageKind.AUDIO -> listOfNotNull(
         decimal(node.levelDbfs) + " dBFS",
         if (node.meters?.silence == true) stringResource(R.string.meter_silence) else null,
@@ -114,7 +114,15 @@ private fun stageLines(kind: StageKind, node: AudioNode): List<String> = when (k
         node.meters?.pilotPercent?.let { stringResource(R.string.meter_pilot) + " " + decimal(it) + " %" },
         node.meters?.rdsPercent?.let { "RDS " + decimal(it) + " %" },
     )
-    StageKind.TRANSMITTER -> emptyList()
+    StageKind.TRANSMITTER -> transmitter?.takeIf { !it.stale }?.let {
+        listOfNotNull(
+            it.frequencyMhz?.let { mhz -> decimal(mhz) + " MHz" },
+            it.powerW?.let { watts -> decimal(watts) + " W" },
+            if (it.fault) stringResource(R.string.tx_fault) else null,
+            if (it.interlockOpen) stringResource(R.string.tx_interlock) else null,
+            if (it.muted) stringResource(R.string.tx_muted) else null,
+        )
+    }.orEmpty()
 }
 
 /**
@@ -122,13 +130,13 @@ private fun stageLines(kind: StageKind, node: AudioNode): List<String> = when (k
  * way to its page when [onOpen] is given for it.
  */
 @Composable
-internal fun SignalChain(node: AudioNode, onOpen: ((StageKind) -> Unit)? = null) {
+internal fun SignalChain(node: AudioNode, transmitter: Transmitter? = null, onOpen: ((StageKind) -> Unit)? = null) {
     var open by rememberSaveable(node.node) { mutableStateOf<StageKind?>(null) }
-    val stages = chainStages(node)
+    val stages = chainStages(node, transmitter)
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         stages.forEachIndexed { index, stage ->
             if (index > 0) Connector(stages[index - 1].tone)
-            val lines = stageLines(stage.kind, node)
+            val lines = stageLines(stage.kind, node, transmitter)
             Panel(tone = stage.tone, onClick = { open = stage.kind }) {
                 Heading(
                     stageIcon(stage.kind), stringResource(stageName(stage.kind)),
@@ -143,14 +151,14 @@ internal fun SignalChain(node: AudioNode, onOpen: ((StageKind) -> Unit)? = null)
     }
     open?.let { kind ->
         val stage = stages.first { it.kind == kind }
-        val lines = stageLines(kind, node)
+        val lines = stageLines(kind, node, transmitter)
         DetailDialog(stageIcon(kind), stringResource(stageName(kind)) + " · " + node.node, stage.tone, { open = null }, onOpen?.let { go -> { go(kind) } }) {
             if (lines.isEmpty()) Text(stringResource(R.string.stage_unknown))
             lines.forEach { Text(it) }
             if (kind == StageKind.AUDIO) {
                 Text(stringResource(R.string.audio_rtp, node.received, node.lost, node.reordered), style = MaterialTheme.typography.bodySmall)
             }
-            if (kind == StageKind.TRANSMITTER) Text(stringResource(R.string.stage_tx_note), style = MaterialTheme.typography.bodySmall)
+            if (kind == StageKind.TRANSMITTER && transmitter == null) Text(stringResource(R.string.stage_tx_note), style = MaterialTheme.typography.bodySmall)
         }
     }
 }
@@ -273,7 +281,7 @@ internal fun NetworkDiagram(node: PathNode) {
 }
 
 @Composable
-private fun HorizontalLink(tone: Tone) {
+internal fun HorizontalLink(tone: Tone) {
     val color = toneColor(tone)
     Canvas(Modifier.fillMaxWidth().height(12.dp).clearAndSetSemantics { }) {
         val y = size.height / 2

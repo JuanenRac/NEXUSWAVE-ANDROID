@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of the transmitter dial, the emission timeline and the help cards. -->
+<resources>
+    <string name="tx_power">進行波電力</string>
+    <string name="tx_setpoint">設定電力: %1$s W</string>
+    <string name="tx_maximum">最大: %1$s W</string>
+    <string name="tx_fault">故障</string>
+    <string name="tx_interlock">インターロック開</string>
+    <string name="tx_muted">ミュート中</string>
+    <string name="tx_clear">故障の報告なし</string>
+    <string name="tx_stale">ノードからの報告が止まりました。</string>
+    <string name="tx_no_frequency">周波数の報告なし</string>
+    <string name="lane_on_air">放送中</string>
+    <string name="timeline_title">過去24時間</string>
+    <string name="timeline_touch">バーをタップして詳細表示</string>
+    <string name="help_title_roles">役割</string>
+</resources>

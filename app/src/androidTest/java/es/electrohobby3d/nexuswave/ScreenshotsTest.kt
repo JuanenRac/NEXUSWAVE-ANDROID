@@ -63,6 +63,8 @@ private fun answer(path: String, now: Long): String = when {
     path == "/api/v1/network" -> """{"nodes":[{"node_id":"demo-studio","simulated":true,"path_down":true,"metrics":{"path_a_up":1,"path_b_up":0,"sync_error_us":12,"path_a_missed":2,"path_b_missed":840}}]}"""
     path == "/api/v1/redundancy" -> """{"simulated":true,"chains":[{"chain_id":"demo-programme","active":"main","mode":"automatic",
         "legs":[{"leg":"main","health":"ok","usable":true},{"leg":"backup","health":"degraded","usable":true,"reasons":["level"]}]}]}"""
+    path == "/api/v1/nodes/demo-studio/power-schedule" -> """{"node":{"reported_ms":$now,"simulated":true,"power_w":48.2,"setpoint_w":50,"max_w":100,"fault":false,"interlock_open":false,"muted":false,"frequency_mhz":101.5,"stale":false}}"""
+    path == "/api/v1/nodes/demo-site/power-schedule" -> """{"node":{"reported_ms":$now,"simulated":true,"power_w":0,"setpoint_w":30,"max_w":100,"fault":false,"interlock_open":true,"muted":true,"frequency_mhz":93.8,"stale":false}}"""
     path.startsWith("/api/v1/redundancy/") -> """{"events":[]}"""
     path == "/api/v1/history" -> """{"retention_hours":72,"series":[{"node_id":"demo-studio"}]}"""
     path.startsWith("/api/v1/history/") -> """{"series":[{"kind":"audio","metric":"level_dbfs","simulated":true,"points":[""" +
@@ -149,13 +151,17 @@ class ScreenshotsTest {
         var page by mutableStateOf(Page.STATUS)
         var choice by mutableStateOf("nexuswave")
         var login by mutableStateOf(true)
+        var splashAt by mutableStateOf<Long?>(900L)
         rule.mainClock.autoAdvance = false
         rule.setContent {
             val theme = Themes.resolve(choice, true)
             MaterialTheme(colorScheme = colorScheme(theme)) {
                 CompositionLocalProvider(LocalFeatures provides features, LocalNexusTheme provides theme) {
                     Surface(Modifier.fillMaxSize()) {
-                        if (login) {
+                        val frozen = splashAt
+                        if (frozen != null) {
+                            NexuswaveSplash(frozen) {}
+                        } else if (login) {
                             LoginScreen(LinkView(Connection.NOT_CONFIGURED), ProfileBook(), visitor, false, onBook = {}, onBrowse = {})
                         } else {
                             AppShell(ShellState(page, view, choice, book, false), account, records, ShellActions({ page = it }, {}, {}, {}), onScreen = { true })
@@ -164,13 +170,17 @@ class ScreenshotsTest {
                 }
             }
         }
+        shot("00-splash-1")
+        splashAt = 2_300L
+        shot("00-splash-2")
+        splashAt = null
         shot("01-login")
         rule.onAllNodesWithTag(SIMULATED_TAG).assertCountEquals(0)
         login = false
         val pages = listOf(
             Page.STATUS to "02-status", Page.ALARMS to "03-alarms", Page.AUDIO to "04-audio", Page.REDUNDANCY to "05-redundancy",
             Page.ORDERS to "06-orders", Page.MORE to "07-menu", Page.HISTORY to "08-history", Page.EMISSION to "09-emission",
-            Page.SERVER to "10-server", Page.HELP to "11-help",
+            Page.SERVER to "10-server", Page.HELP to "11-help", Page.BACKUP to "12-backup",
         )
         for (dark in listOf(true, false)) {
             choice = if (dark) "nexuswave" else "nexuswave-light"
@@ -179,8 +189,8 @@ class ScreenshotsTest {
                 page = wanted
                 shot("$name-$tone")
                 rule.onAllNodesWithTag(SIMULATED_TAG).assertCountEquals(1)
-                if (wanted == Page.STATUS || wanted == Page.AUDIO || wanted == Page.HISTORY) {
-                    for (part in 2..3) {
+                if (wanted == Page.STATUS || wanted == Page.AUDIO || wanted == Page.HISTORY || wanted == Page.EMISSION) {
+                    for (part in 2..if (wanted == Page.STATUS) 4 else 3) {
                         rule.onRoot().performTouchInput { swipeUp(startY = height * 0.75f, endY = height * 0.2f, durationMillis = 600) }
                         shot("$name-$tone-$part")
                     }

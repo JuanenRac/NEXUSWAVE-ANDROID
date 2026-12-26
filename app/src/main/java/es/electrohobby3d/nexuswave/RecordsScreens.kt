@@ -183,6 +183,7 @@ fun EmissionPage(records: RecordsController, account: AccountController) {
     val log = records.emission ?: return
     if (!log.available) EmptyState(Icons.Filled.PowerOff, stringResource(R.string.emission_unavailable))
     if (log.available && log.entries.isEmpty()) EmptyState(Icons.Filled.Inbox, stringResource(R.string.emission_none))
+    if (log.available) EmissionTimeline(log)
     log.entries.forEach { entry ->
         val on = entry.endMs == null
         Panel(tone = if (on) Tone.OK else null) {

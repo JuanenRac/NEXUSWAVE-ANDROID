@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of the transmitter dial, the emission timeline and the help cards. -->
+<resources>
+    <string name="tx_power">Vorlaufleistung</string>
+    <string name="tx_setpoint">Sollleistung: %1$s W</string>
+    <string name="tx_maximum">Höchstwert: %1$s W</string>
+    <string name="tx_fault">Störung</string>
+    <string name="tx_interlock">Verriegelung offen</string>
+    <string name="tx_muted">Stummgeschaltet</string>
+    <string name="tx_clear">Keine Störung gemeldet</string>
+    <string name="tx_stale">Der Knoten meldet nicht mehr.</string>
+    <string name="tx_no_frequency">Frequenz nicht gemeldet</string>
+    <string name="lane_on_air">Auf Sendung</string>
+    <string name="timeline_title">Letzte 24 Stunden</string>
+    <string name="timeline_touch">Balken antippen</string>
+    <string name="help_title_roles">Rollen</string>
+</resources>

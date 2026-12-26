@@ -16,10 +16,10 @@ data class Stage(val kind: StageKind, val tone: Tone)
 const val DEVIATION_LIMIT_KHZ = 75.0
 
 /**
- * The chain of a node: audio input, RDS, composite and transmitter. Only what the node reports is judged; the server
- * gives no state of the transmitter, so that stage is never anything but unknown.
+ * The chain of a node: audio input, RDS, composite and transmitter. Only what the node reports is judged; without a
+ * fresh report of its transmitter that stage is unknown.
  */
-fun chainStages(node: AudioNode): List<Stage> {
+fun chainStages(node: AudioNode, transmitter: Transmitter? = null): List<Stage> {
     val meters = node.meters
     val audio = when {
         meters?.silence == true -> Tone.ALARM
@@ -33,7 +33,7 @@ fun chainStages(node: AudioNode): List<Stage> {
         deviation != null && deviation > DEVIATION_LIMIT_KHZ -> Tone.WARN
         else -> Tone.OK
     }
-    return listOf(Stage(StageKind.AUDIO, audio), Stage(StageKind.RDS, rds), Stage(StageKind.MPX, mpx), Stage(StageKind.TRANSMITTER, Tone.UNKNOWN))
+    return listOf(Stage(StageKind.AUDIO, audio), Stage(StageKind.RDS, rds), Stage(StageKind.MPX, mpx), Stage(StageKind.TRANSMITTER, transmitterTone(transmitter)))
 }
 
 fun severityTone(severity: Severity): Tone = when (severity) {

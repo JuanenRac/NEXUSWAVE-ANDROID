@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of the transmitter dial, the emission timeline and the help cards. -->
+<resources>
+    <string name="tx_power">Puissance directe</string>
+    <string name="tx_setpoint">Puissance demandée : %1$s W</string>
+    <string name="tx_maximum">Maximum : %1$s W</string>
+    <string name="tx_fault">Défaut</string>
+    <string name="tx_interlock">Interverrouillage ouvert</string>
+    <string name="tx_muted">Coupé</string>
+    <string name="tx_clear">Aucun défaut signalé</string>
+    <string name="tx_stale">Le nœud ne transmet plus.</string>
+    <string name="tx_no_frequency">Fréquence non communiquée</string>
+    <string name="lane_on_air">À l\'antenne</string>
+    <string name="timeline_title">Dernières 24 heures</string>
+    <string name="timeline_touch">Touchez une barre</string>
+    <string name="help_title_roles">Rôles</string>
+</resources>
