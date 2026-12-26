@@ -10,8 +10,8 @@ android {
         applicationId = "es.electrohobby3d.nexuswave"
         minSdk = 26
         targetSdk = 37
-        versionCode = 5
-        versionName = "0.0.5"
+        versionCode = 6
+        versionName = "0.0.6"
         // The only instrumented test takes the pictures of the screens in an emulator of the CI; it is not part of any release.
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
