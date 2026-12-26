@@ -8,6 +8,7 @@ import androidx.compose.material.icons.filled.CellTower
 import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.QrCodeScanner
+import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.TravelExplore
 import androidx.compose.material.icons.automirrored.filled.ShowChart
 import androidx.compose.material3.MaterialTheme
@@ -34,6 +35,7 @@ private fun featureName(feature: Feature): Int = when (feature) {
     Feature.EMISSION -> R.string.feature_emission
     Feature.QR_PAIRING -> R.string.feature_qr
     Feature.DISCOVERY -> R.string.feature_discovery
+    Feature.RDS_EDITOR -> R.string.rds_x_feature
 }
 
 private fun featureIcon(feature: Feature) = when (feature) {
@@ -42,6 +44,7 @@ private fun featureIcon(feature: Feature) = when (feature) {
     Feature.EMISSION -> Icons.Filled.CellTower
     Feature.QR_PAIRING -> Icons.Filled.QrCodeScanner
     Feature.DISCOVERY -> Icons.Filled.TravelExplore
+    Feature.RDS_EDITOR -> Icons.Filled.Radio
 }
 
 @Composable

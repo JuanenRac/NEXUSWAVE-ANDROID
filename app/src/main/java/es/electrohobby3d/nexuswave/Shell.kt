@@ -155,6 +155,7 @@ internal fun AppShell(state: ShellState, account: AccountController, records: Re
                     Page.SERVER -> ServerPage(view, state.book, actions.onBook)
                     Page.APP -> AppPage()
                     Page.HISTORY -> HistoryPage(records)
+                    Page.RDS -> RdsPage(view, account, records)
                     Page.EMISSION -> EmissionPage(records, account)
                     else -> PageBody(page, view, account)
                 }

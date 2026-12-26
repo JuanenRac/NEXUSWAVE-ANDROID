@@ -20,6 +20,7 @@ fun roleText(role: String): Int = when (role) {
 }
 
 private const val UPDATE = "/api/v1/update"
+private const val RDS_LIVE_LIMIT = 262_144
 private const val DOWNLOAD_MS = 180_000
 
 private fun json(text: String): JSONObject? = try {
@@ -66,7 +67,7 @@ internal fun statusOf(data: JSONObject): UpdateStatus {
 class NexuswaveApi(private val http: Http) : ServerApi {
     override fun rights(role: String): Set<Right> = when (role) {
         "admin" -> Right.entries.toSet()
-        "technician" -> setOf(Right.SEE_UPDATES, Right.CHECK_UPDATES, Right.ACKNOWLEDGE, Right.ORDER, Right.SILENCE_LOG)
+        "technician" -> setOf(Right.SEE_UPDATES, Right.CHECK_UPDATES, Right.ACKNOWLEDGE, Right.ORDER, Right.SILENCE_LOG, Right.RDS_LIVE)
         "operator" -> setOf(Right.ACKNOWLEDGE, Right.ORDER)
         else -> emptySet()
     }
@@ -150,6 +151,27 @@ class NexuswaveApi(private val http: Http) : ServerApi {
 
     override fun setSilenceLog(session: Session, on: Boolean): Answered<Unit> =
         call(session, "PUT", "/api/v1/emission/settings", Payload.json(JSONObject().put("silence_log", on).toString())) {}
+
+    override fun sendRds(session: Session, node: String, settings: String, confirm: Boolean): Answered<Unit> {
+        val body = JSONObject().put("settings", settings)
+        if (confirm) body.put("confirm", true)
+        return call(session, "POST", "/api/v1/nodes/$node/rds", Payload.json(body.toString())) {}
+    }
+
+    override fun rdsLive(session: Session, node: String): Answered<String> =
+        call(session, "GET", "/api/v1/nodes/$node/rds-live", limit = RDS_LIVE_LIMIT) { it.toString() }
+
+    override fun saveRdsLive(session: Session, node: String, programme: String): Answered<String> =
+        call(session, "PUT", "/api/v1/nodes/$node/rds-live", Payload.json(programme), limit = RDS_LIVE_LIMIT) { it.toString() }
+
+    override fun previewRdsLive(session: Session, programme: String, atMs: Long): Answered<String> = call(
+        session, "POST", "/api/v1/rds-live/preview", Payload.json(JSONObject().put("at_ms", atMs).put("programme", JSONObject(programme)).toString()),
+    ) { it.toString() }
+
+    override fun testRdsSource(session: Session, source: String, settings: String): Answered<String> = call(
+        session, "POST", "/api/v1/rds-sources/test", Payload.json(JSONObject().put("source", JSONObject(source)).put("settings", settings).toString()),
+        readMs = 60_000,
+    ) { it.toString() }
 
     private fun <T> call(
         session: Session,

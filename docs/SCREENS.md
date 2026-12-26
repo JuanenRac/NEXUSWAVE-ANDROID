@@ -20,6 +20,7 @@ What each screen of the app shows and how it behaves. Nothing here has been trie
 | Main and backup chain | The two legs, which one is selected and reaches the output, reasons and latest events | Each leg opens its reasons; select, return to automatic and unlock, for the roles that may |
 | Orders | A card for each node with a button for each order | Every order asks to be confirmed; starting a transmitter needs its own box |
 | History | An area chart for each reading with the lowest and highest of each span | Touching or dragging over a chart says the reading of that moment |
+| RDS | Cards for the settings of a station, with character meters, a dial of alternative frequencies and a drawing of a receiver; the checks, the send to a node and the live texts. The view profile chooses the cards shown; what it hides is kept and sent | Fields and switches; open and save station files; send, a test or an alarm, and saving live texts each ask to be confirmed |
 | Emission log | A timeline of the last 24 hours and the list of what was on air, warnings and silences; server switches | A bar of the timeline says what it was; switches, for the roles that may |
 | Server, Backup, Help | A picture of the link to the server; the length of the passphrase; one card for each subject | A help card opens its words |
 | More | The account, a tile for each remaining section and the colour theme | The tiles |

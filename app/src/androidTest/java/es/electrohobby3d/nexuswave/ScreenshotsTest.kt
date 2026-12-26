@@ -15,6 +15,8 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performScrollTo
 import es.electrohobby3d.nexuswave.model.SIMULATED_TAG
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
@@ -80,6 +82,17 @@ private fun answer(path: String, now: Long): String = when {
     else -> "{}"
 }
 
+private const val LIVE_PROGRAMME = """{"programme":{"enabled":true,"settings":"","language":"en","text_case":"keep","delay_s":0,"off":[],
+    "ps":[{"enabled":true,"text":"DEMO FM","seconds":5,"align":"center"},{"enabled":true,"text":"{hhmm}","seconds":5,"align":"center"}],
+    "radiotext":[{"enabled":true,"text":"Simulated programme","by":"time","amount":30,"every":1}],"slots":[],"sources":[],"interrupts":[],"replace":[]},
+    "sources":[],"conflicts":[],"ps":["DEMO FM"],"radiotext":"Simulated programme","clock_ok":true}"""
+
+/** A made-up station for the pictures of the RDS editor. */
+private fun demoStation(): RdsForm = RdsForm()
+    .with("pi", "E201").with("ps", "DEMO FM").with("radiotext", "Demo song by Demo band, simulated").with("pty", "10").with("tp", "1")
+    .with("clock", "1").with("af", "93.8,101.5").with("long_ps", "Demo station").with("rtplus_title", "Demo song").with("rtplus_artist", "Demo band")
+    .copy(networks = listOf(NETWORK_DEFAULTS + mapOf("pi" to "E202", "ps" to "DEMO 2", "af" to "95.0")))
+
 private class Memory : KeyValueStore {
     private val values = mutableMapOf<String, String>()
     override fun get(key: String) = values[key]
@@ -109,6 +122,7 @@ private class DemoApi : ServerApi {
     override fun acknowledge(session: Session, alarm: Alarm): Answered<Unit> = Answered.Forbidden
     override fun orderChain(session: Session, chain: String, order: ChainOrder): Answered<Unit> = Answered.Forbidden
     override fun order(session: Session, node: String, kind: OrderKind): Answered<Unit> = Answered.Forbidden
+    override fun rdsLive(session: Session, node: String): Answered<String> = Answered.Ok(LIVE_PROGRAMME)
     override fun orders(session: Session): Answered<List<Sent>> = Answered.Ok(listOf(Sent("demo-site", "identify", "done", ""), Sent("demo-spare", "restart", "timed_out", "")))
 }
 
@@ -147,6 +161,13 @@ class ScreenshotsTest {
         records.showHistory("demo-studio", 24)
         val book = ProfileBook().update(Profile("Demo", mapOf("address" to BASE, "fingerprint" to "")))
         val features = AppFeatures(Memory())
+        val rdsChoices = RdsChoices(Memory()).apply { setProfile("demo", RdsProfile.RDS2) }
+        account.rds.take(demoStation())
+        account.rds.node = "demo-studio"
+        account.readRdsLive("demo-studio") {
+            account.rds.live = rdsLiveOf(it)
+            account.rds.programme = account.rds.live?.programme
+        }
 
         var page by mutableStateOf(Page.STATUS)
         var choice by mutableStateOf("nexuswave")
@@ -156,7 +177,7 @@ class ScreenshotsTest {
         rule.setContent {
             val theme = Themes.resolve(choice, true)
             MaterialTheme(colorScheme = colorScheme(theme)) {
-                CompositionLocalProvider(LocalFeatures provides features, LocalNexusTheme provides theme) {
+                CompositionLocalProvider(LocalFeatures provides features, LocalRdsChoices provides rdsChoices, LocalNexusTheme provides theme) {
                     Surface(Modifier.fillMaxSize()) {
                         val frozen = splashAt
                         if (frozen != null) {
@@ -195,6 +216,22 @@ class ScreenshotsTest {
                         shot("$name-$tone-$part")
                     }
                 }
+            }
+            page = Page.RDS
+            shot("13-rds-$tone")
+            rule.onAllNodesWithTag(SIMULATED_TAG).assertCountEquals(1)
+            val cards = if (dark) {
+                listOf("preview", "station", "codes", "frequencies", "networks", "timetable", "groups", "ews", "rds2", "check", "send", "live", "live-texts", "live-save")
+            } else {
+                listOf("preview", "station", "frequencies", "send")
+            }
+            for ((index, card) in cards.withIndex()) {
+                // Scrolling is animated: the clock has to run for it.
+                rule.mainClock.autoAdvance = true
+                rule.onNodeWithTag(rdsCardTag(card)).performScrollTo()
+                rule.waitForIdle()
+                rule.mainClock.autoAdvance = false
+                shot("13-rds-$tone-" + (index + 2).toString().padStart(2, '0') + "-$card")
             }
         }
     }

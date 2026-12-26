@@ -47,6 +47,9 @@ class AccountController(private val api: ServerApi, private val vault: Credentia
     var backup by mutableStateOf<String?>(null)
         private set
 
+    /** The RDS editor: a draft of this run of the application, kept while the pages change. */
+    val rds = RdsEditor()
+
     @Volatile
     private var epoch = 0
 
@@ -162,6 +165,7 @@ class AccountController(private val api: ServerApi, private val vault: Credentia
         updates = null
         orders = null
         backup = null
+        rds.leaveServer()
         busy = false
         restoring = false
         clearNotice()
@@ -257,6 +261,53 @@ class AccountController(private val api: ServerApi, private val vault: Credentia
             notice = Notice.DONE
             after()
         }
+    }
+
+    /** Only from the confirmation of the RDS editor, with settings that passed its checks; the node checks them again. */
+    fun sendRds(node: String, settings: String, done: () -> Unit) {
+        if (Right.ORDER !in rights || !isNodeId(node)) return
+        asked({ api.sendRds(it, node, settings) }) {
+            notice = Notice.ORDER_SENT
+            done()
+        }
+    }
+
+    /**
+     * Starts a test or an alarm with the settings of the editor, after the box and the question of the screen. Administrators and
+     * technicians; operators only when the server allows it. The server decides again.
+     */
+    fun startRdsWarning(node: String, settings: String, test: Boolean, operatorStart: Boolean, done: () -> Unit) {
+        if (!mayStartWarning(operatorStart) || !isNodeId(node)) return
+        asked({ api.sendRds(it, node, withAlarm(settings, test), true) }) {
+            notice = Notice.ORDER_SENT
+            done()
+        }
+    }
+
+    fun mayStartWarning(operatorStart: Boolean): Boolean =
+        Right.ORDER in rights && (Right.RDS_LIVE in rights || (operatorStart && session?.role == "operator"))
+
+    fun readRdsLive(node: String, done: (String) -> Unit) {
+        if (Right.RDS_LIVE !in rights || !isNodeId(node)) return
+        asked({ api.rdsLive(it, node) }, done)
+    }
+
+    fun saveRdsLive(node: String, programme: String, done: (String) -> Unit) {
+        if (Right.RDS_LIVE !in rights || !isNodeId(node)) return
+        asked({ api.saveRdsLive(it, node, programme) }) {
+            notice = Notice.DONE
+            done(it)
+        }
+    }
+
+    fun previewRdsLive(programme: String, atMs: Long, done: (String) -> Unit) {
+        if (Right.RDS_LIVE !in rights) return
+        asked({ api.previewRdsLive(it, programme, atMs) }, done)
+    }
+
+    fun testRdsSource(source: String, settings: String, done: (String) -> Unit) {
+        if (Right.RDS_LIVE !in rights) return
+        asked({ api.testRdsSource(it, source, settings) }, done)
     }
 
     /** [allowStart] is the switch of the orders screen: without it an order that switches RF on is never sent. */

@@ -98,7 +98,7 @@ jobs:
           set -euo pipefail
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           adb uninstall es.electrohobby3d.nexuswave
-          ./gradlew --no-daemon :app:connectedDebugAndroidTest
+          ./gradlew --no-daemon :app:connectedDebugAndroidTest || { adb logcat -d -s TestRunner:* AndroidRuntime:E | tail -n 120; exit 1; }
           mkdir -p "$RUNNER_TEMP/screens"
           adb pull /data/local/tmp/shots/. "$RUNNER_TEMP/screens/"
 
