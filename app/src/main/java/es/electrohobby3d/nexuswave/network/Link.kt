@@ -63,6 +63,8 @@ data class Answer(
     val alarms: Alarms? = null,
     val audio: AudioChain? = null,
     val redundancy: Redundancy? = null,
+    /** The two network paths of the nodes; null with a server that does not offer them. */
+    val network: List<PathNode>? = null,
 )
 
 sealed interface Attempt {
@@ -117,7 +119,8 @@ fun probe(http: Http, target: Target, bearer: String?): Attempt {
     if (nodes == null) return Attempt.Ok(Answer(name.optString("version").take(32), null, false))
     val alarms = get(http, target, "/api/v1/alarms", secret, ALARMS_LIMIT)?.let(::alarmsOf)
     val audio = get(http, target, "/api/v1/chain?detail=meters", secret)?.let(::audioOf)
-    return Attempt.Ok(Answer(name.optString("version").take(32), nodes, false, alarms, audio, redundancyWithEvents(http, target, secret)))
+    val network = get(http, target, "/api/v1/network", secret)?.let(::networkOf)
+    return Attempt.Ok(Answer(name.optString("version").take(32), nodes, false, alarms, audio, redundancyWithEvents(http, target, secret), network))
 }
 
 /** An answer older than this is no longer the current state. */

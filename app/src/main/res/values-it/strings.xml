@@ -203,4 +203,15 @@
     <string name="more">Altro</string>
     <string name="server_page">Connessione al server</string>
     <string name="page_status">Stato</string>
+    <string name="net_title">Percorsi di rete</string>
+    <string name="net_path_down">Un percorso di rete è caduto</string>
+    <string name="net_path_a">Percorso A</string>
+    <string name="net_path_b">Percorso B</string>
+    <string name="net_up">riceve</string>
+    <string name="net_down">muto</string>
+    <string name="net_sync_error">Errore del tempo di riproduzione (µs)</string>
+    <string name="net_missed_a">Pacchetti mancati su A</string>
+    <string name="net_missed_b">Pacchetti mancati su B</string>
+    <string name="net_path_gap">Differenza tra i percorsi (ms)</string>
+    <string name="net_line">%1$s: %2$s</string>
 </resources>

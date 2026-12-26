@@ -203,4 +203,15 @@
     <string name="more">その他</string>
     <string name="server_page">サーバー接続</string>
     <string name="page_status">状態</string>
+    <string name="net_title">ネットワーク経路</string>
+    <string name="net_path_down">ネットワーク経路の片方が断</string>
+    <string name="net_path_a">経路A</string>
+    <string name="net_path_b">経路B</string>
+    <string name="net_up">受信中</string>
+    <string name="net_down">無通信</string>
+    <string name="net_sync_error">再生時刻の誤差（µs）</string>
+    <string name="net_missed_a">Aで欠落したパケット</string>
+    <string name="net_missed_b">Bで欠落したパケット</string>
+    <string name="net_path_gap">経路間の差（ms）</string>
+    <string name="net_line">%1$s：%2$s</string>
 </resources>
