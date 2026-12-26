@@ -183,13 +183,13 @@ internal fun DetailDialog(
                 content()
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.close)) } },
+        confirmButton = { TextButton(onClick = onDismiss) { ActionText(R.string.close) } },
         dismissButton = onOpen?.let { go ->
             {
                 TextButton(onClick = {
                     onDismiss()
                     go()
-                }) { Text(stringResource(R.string.details)) }
+                }) { ActionText(R.string.details) }
             }
         },
     )

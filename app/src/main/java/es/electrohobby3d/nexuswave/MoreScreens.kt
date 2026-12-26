@@ -151,8 +151,8 @@ fun Confirm(text: String, onYes: () -> Unit, onNo: () -> Unit, sensitive: Boolea
         onDismissRequest = onNo,
         icon = { IconBadge(if (sensitive) Icons.Filled.Warning else Icons.Filled.StopCircle, toneColor(Tone.WARN), 52.dp) },
         text = { Text(text) },
-        confirmButton = { TextButton(onClick = yes) { Text(stringResource(R.string.confirm)) } },
-        dismissButton = { TextButton(onClick = onNo) { Text(stringResource(R.string.cancel)) } },
+        confirmButton = { TextButton(onClick = yes) { ActionText(R.string.confirm) } },
+        dismissButton = { TextButton(onClick = onNo) { ActionText(R.string.cancel) } },
     )
 }
 
@@ -180,8 +180,8 @@ fun ProfileRow(book: ProfileBook, onBook: (ProfileBook) -> Unit) {
         }
     }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        TextButton(enabled = book.profiles.size < PROFILES_MAX, onClick = { onBook(book.add()) }) { Text(stringResource(R.string.profile_new)) }
-        TextButton(onClick = { deleting = true }) { Text(stringResource(R.string.profile_delete)) }
+        TextButton(enabled = book.profiles.size < PROFILES_MAX, onClick = { onBook(book.add()) }) { ActionText(R.string.profile_new) }
+        TextButton(onClick = { deleting = true }) { ActionText(R.string.profile_delete) }
     }
     if (deleting) {
         Confirm(stringResource(R.string.profile_delete_confirm, label(book.active)), {
@@ -394,7 +394,7 @@ private fun PackageUpload(account: AccountController, free: Boolean) {
             val resolver = context.applicationContext.contentResolver
             account.upload(Upload(component, file.name, signature, file.size) { requireNotNull(resolver.openInputStream(file.uri)) })
         },
-    ) { Text(stringResource(R.string.upload_package)) }
+    ) { ActionText(R.string.upload_package) }
 }
 
 @Composable

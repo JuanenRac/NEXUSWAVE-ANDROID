@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Signs in place of words on the everyday buttons (save, cancel, close, back, refresh, add, remove, edit and more). The words remain the name of each sign and show on a long press, in the eight languages. Orders that change or stop what goes on air, restart or replace something keep their words beside the sign and keep their confirmation.
+
 - RDS page: the settings of a station edited on the phone with the same rules, routes, permissions and confirmations as NEXUSWAVE-STUDIO (name modes, character meters, a dial of alternative frequencies, programme type, RadioText, other networks, timetable, inputs, groups, traffic and warning messages, station files, saved stations and live texts), with a view profile (basic, intermediate, advanced, complete, rds2) that hides and grants nothing. A test or an alarm can now be started from it, after a ticked box and a confirmation. RDS2 is shown as off and simulated. A switch removes the page. Eight languages and tests. Not tried on a phone or against a receiver.
 - The application starts with the mark drawn and moving (letters, orbit, network, radio waves and the name in white, silver and blue). A touch ends it, and with the animations of the phone off it stands still.
 - Status page: a card for each transmitter whose node reports it, with an FM dial, the forward power and what holds it (fault, interlock, mute), read only; the transmitter stage of the signal chain says the same. It needs a NEXUSWAVE-SERVER with the power timetables. Old reports are not drawn as the state of now.

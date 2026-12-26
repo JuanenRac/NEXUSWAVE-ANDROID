@@ -5,6 +5,8 @@
 
 package es.electrohobby3d.nexuswave
 
+import androidx.compose.material.icons.filled.ArrowUpward
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -116,8 +118,8 @@ private fun LiveRows(
             Row {
                 TextButton(enabled = position > 0, onClick = {
                     change(jsonList(list.subList(0, position - 1) + row + list[position - 1] + list.subList(position + 1, list.size)))
-                }) { Text(rds("l_up")) }
-                TextButton(onClick = { change(jsonList(list.filterIndexed { at, _ -> at != position })) }) { Text(rds("l_remove")) }
+                }) { ActionSign(rds("l_up"), Icons.Filled.ArrowUpward) }
+                TextButton(onClick = { change(jsonList(list.filterIndexed { at, _ -> at != position })) }) { ActionSign(rds("l_remove"), Icons.Filled.Delete) }
             }
         }
     }
