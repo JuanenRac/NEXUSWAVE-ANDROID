@@ -5,6 +5,8 @@
 - The application starts with the mark drawn and moving (letters, orbit, network, radio waves and the name in white, silver and blue). A touch ends it, and with the animations of the phone off it stands still.
 - Status page: a card for each transmitter whose node reports it, with an FM dial, the forward power and what holds it (fault, interlock, mute), read only; the transmitter stage of the signal chain says the same. It needs a NEXUSWAVE-SERVER with the power timetables. Old reports are not drawn as the state of now.
 - Alarms: a bar of the severities whose buttons show only one. Emission log: a timeline of the last 24 hours with on air, silences and warnings that can be touched. Help: one card for each subject that opens. Server page: a picture of the link. Backup: how long the passphrase still has to be. Eight languages and tests. Not tried on a phone.
+- The app asks the server for the alarms in its own language (`?lang=`), so the messages the server knows come in it.
+- Shared project tool: `ctest` runs with `--no-tests=error`, and the changelog is no longer merged with `merge=union`.
 - Simulated data is now said once, by one discreet mark in the top corner that every page shows. The chips that repeated it on cards, lists, diagrams and dialogs are gone. Eight languages and tests. Not tried on a phone.
 
 ## [0.0.5] - Visual screens with meters, signal chain and icon menus

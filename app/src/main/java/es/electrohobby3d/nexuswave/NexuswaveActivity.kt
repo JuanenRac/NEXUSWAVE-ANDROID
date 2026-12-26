@@ -238,7 +238,7 @@ class NexuswaveActivity : ComponentActivity() {
         val session = account.session?.takeIf { it.target == target }
         // An unexpected fault must not stop the following attempts.
         val result = try {
-            probe(http, target, session?.token ?: ReadToken.value)
+            probe(http, target, session?.token ?: ReadToken.value, resources.configuration.locales[0].language)
         } catch (_: RuntimeException) {
             Attempt.Failed(Failure.UNREACHABLE)
         }

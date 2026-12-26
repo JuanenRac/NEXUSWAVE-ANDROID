@@ -89,6 +89,10 @@ private fun failureOf(reason: Lost) = if (reason == Lost.CERTIFICATE) Failure.CE
 
 private const val ALARMS_LIMIT = 524_288
 private const val CHAINS_WITH_EVENTS = 4
+private val ALARM_LANGUAGES = setOf("en", "es", "de", "fr", "it", "ja", "zh", "pt")
+
+/** The list of alarms in the language of the app; a server older than this answers it as it always did. */
+fun alarmsRoute(language: String): String = if (language in ALARM_LANGUAGES) "/api/v1/alarms?lang=$language" else "/api/v1/alarms"
 
 private fun get(http: Http, target: Target, route: String, secret: String?, limit: Int = 65_536): String? =
     (http.send(target, "GET", route, secret, limit = limit, readMs = 4_000) as? Reply.Got)?.takeIf { it.status == 200 }?.body
@@ -102,7 +106,7 @@ private fun redundancyWithEvents(http: Http, target: Target, secret: String?): R
 }
 
 /** The health route gets no secret; the others get the session or the read token, when there is one. */
-fun probe(http: Http, target: Target, bearer: String?): Attempt {
+fun probe(http: Http, target: Target, bearer: String?, language: String = ""): Attempt {
     val health = http.send(target, "GET", "/healthz", limit = 4_096, readMs = 4_000)
     if (health is Reply.None) return Attempt.Failed(failureOf(health.reason))
     val alive = health as Reply.Got
@@ -117,7 +121,7 @@ fun probe(http: Http, target: Target, bearer: String?): Attempt {
     val nodes = get(http, target, "/api/v1/nodes", secret)?.let(::nodesOf)
     // Without the nodes there is no permission to read; the other routes are not tried.
     if (nodes == null) return Attempt.Ok(Answer(name.optString("version").take(32), null, false))
-    val alarms = get(http, target, "/api/v1/alarms", secret, ALARMS_LIMIT)?.let(::alarmsOf)
+    val alarms = get(http, target, alarmsRoute(language), secret, ALARMS_LIMIT)?.let(::alarmsOf)
     val audio = get(http, target, "/api/v1/chain?detail=meters", secret)?.let(::audioOf)
     val network = get(http, target, "/api/v1/network", secret)?.let(::networkOf)
     return Attempt.Ok(Answer(name.optString("version").take(32), nodes, false, alarms, audio, redundancyWithEvents(http, target, secret), network))
