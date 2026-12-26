@@ -14,6 +14,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Label
+import androidx.compose.material.icons.filled.CellTower
 import androidx.compose.material.icons.filled.CloudDone
 import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.CloudSync
@@ -119,7 +120,10 @@ fun ConnectionCard(view: LinkView, localNetworkDenied: Boolean, showNodes: Boole
  * buttons of every section. Figures and diagrams are only of an answer that is current.
  */
 @Composable
-fun StatusPage(view: LinkView, localNetworkDenied: Boolean, account: AccountController, onOpen: (Page) -> Unit) {
+fun StatusPage(
+    view: LinkView, localNetworkDenied: Boolean, account: AccountController, onOpen: (Page) -> Unit,
+    transmitters: Map<String, Transmitter> = emptyMap(),
+) {
     ConnectionCard(view, localNetworkDenied, showNodes = false)
     val answer = view.answer?.takeIf { view.connection == Connection.CONNECTED }
     if (answer != null && !answer.locked) {
@@ -156,7 +160,11 @@ fun StatusPage(view: LinkView, localNetworkDenied: Boolean, account: AccountCont
                 }
             }
             val mayOrder = Right.ORDER in account.rights
-            SignalChain(node) { kind -> onOpen(if (kind == StageKind.TRANSMITTER && mayOrder) Page.ORDERS else Page.AUDIO) }
+            SignalChain(node, transmitters[node.node]) { kind -> onOpen(if (kind == StageKind.TRANSMITTER && mayOrder) Page.ORDERS else Page.AUDIO) }
+        }
+        if (transmitters.isNotEmpty()) {
+            SectionTitle(Icons.Filled.CellTower, stringResource(R.string.stage_tx))
+            transmitters.values.sortedBy { it.node }.forEach { TransmitterCard(it) }
         }
         if (!nodes.isNullOrEmpty()) {
             SectionTitle(Icons.Filled.Memory, stringResource(R.string.tile_nodes))
@@ -169,7 +177,7 @@ fun StatusPage(view: LinkView, localNetworkDenied: Boolean, account: AccountCont
 
 /** The address of the server, the certificate, the token to read with and the saved servers. */
 @Composable
-fun ServerPage(book: ProfileBook, onBook: (ProfileBook) -> Unit) {
+fun ServerPage(view: LinkView, book: ProfileBook, onBook: (ProfileBook) -> Unit) {
     val saved = book.current
     var address by rememberSaveable(book.active, book.profiles.size) { mutableStateOf(saved.values["address"].orEmpty()) }
     var fingerprint by rememberSaveable(book.active, book.profiles.size) { mutableStateOf(saved.values["fingerprint"].orEmpty()) }
@@ -180,6 +188,7 @@ fun ServerPage(book: ProfileBook, onBook: (ProfileBook) -> Unit) {
     val fingerprintWrong = fingerprint.isNotBlank() && parseFingerprint(fingerprint) == null
     val tokenWrong = token.isNotBlank() && !isToken(token.trim())
 
+    ServerLink(view)
     Panel {
         Field(address, { address = it }, R.string.server_address, if (addressWrong) R.string.address_wrong else null, Icons.Filled.Dns)
         Field(fingerprint, { fingerprint = it }, R.string.fingerprint, if (fingerprintWrong) R.string.fingerprint_wrong else null, Icons.Filled.VerifiedUser)

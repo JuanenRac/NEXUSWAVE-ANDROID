@@ -36,6 +36,10 @@ class RecordsController(private val http: Http, private val work: Executor, priv
         private set
     var silenceLog by mutableStateOf<Boolean?>(null)
         private set
+
+    /** The nodes that reported a transmitter, by node; a reading that fails takes its node out. */
+    var transmitters by mutableStateOf<Map<String, Transmitter>>(emptyMap())
+        private set
     var busy by mutableStateOf(false)
         private set
 
@@ -61,6 +65,7 @@ class RecordsController(private val http: Http, private val work: Executor, priv
         alerts = null
         alertsOld = false
         silenceLog = null
+        transmitters = emptyMap()
         notice = null
     }
 
@@ -114,6 +119,16 @@ class RecordsController(private val http: Http, private val work: Executor, priv
     fun refreshAlerts() = peek("/api/v1/rds-alerts", ::alertsOf) {
         alertsOld = it == null && alerts != null
         if (it != null) alerts = it
+    }
+
+    fun refreshTransmitters(nodes: List<String>) {
+        val wanted = nodes.take(TRANSMITTERS_MAX)
+        synchronized(this) { transmitters = transmitters.filterKeys { it in wanted } }
+        wanted.forEach { node ->
+            peek("/api/v1/nodes/${URLEncoder.encode(node, "UTF-8")}/power-schedule", { transmitterOf(node, it) }) {
+                transmitters = if (it == null) transmitters - node else transmitters + (node to it)
+            }
+        }
     }
 
     fun refreshIndex() = ask("/api/v1/history", ::historyIndexOf) { index = it }

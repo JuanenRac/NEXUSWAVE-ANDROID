@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEXUSWAVE: texts of the transmitter dial, the emission timeline and the help cards. -->
+<resources>
+    <string name="tx_power">前向功率</string>
+    <string name="tx_setpoint">设定功率：%1$s W</string>
+    <string name="tx_maximum">最大：%1$s W</string>
+    <string name="tx_fault">故障</string>
+    <string name="tx_interlock">联锁断开</string>
+    <string name="tx_muted">已静音</string>
+    <string name="tx_clear">未报告故障</string>
+    <string name="tx_stale">节点已停止上报。</string>
+    <string name="tx_no_frequency">未上报频率</string>
+    <string name="lane_on_air">播出中</string>
+    <string name="timeline_title">最近 24 小时</string>
+    <string name="timeline_touch">点按色条查看</string>
+    <string name="help_title_roles">角色</string>
+</resources>

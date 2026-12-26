@@ -10,7 +10,7 @@ import es.electrohobby3d.nexuswave.network.LinkView
 const val SIMULATED_TAG = "simulated-mark"
 
 /** What the link answered counts while the server is connected, the only time it is shown. */
-fun anySimulated(view: LinkView, series: List<Series>?, emission: Emission?, alerts: Alerts?): Boolean {
+fun anySimulated(view: LinkView, series: List<Series>?, emission: Emission?, alerts: Alerts?, transmitters: Collection<Transmitter> = emptyList()): Boolean {
     val answer = view.answer?.takeIf { view.connection == Connection.CONNECTED }
     return answer?.audio?.let { chain -> chain.simulated || chain.nodes.any { it.simulated } } == true ||
         answer?.redundancy?.simulated == true ||
@@ -18,5 +18,6 @@ fun anySimulated(view: LinkView, series: List<Series>?, emission: Emission?, ale
         answer?.alarms?.active?.any { readingOf(it.message).simulated } == true ||
         series?.any { it.simulated } == true ||
         emission?.let { log -> log.simulated || log.silences.any { it.simulated } || log.warnings.any { it.simulated } } == true ||
-        alerts?.active?.any { it.simulated } == true
+        alerts?.active?.any { it.simulated } == true ||
+        answer != null && transmitters.any { it.simulated }
 }

@@ -98,7 +98,7 @@ internal fun AppShell(state: ShellState, account: AccountController, records: Re
                     }
                 }
                 // The one mark of simulated data, in the corner of every page.
-                if (anySimulated(view, records.series, records.emission, records.alerts)) SimulatedMark()
+                if (anySimulated(view, records.series, records.emission, records.alerts, records.transmitters.values)) SimulatedMark()
                 IconButton(onClick = { profile = true }) { Icon(Icons.Filled.AccountCircle, contentDescription = stringResource(R.string.account)) }
             }
         },
@@ -139,12 +139,20 @@ internal fun AppShell(state: ShellState, account: AccountController, records: Re
                         delay(ALERTS_EVERY_MS)
                     }
                 }
+                // Only the status page draws the transmitters, so only there they are asked for.
+                val asked = view.answer?.takeIf { view.connection == Connection.CONNECTED }?.nodes?.map { it.id }.orEmpty()
+                LaunchedEffect(reader, page, asked) {
+                    while (page == Page.STATUS && asked.isNotEmpty()) {
+                        if (onScreen()) records.refreshTransmitters(asked)
+                        delay(ALERTS_EVERY_MS)
+                    }
+                }
                 WarningBanner(records, account)
                 ScreenTitle(pageIcon(page), stringResource(pageTitle(page)))
                 when (page) {
-                    Page.STATUS -> StatusPage(view, state.localNetworkDenied, account, actions.onPage)
+                    Page.STATUS -> StatusPage(view, state.localNetworkDenied, account, actions.onPage, records.transmitters)
                     Page.MORE -> MorePage(account, state.theme, actions.onTheme, onOpen = actions.onPage, onAccount = { profile = true })
-                    Page.SERVER -> ServerPage(state.book, actions.onBook)
+                    Page.SERVER -> ServerPage(view, state.book, actions.onBook)
                     Page.APP -> AppPage()
                     Page.HISTORY -> HistoryPage(records)
                     Page.EMISSION -> EmissionPage(records, account)

@@ -46,6 +46,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -119,7 +120,9 @@ fun AlarmsPage(view: LinkView, account: AccountController) {
     var asking by remember(account.session) { mutableStateOf<Alarm?>(null) }
     Current(view, view.answer?.alarms, R.string.not_offered) { alarms ->
         if (alarms.active.isEmpty()) EmptyState(Icons.Filled.CheckCircle, stringResource(R.string.no_alarms), Tone.OK)
-        alarms.active.forEach { alarm ->
+        var chosen by rememberSaveable { mutableStateOf<Severity?>(null) }
+        if (alarms.active.isNotEmpty()) SeveritySummary(alarms.active, chosen) { chosen = it }
+        shownAlarms(alarms.active, chosen).forEach { alarm ->
             val text = AlarmCatalogue.text(alarm.code, language)
             val tone = severityTone(alarm.severity)
             Panel(tone = tone) {

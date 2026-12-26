@@ -9,19 +9,14 @@ import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Pin
 import androidx.compose.material.icons.filled.VerifiedUser
 import androidx.compose.material.icons.automirrored.filled.Login
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
@@ -53,8 +48,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -64,34 +57,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import es.electrohobby3d.nexuswave.model.*
 import es.electrohobby3d.nexuswave.network.*
-import kotlinx.coroutines.delay
 
 /** The official mark, the same picture as the icon of the application. */
 @Composable
 fun NexuswaveLogo(size: Int) {
     Image(painterResource(R.drawable.ic_logo), contentDescription = null, modifier = Modifier.size(size.dp))
-}
-
-/** The first second: the mark appears over the application, which is already at work underneath. */
-@Composable
-fun NexuswaveSplash(onDone: () -> Unit) {
-    val appear = remember { Animatable(0f) }
-    val leave = remember { Animatable(1f) }
-    LaunchedEffect(Unit) {
-        appear.animateTo(1f, tween(400))
-        delay(300)
-        leave.animateTo(0f, tween(250))
-        onDone()
-    }
-    Box(Modifier.fillMaxSize().alpha(leave.value).background(MaterialTheme.colorScheme.background), contentAlignment = Alignment.Center) {
-        Column(Modifier.scale(0.85f + 0.15f * appear.value), horizontalAlignment = Alignment.CenterHorizontally) {
-            NexuswaveLogo(128)
-            Spacer(Modifier.height(20.dp))
-            Text("NEXUSWAVE", fontSize = 30.sp, fontWeight = FontWeight.Black, letterSpacing = 6.sp, color = MaterialTheme.colorScheme.onBackground)
-            Spacer(Modifier.height(6.dp))
-            Text(stringResource(R.string.tagline), fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-    }
 }
 
 /** While the session kept from the last time is tried: the sign-in is not shown for a moment and then taken away. */

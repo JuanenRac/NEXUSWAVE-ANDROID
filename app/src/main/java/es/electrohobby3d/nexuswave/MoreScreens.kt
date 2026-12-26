@@ -12,6 +12,8 @@ import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.Dns
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Error
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.Gavel
 import androidx.compose.material.icons.filled.GraphicEq
@@ -407,6 +409,7 @@ private fun BackupPage(account: AccountController) {
     }
     Panel { Heading(Icons.Filled.Backup, stringResource(R.string.backup), stringResource(R.string.backup_note), size = 48.dp) }
     SecretField(passphrase, { passphrase = it.take(256) }, stringResource(R.string.passphrase), stringResource(R.string.passphrase_hint, PASSPHRASE_MIN), icon = Icons.Filled.Key)
+    PassphraseMeter(passphrase.length)
     SecretField(again, { again = it.take(256) }, stringResource(R.string.passphrase_again), isError = again.isNotEmpty() && again != passphrase, icon = Icons.Filled.Key)
     Button(
         enabled = !account.busy && passphrase.length >= PASSPHRASE_MIN && passphrase == again,
@@ -429,18 +432,23 @@ private fun BackupPage(account: AccountController) {
     saved?.let { Fact(if (it) Icons.Filled.CheckCircle else Icons.Filled.Error, stringResource(if (it) R.string.backup_saved else R.string.backup_not_saved), if (it) Tone.OK else Tone.ALARM) }
 }
 
+/** One card for each subject: its icon and name, and the words when it is opened. */
 @Composable
 private fun HelpPage() {
+    var open by rememberSaveable { mutableStateOf<Int?>(null) }
     listOf(
-        Icons.Filled.PersonAdd to R.string.help_first_user, Icons.Filled.Dns to R.string.help_connect, Icons.AutoMirrored.Filled.Login to R.string.help_sign_in,
-        Icons.Filled.Groups to R.string.help_roles, Icons.Filled.SystemUpdate to R.string.help_updates, Icons.Filled.Backup to R.string.help_backup,
-        Icons.Filled.CellTower to R.string.help_rf,
-    ).forEach { (icon, words) ->
-        Panel {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                IconBadge(icon, size = 40.dp)
-                Text(stringResource(words), modifier = Modifier.weight(1f))
-            }
+        Triple(Icons.Filled.PersonAdd, R.string.no_user_yet, R.string.help_first_user),
+        Triple(Icons.Filled.Dns, R.string.server_page, R.string.help_connect),
+        Triple(Icons.AutoMirrored.Filled.Login, R.string.sign_in, R.string.help_sign_in),
+        Triple(Icons.Filled.Groups, R.string.help_title_roles, R.string.help_roles),
+        Triple(Icons.Filled.SystemUpdate, R.string.updates, R.string.help_updates),
+        Triple(Icons.Filled.Backup, R.string.backup, R.string.help_backup),
+        Triple(Icons.Filled.CellTower, R.string.orders, R.string.help_rf),
+    ).forEachIndexed { index, (icon, title, words) ->
+        val shown = open == index
+        Panel(onClick = { open = if (shown) null else index }) {
+            Heading(icon, stringResource(title)) { Icon(if (shown) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, contentDescription = null) }
+            if (shown) Text(stringResource(words))
         }
     }
 }
