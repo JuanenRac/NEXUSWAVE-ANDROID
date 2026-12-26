@@ -42,10 +42,10 @@ NEXUSWAVEは、アナログFM放送を生成、処理、配信、監視、制御
 ## スクリーンショット
 
 <p align="center">
-  <img src="docs/screenshots/android-app.png" alt="実機ではなくエミュレーターで動作中のアプリ。データのない最初の画面です。" width="35%">
+  <img src="docs/screenshots/android-app.png" alt="エミュレーターで表示したアプリの状態ページ（作成した値）。実機の電話でもサーバーでもありません。" width="35%">
 </p>
 
-<p align="center"><em>実機ではなくエミュレーターで動作中のアプリ。データのない最初の画面です。</em></p>
+<p align="center"><em>エミュレーターで表示したアプリの状態ページ（作成した値）。実機の電話でもサーバーでもありません。</em></p>
 
 ## プロジェクトの状況
 
@@ -117,6 +117,7 @@ python tools/nexuswave_project_tool.py build-test .
 * **[NEXUSWAVE-UI](https://github.com/JuanenRac/NEXUSWAVE-UI)** - 共有Webコンポーネントとデザイン規則
 * **[NEXUSWAVE-STUDIO](https://github.com/JuanenRac/NEXUSWAVE-STUDIO)** - NEXUSWAVEのWebコンソール
 * **[NEXUSWAVE-HMI-LOCAL](https://github.com/JuanenRac/NEXUSWAVE-HMI-LOCAL)** - 操作用のローカルタッチスクリーン
+* **[NEXUSWAVE-HMI-NETWORK](https://github.com/JuanenRac/NEXUSWAVE-HMI-NETWORK)** - 作業台や壁に置く独立型の操作パネルです。10.1 インチの ESP32-P4 タッチスクリーンが単独で動作し、Ethernet または Wi-Fi でサーバーに接続します。
 * **[NEXUSWAVE-HARDWARE](https://github.com/JuanenRac/NEXUSWAVE-HARDWARE)** - 電子回路、機構、アナログMPX系
 * **[NEXUSWAVE-TOOLS](https://github.com/JuanenRac/NEXUSWAVE-TOOLS)** - 試験・診断・保守のユーティリティ
 * **[NEXUSWAVE-UPDATER](https://github.com/JuanenRac/NEXUSWAVE-UPDATER)** - コンピューターで NEXUSWAVE を導入・更新

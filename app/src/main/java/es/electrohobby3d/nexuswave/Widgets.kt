@@ -3,6 +3,17 @@
 
 package es.electrohobby3d.nexuswave
 
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.window.Popup
 import androidx.compose.foundation.border
 import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.BorderStroke
@@ -170,16 +181,31 @@ internal fun StateChip(tone: Tone, label: String = stringResource(toneWord(tone)
     }
 }
 
-/** What is not real is said wherever it is shown. */
+/** What is not real is said wherever it is shown: one amber S in the top bar; holding it says so in words. */
 @Composable
 internal fun SimulatedMark() {
-    Row(
-        Modifier.testTag(SIMULATED_TAG).border(1.dp, toneColor(Tone.WARN), RoundedCornerShape(6.dp)).padding(horizontal = 6.dp, vertical = 2.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    var held by remember { mutableStateOf(false) }
+    val words = stringResource(R.string.simulated_data)
+    Box(
+        Modifier.testTag(SIMULATED_TAG).size(28.dp).background(Color(0xFFFFC107), CircleShape)
+            .semantics { contentDescription = words }
+            .pointerInput(Unit) {
+                detectTapGestures(onPress = {
+                    held = true
+                    tryAwaitRelease()
+                    held = false
+                })
+            },
+        contentAlignment = Alignment.Center,
     ) {
-        Icon(Icons.Filled.Science, contentDescription = null, tint = toneColor(Tone.WARN), modifier = Modifier.size(12.dp))
-        Text(stringResource(R.string.simulated_data), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onBackground, maxLines = 1)
+        Text("S", style = MaterialTheme.typography.titleSmall, color = Color(0xFF1A1A1A))
+        if (held) {
+            Popup(alignment = Alignment.TopEnd, offset = IntOffset(0, with(LocalDensity.current) { 36.dp.roundToPx() })) {
+                Surface(shape = RoundedCornerShape(6.dp), color = MaterialTheme.colorScheme.surface, border = BorderStroke(1.dp, toneColor(Tone.WARN))) {
+                    Text(words, Modifier.padding(horizontal = 8.dp, vertical = 4.dp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurface)
+                }
+            }
+        }
     }
 }
 
